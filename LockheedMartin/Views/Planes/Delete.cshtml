@@ -33,7 +33,20 @@
             @Html.DisplayNameFor(model => model.PlaneType)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PlaneType.Description)
+            @Html.DisplayFor(model => model.PlaneType.Name)
+        </dd>
+        <dt class="col-sm-2">
+            Снимка
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <img src="@Model.ImagePath" alt="Plane Image" style="width: 100px;" />
+            }
+            else
+            {
+                <span>Не е налична снимка</span>
+            }
         </dd>
     </dl>
     

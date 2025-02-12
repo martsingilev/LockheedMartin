@@ -105,9 +105,7 @@ namespace LockheedMartin.Controllers
                 return NotFound();
             }
 
-            var plane = await _context.Planes
-                .Include(p => p.PlaneType)
-                .FirstOrDefaultAsync(m => m.Id == id); ;
+            var plane = await _context.Planes.FindAsync(id);
             if (plane == null)
             {
                 return NotFound();
@@ -120,12 +118,11 @@ namespace LockheedMartin.Controllers
                 Name = plane.Name,
                 Specification = plane.Specification,
                 IsAvailable = plane.IsAvailable,
-                PlaneType = plane.PlaneType,
                 PlaneTypeId = plane.PlaneTypeId,
                 ImagePath = plane.ImagePath // Pass the existing image path (can be null)
             };
 
-            ViewData["PlaneTypeId"] = new SelectList(_context.PlaneTypes, "PlaneTypeId", "Name", plane.PlaneTypeId);
+            ViewData["PlaneTypeId"] = new SelectList(_context.PlaneTypes, "Id", "Name");
 
             return View(viewModel); // Ensure the ViewModel is passed to the view
         }
@@ -146,6 +143,7 @@ namespace LockheedMartin.Controllers
             {
                 try
                 {
+                    // Retrieve the existing Plane entity from the database
                     var plane = await _context.Planes.FindAsync(id);
                     if (plane == null)
                     {
@@ -158,30 +156,38 @@ namespace LockheedMartin.Controllers
                     plane.IsAvailable = viewModel.IsAvailable;
                     plane.PlaneTypeId = viewModel.PlaneTypeId;
 
-                    string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "Images");
-                    string uniqueFileName = Guid.NewGuid().ToString() + "_" + viewModel.ImageFile.FileName;
-                    string filePath = Path.Combine(uploadsFolder, uniqueFileName);
-
-                    using (var fileStream = new FileStream(filePath, FileMode.Create))
+                    // Handle image upload
+                    if (viewModel.ImageFile != null)
                     {
-                        await viewModel.ImageFile.CopyToAsync(fileStream);
-                    }
+                        // Save the new image
+                        string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "Images");
+                        string uniqueFileName = Guid.NewGuid().ToString() + "_" + viewModel.ImageFile.FileName;
+                        string filePath = Path.Combine(uploadsFolder, uniqueFileName);
 
-                    // Delete the old image if it exists
-                    if (!string.IsNullOrEmpty(plane.ImagePath))
-                    {
-                        string oldFilePath = Path.Combine(_webHostEnvironment.WebRootPath, plane.ImagePath.TrimStart('/'));
-                        if (System.IO.File.Exists(oldFilePath))
+                        using (var fileStream = new FileStream(filePath, FileMode.Create))
                         {
-                            System.IO.File.Delete(oldFilePath);
+                            await viewModel.ImageFile.CopyToAsync(fileStream);
                         }
+
+                        // Delete the old image if it exists
+                        if (!string.IsNullOrEmpty(plane.ImagePath))
+                        {
+                            string oldFilePath = Path.Combine(_webHostEnvironment.WebRootPath, plane.ImagePath.TrimStart('/'));
+                            if (System.IO.File.Exists(oldFilePath))
+                            {
+                                System.IO.File.Delete(oldFilePath);
+                            }
+                        }
+
+                        // Update the ImagePath with the new file name
+                        plane.ImagePath = "/Images/" + uniqueFileName;
                     }
 
-                    // Update the ImagePath with the new file name
-                    plane.ImagePath = "/Images/" + uniqueFileName;
-
+                    // Save changes to the database
                     _context.Update(plane);
                     await _context.SaveChangesAsync();
+
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -194,9 +200,11 @@ namespace LockheedMartin.Controllers
                         throw;
                     }
                 }
-                return RedirectToAction(nameof(Index));
             }
-            ViewData["PlaneTypeId"] = new SelectList(_context.PlaneTypes, "Id", "Name", viewModel.PlaneTypeId);
+
+            // Repopulate the dropdown if validation fails
+            ViewData["PlaneTypeId"] = new SelectList(_context.PlaneTypes, "PlaneTypeId", "Name", viewModel.PlaneTypeId);
+
             return View(viewModel);
         }
 
