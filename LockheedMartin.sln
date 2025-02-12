@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35027.167
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LockheedMartin", "LockheedMartin\LockheedMartin.csproj", "{FA514FE3-53BD-44C2-ACFF-6DFD7C092F83}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FA514FE3-53BD-44C2-ACFF-6DFD7C092F83}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FA514FE3-53BD-44C2-ACFF-6DFD7C092F83}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FA514FE3-53BD-44C2-ACFF-6DFD7C092F83}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FA514FE3-53BD-44C2-ACFF-6DFD7C092F83}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BA0FE7DA-C622-48D2-B758-1E77F7610E0A}
+	EndGlobalSection
+EndGlobal
