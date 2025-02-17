@@ -20,3 +20,15 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+input[readonly] {
+    pointer-events: none; /* Disable interaction */
+    background-color: #f0f0f0; /* Optional: Light gray background */
+    border: 1px solid #ccc; /* Optional: Light border */
+    cursor: default; /* Change cursor to indicate non-interactivity */
+}
+
+    input[readonly]:focus {
+        outline: none; /* Remove focus outline */
+        box-shadow: none; /* Remove focus box shadow */
+    }
