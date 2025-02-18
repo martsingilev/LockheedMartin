@@ -28,7 +28,7 @@ namespace LockheedMartin.Data.Seeds
                 FullName = "Admin"
             };
 
-            string adminPassword = "Admin123";
+            string adminPassword = "Admin@123";
             var user = await userManager.FindByEmailAsync(adminUser.Email);
             if (user == null)
             {
