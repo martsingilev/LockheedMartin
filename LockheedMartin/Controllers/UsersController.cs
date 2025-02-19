@@ -1,8 +1,9 @@
 ﻿using LockheedMartin.Models;
-using LockheedMartin.ViewModels.User;
+using LockheedMartin.Models.ViewModels.User;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace LockheedMartin.Controllers
 {
@@ -15,6 +16,37 @@ namespace LockheedMartin.Controllers
             _userManager = userManager;
             _signInManager = signInManager;
         }
+
+        public async Task<IActionResult> Index()
+        {
+            var users = _userManager.Users.ToList();
+
+            // Create a list of UserViewModel to pass to the view
+            var userViewModels = new List<UserViewModel>();
+
+            foreach (var user in users)
+            {
+                // Get the roles for the user
+                var role = await _userManager.GetRolesAsync(user);
+
+                // Create a UserViewModel for each user
+                var userViewModel = new UserViewModel
+                {
+                    UserName = user.UserName,
+                    FirstName = user.FirstName,
+                    LastName = user.LastName,
+                    City = user.City,
+                    Address = user.Address,
+                    Role = role.FirstOrDefault()
+                };
+
+                userViewModels.Add(userViewModel);
+            }
+
+            // Pass the list of UserViewModel to the view
+            return View(userViewModels);
+        }
+
         public IActionResult LogIn()
         {
             return View();
@@ -24,7 +56,7 @@ namespace LockheedMartin.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = await _userManager.FindByEmailAsync(logInRequest.Email);
+                var user = await _userManager.FindByNameAsync(logInRequest.UserName);
 
                 if (user != null)
                 {
@@ -51,8 +83,10 @@ namespace LockheedMartin.Controllers
                 ApplicationUser user = new ApplicationUser()
                 {
                     UserName = userRegister.UserName,
-                    Email = userRegister.Email,
-                    FullName = userRegister.FullName,
+                    FirstName = userRegister.FirstName,
+                    LastName = userRegister.LastName,
+                    City = userRegister.City,
+                    Address = userRegister.Address
                 };
                 var result = await _userManager.CreateAsync(user, userRegister.Password);
 

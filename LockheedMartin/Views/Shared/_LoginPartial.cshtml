@@ -7,13 +7,17 @@
 @if (User.Identity.IsAuthenticated)
 {
     <li class="nav-item">
-        <a id="manage" class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @User.Identity.Name!</a>
+        <spam class="nav-link text-dark">Hello @User.Identity.Name!</spam>
     </li>
     <li class="nav-item">
             <form id="logoutForm" class="form-inline" asp-controller="Users" asp-action="LogOut">
             <button id="logout" type="submit" class="nav-link btn btn-link text-dark border-0">Logout</button>
         </form>
     </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="Users" asp-action="Index">Потребители</a>
+    </li>
+
 }
 else
 {
@@ -22,6 +26,9 @@ else
     </li>
     <li class="nav-item">
             <a class="nav-link text-dark" id="login" asp-controller="Users" asp-action="LogIn">Login</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="Users" asp-action="Index">Потребители</a>
     </li>
 }
 </ul>

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace LockheedMartin.ViewModels
+namespace LockheedMartin.Models.ViewModels
 {
     public class AllowedImageAttribute : ValidationAttribute
     {

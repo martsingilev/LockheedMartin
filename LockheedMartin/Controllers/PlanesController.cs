@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using LockheedMartin.Data;
 using LockheedMartin.Models;
-using LockheedMartin.ViewModels;
+using LockheedMartin.Models.ViewModels;
 
 namespace LockheedMartin.Controllers
 {

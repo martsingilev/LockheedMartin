@@ -23,13 +23,11 @@ namespace LockheedMartin.Data.Seeds
             // Create admin user
             var adminUser = new ApplicationUser
             {
-                UserName = "admin@example.com",
-                Email = "admin@example.com",
-                FullName = "Admin"
+                UserName = "admin",
             };
 
             string adminPassword = "Admin@123";
-            var user = await userManager.FindByEmailAsync(adminUser.Email);
+            var user = await userManager.FindByNameAsync(adminUser.UserName);
             if (user == null)
             {
                 var result = await userManager.CreateAsync(adminUser, adminPassword);

@@ -21,6 +21,5 @@ namespace LockheedMartin.Data
         public DbSet<Plane> Planes { get; set; }
         public DbSet<PlaneType> PlaneTypes { get; set; }
         public DbSet<Inquiry> Inquiries { get; set; }
-        public DbSet<ApplicationUser> ApplicationUsers { get; set; }
     }
 }

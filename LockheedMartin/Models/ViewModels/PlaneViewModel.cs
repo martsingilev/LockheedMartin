@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using LockheedMartin.Models;
 
-namespace LockheedMartin.ViewModels
+namespace LockheedMartin.Models.ViewModels
 {
     public class PlaneViewModel : Plane
     {
