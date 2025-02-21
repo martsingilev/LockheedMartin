@@ -1,4 +1,5 @@
-﻿@model LockheedMartin.Models.Inquiry
+﻿@using LockheedMartin.Enums
+@model LockheedMartin.Models.Inquiry
 
 @{
     ViewData["Title"] = "Edit";
@@ -45,7 +46,9 @@
             </div>
             <div class="form-group">
                 <label asp-for="Country" class="control-label"></label>
-                <input asp-for="Country" class="form-control" />
+                <select asp-for="Country" class="form-control" asp-items="@(new SelectList(Enum.GetValues(typeof(Country)), "Country"))">
+                    <option value="">Select Country</option>
+                </select>
                 <span asp-validation-for="Country" class="text-danger"></span>
             </div>
             <div class="form-group">

@@ -11,7 +11,7 @@ namespace LockheedMartin.Data.Seeds
             var userManager = serviceProvider.GetRequiredService<UserManager<ApplicationUser>>();
 
             // Create roles
-            string[] roleNames = { "Admin", "Guest", "Employee" };
+            string[] roleNames = { "Admin", "Employee" };
             foreach (var roleName in roleNames)
             {
                 if (!await roleManager.RoleExistsAsync(roleName))
