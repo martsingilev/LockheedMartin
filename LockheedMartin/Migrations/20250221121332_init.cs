@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace LockheedMartin.Migrations
 {
     /// <inheritdoc />
-    public partial class Initial : Migration
+    public partial class init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -226,6 +226,34 @@ namespace LockheedMartin.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "InquiryStatusHistory",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    NewStatus = table.Column<int>(type: "int", nullable: false),
+                    ChangedById = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ChangedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    InquiryId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_InquiryStatusHistory", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_InquiryStatusHistory_AspNetUsers_ChangedById",
+                        column: x => x.ChangedById,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_InquiryStatusHistory_Inquiries_InquiryId",
+                        column: x => x.InquiryId,
+                        principalTable: "Inquiries",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
                 table: "AspNetRoleClaims",
@@ -271,6 +299,16 @@ namespace LockheedMartin.Migrations
                 column: "PlaneId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_InquiryStatusHistory_ChangedById",
+                table: "InquiryStatusHistory",
+                column: "ChangedById");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_InquiryStatusHistory_InquiryId",
+                table: "InquiryStatusHistory",
+                column: "InquiryId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Planes_PlaneTypeId",
                 table: "Planes",
                 column: "PlaneTypeId");
@@ -295,13 +333,16 @@ namespace LockheedMartin.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "Inquiries");
+                name: "InquiryStatusHistory");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
                 name: "AspNetUsers");
+
+            migrationBuilder.DropTable(
+                name: "Inquiries");
 
             migrationBuilder.DropTable(
                 name: "Planes");

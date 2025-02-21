@@ -46,8 +46,8 @@ namespace LockheedMartin.Models
         public string Address { get; set; }
 
         [Display(Name = "Статус")]
-        public InquiryStatus? Status { get; set; } = InquiryStatus.Pending;
-        //public ICollection<InquiryStatusHistory> StatusHistory { get; set; } = new List<InquiryStatusHistory>();
+        public InquiryStatus Status { get; set; } = InquiryStatus.Pending;
+        public ICollection<InquiryStatusHistory> StatusHistories { get; set; } = new List<InquiryStatusHistory>();
 
         // Foreign key to Plane
         [Display(Name = "Самолет")]

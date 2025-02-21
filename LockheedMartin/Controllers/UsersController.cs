@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.BlazorIdentity.Pages.Manage;
 
 namespace LockheedMartin.Controllers
 {
@@ -12,10 +13,12 @@ namespace LockheedMartin.Controllers
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
-        public UsersController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
+        private readonly RoleManager<IdentityRole> _roleManager;
+        public UsersController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, RoleManager<IdentityRole> roleManager)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _roleManager = roleManager;
         }
 
         public async Task<IActionResult> Index()
@@ -33,6 +36,7 @@ namespace LockheedMartin.Controllers
                 // Create a UserViewModel for each user
                 var userViewModel = new UserViewModel
                 {
+                    Id = user.Id,
                     UserName = user.UserName,
                     FirstName = user.FirstName,
                     LastName = user.LastName,
@@ -110,20 +114,36 @@ namespace LockheedMartin.Controllers
             }
 
             var user = await _userManager.FindByIdAsync(id);
+            var roles = _roleManager.Roles.ToList();
+            var currentRole = await _userManager.GetRolesAsync(user);
+
             if (user == null)
             {
                 return NotFound();
             }
 
-            return View(user);
+            UserViewModel userViewModel = new UserViewModel()
+            {
+                Id = user.Id,
+                UserName = user.UserName,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                City = user.City,
+                Address = user.Address
+            };
+
+            ViewBag.Roles = roles;
+            ViewBag.CurrentRole = currentRole.FirstOrDefault();
+
+            return View(userViewModel);
         }
 
         // POST: /User/Edit/{id}
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(string id, ApplicationUser model)
+        public async Task<IActionResult> Edit(string id, string? newPassword, string? selectedRole, UserViewModel viewModel)
         {
-            if (id != model.Id)
+            if (id != viewModel.Id)
             {
                 return NotFound();
             }
@@ -137,29 +157,106 @@ namespace LockheedMartin.Controllers
             if (ModelState.IsValid)
             {
                 // Update user properties
-                user.UserName = model.UserName;
-                user.FirstName = model.FirstName;
-                user.LastName = model.LastName;
-                user.City = model.City;
-                user.Address = model.Address;
+                user.UserName = viewModel.UserName;
+                user.FirstName = viewModel.FirstName;
+                user.LastName = viewModel.LastName;
+                user.City = viewModel.City;
+                user.Address = viewModel.Address;
 
                 // Update the user in the database
                 var result = await _userManager.UpdateAsync(user);
 
                 if (result.Succeeded)
                 {
-                    return RedirectToAction("Index", "Home"); // Redirect to a success page
-                }
+                    if (newPassword != null)
+                    {
+                        // Add the new password
+                        var removePasswordResult = await _userManager.RemovePasswordAsync(user);
+                        var addPasswordResult = await _userManager.AddPasswordAsync(user, newPassword);
+                    }
 
-                // Handle errors
-                foreach (var error in result.Errors)
-                {
-                    ModelState.AddModelError(string.Empty, error.Description);
+                    if (selectedRole != null)
+                    {
+                        var currentRoles = await _userManager.GetRolesAsync(user);
+                        if (currentRoles.Any())
+                        {
+                            await _userManager.RemoveFromRolesAsync(user, currentRoles);
+                        }
+                        await _userManager.AddToRoleAsync(user, selectedRole);
+                    }
+
+                    return RedirectToAction("Index", "Users"); // Redirect to a success page
                 }
             }
 
             // If we got this far, something failed; redisplay the form
-            return View(model);
+            return View(viewModel);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var user = await _userManager.FindByIdAsync(id);
+            var role = await _userManager.GetRolesAsync(user);
+
+            if (user == null)
+            {
+                return NotFound();
+            }
+
+            UserViewModel userViewModel = new UserViewModel()
+            {
+                Id = user.Id,
+                UserName = user.UserName,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                City = user.City,
+                Address = user.Address,
+                Role = role.FirstOrDefault()
+            };
+
+            return View(userViewModel);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(string id)
+        {
+            if (string.IsNullOrEmpty(id))
+            {
+                return NotFound();
+            }
+
+            var user = await _userManager.FindByIdAsync(id);
+            if (user == null)
+            {
+                return NotFound();
+            }
+
+            // Remove the user from all roles
+            var roles = await _userManager.GetRolesAsync(user);
+            if (roles.Any())
+            {
+                await _userManager.RemoveFromRolesAsync(user, roles);
+            }
+
+            // Delete the user
+            var result = await _userManager.DeleteAsync(user);
+            if (!result.Succeeded)
+            {
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError(string.Empty, error.Description);
+                }
+                return View(user); // Return to the confirmation page with errors
+            }
+
+            return RedirectToAction("Index"); // Redirect to the user list
         }
 
         public async Task<IActionResult> LogOut()

@@ -1,4 +1,5 @@
-﻿@model LockheedMartin.Models.Inquiry
+﻿@using LockheedMartin.Enums
+@model LockheedMartin.Models.Inquiry
 
 @{
     ViewData["Title"] = "Details";
@@ -10,18 +11,6 @@
     <h4>Inquiry</h4>
     <hr />
     <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Subject)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Subject)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Content)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Content)
-        </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Email)
         </dt>
@@ -79,6 +68,36 @@
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
-</div>
+    <p></p>
+    <h2>@Model.Subject</h2>
+    <p>@Model.Content</p>
+
+    <p>Current Status: @Model.Status</p>
+
+    <form asp-action="ChangeStatus" method="post">
+        <input type="hidden" name="inquiryId" value="@Model.Id" />
+    
+        @if (Model.Status == InquiryStatus.Pending)
+        {
+            <button type="submit" name="newStatus" value="@InquiryStatus.InProgress" class="btn btn-primary">Mark as In Progress</button>
+        }
+        else if (Model.Status == InquiryStatus.InProgress)
+        {
+            <button type="submit" name="newStatus" value="@InquiryStatus.Completed" class="btn btn-success">Mark as Completed</button>
+        }
+    </form>
+
+    <h3>Status History</h3>
+    <ul>
+        @foreach (var history in Model.StatusHistories)
+        {
+            <li>
+                Status: @history.NewStatus | Changed By: @history.ChangedBy.UserName | On: @history.ChangedAt
+            </li>
+        }
+    </ul>
+    </div>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+        <a asp-action="Index">Back to List</a>
+    </div>

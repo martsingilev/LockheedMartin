@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace LockheedMartin.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250219164931_Initial")]
-    partial class Initial
+    [Migration("20250221121332_init")]
+    partial class init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -157,6 +157,36 @@ namespace LockheedMartin.Migrations
                     b.HasIndex("PlaneId");
 
                     b.ToTable("Inquiries");
+                });
+
+            modelBuilder.Entity("LockheedMartin.Models.InquiryStatusHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("ChangedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ChangedById")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("InquiryId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("NewStatus")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChangedById");
+
+                    b.HasIndex("InquiryId");
+
+                    b.ToTable("InquiryStatusHistory");
                 });
 
             modelBuilder.Entity("LockheedMartin.Models.Plane", b =>
@@ -360,6 +390,25 @@ namespace LockheedMartin.Migrations
                     b.Navigation("Plane");
                 });
 
+            modelBuilder.Entity("LockheedMartin.Models.InquiryStatusHistory", b =>
+                {
+                    b.HasOne("LockheedMartin.Models.ApplicationUser", "ChangedBy")
+                        .WithMany()
+                        .HasForeignKey("ChangedById")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LockheedMartin.Models.Inquiry", "Inquiry")
+                        .WithMany("StatusHistory")
+                        .HasForeignKey("InquiryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ChangedBy");
+
+                    b.Navigation("Inquiry");
+                });
+
             modelBuilder.Entity("LockheedMartin.Models.Plane", b =>
                 {
                     b.HasOne("LockheedMartin.Models.PlaneType", "PlaneType")
@@ -420,6 +469,11 @@ namespace LockheedMartin.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("LockheedMartin.Models.Inquiry", b =>
+                {
+                    b.Navigation("StatusHistory");
                 });
 
             modelBuilder.Entity("LockheedMartin.Models.PlaneType", b =>

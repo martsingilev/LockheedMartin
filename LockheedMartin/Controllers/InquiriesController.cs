@@ -8,16 +8,20 @@ using Microsoft.EntityFrameworkCore;
 using LockheedMartin.Data;
 using LockheedMartin.Models;
 using System.Numerics;
+using LockheedMartin.Enums;
+using Microsoft.AspNetCore.Identity;
 
 namespace LockheedMartin.Controllers
 {
     public class InquiriesController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly UserManager<ApplicationUser> _userManager;
 
-        public InquiriesController(ApplicationDbContext context)
+        public InquiriesController(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         // GET: Inquiries
@@ -37,6 +41,8 @@ namespace LockheedMartin.Controllers
 
             var inquiry = await _context.Inquiries
                 .Include(i => i.Plane)
+                .Include(i => i.StatusHistories)
+                .ThenInclude(u => u.ChangedBy)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (inquiry == null)
             {
@@ -166,6 +172,60 @@ namespace LockheedMartin.Controllers
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ChangeStatus(int inquiryId, InquiryStatus newStatus)
+        {
+            var inquiry = await _context.Inquiries.Include(i => i.StatusHistories).FirstOrDefaultAsync(i => i.Id == inquiryId);
+
+            if (inquiry == null)
+            {
+                return NotFound();
+            }
+
+            // Validate the status transition
+            if (!IsValidStatusTransition(inquiry.Status, newStatus))
+            {
+                ModelState.AddModelError(string.Empty, "Invalid status transition.");
+                return RedirectToAction("Details", new { id = inquiryId });
+            }
+
+            // Update the current status
+            inquiry.Status = newStatus;
+            var currentUser = await _userManager.GetUserAsync(User);
+
+            // Log the status change
+            var statusHistory = new InquiryStatusHistory
+            {
+                NewStatus = newStatus,
+                ChangedAt = DateTime.UtcNow,
+                ChangedBy = currentUser, // Get the current user's ID
+                Inquiry = inquiry,
+                InquiryId = inquiryId
+            };
+
+            _context.StatusHistories.Add(statusHistory);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Details", new { id = inquiryId });
+        }
+
+        private bool IsValidStatusTransition(InquiryStatus currentStatus, InquiryStatus newStatus)
+        {
+            // Define valid transitions
+            switch (currentStatus)
+            {
+                case InquiryStatus.Pending:
+                    return newStatus == InquiryStatus.InProgress;
+                case InquiryStatus.InProgress:
+                    return newStatus == InquiryStatus.Completed;
+                case InquiryStatus.Completed:
+                    return false; // Cannot change status after completion
+                default:
+                    return false;
+            }
         }
 
         private bool InquiryExists(int id)
