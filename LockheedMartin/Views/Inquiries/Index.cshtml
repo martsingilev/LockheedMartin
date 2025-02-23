@@ -1,5 +1,4 @@
 ﻿@model IEnumerable<LockheedMartin.Models.Inquiry>
-
 @{
     ViewData["Title"] = "Index";
 }
@@ -7,65 +6,83 @@
 <h1>Index</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create">Create New Inquiry</a>
 </p>
-<table class="table">
+
+<!-- Toggle Button -->
+<button id="filterToggle">Филтър</button>
+
+<!-- Sidebar for Filters -->
+<div id="filterSidebar">
+    <h3>Филтри</h3>
+    <div>
+        <h5>Статус</h5>
+        <label><input type="checkbox" name="status" value="Непрочетено"> Непрочетено</label>
+        <label><input type="checkbox" name="status" value="Обработва се"> Обработва се</label>
+        <label><input type="checkbox" name="status" value="Обработено"> Обработено</label>
+    </div>
+    <div>
+        <h5>Държава</h5>
+        @foreach (var country in ViewBag.Countries)
+        {
+            <label>
+                <input type="checkbox" name="country" value="@country">
+                @country
+            </label>
+        }
+    </div>
+    <div>
+        <h5>Име на самолет</h5>
+        @foreach (var planeName in ViewBag.PlaneNames)
+        {
+            <label>
+                <input type="checkbox" name="planeName" value="@planeName">
+                @planeName
+            </label>
+        }
+    </div>
+    <button id="applyFilters">Приложи</button>
+    <button id="clearFilters">Изчисти</button>
+</div>
+
+<!-- Overlay -->
+<div id="overlay"></div>
+
+<!-- DataTable -->
+<table id="inquiriesTable" class="table display">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Subject)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Email)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.FirmName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Country)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.City)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Status)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Plane)
-            </th>
-            <th></th>
+            <th>@Html.DisplayNameFor(model => model.Subject)</th>
+            <th>@Html.DisplayNameFor(model => model.Email)</th>
+            <th>@Html.DisplayNameFor(model => model.FirmName)</th>
+            <th>@Html.DisplayNameFor(model => model.Country)</th>
+            <th>@Html.DisplayNameFor(model => model.City)</th>
+            <th>@Html.DisplayNameFor(model => model.Status)</th>
+            <th>@Html.DisplayNameFor(model => model.Plane.Name)</th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Subject)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Email)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.FirmName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Country)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.City)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Status)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Plane.Name)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Subject)</td>
+                <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                <td>@Html.DisplayFor(modelItem => item.FirmName)</td>
+                <td>@Html.DisplayFor(modelItem => item.Country)</td>
+                <td>@Html.DisplayFor(modelItem => item.City)</td>
+                <td>@Html.DisplayFor(modelItem => item.Status)</td>
+                <td>@Html.DisplayFor(modelItem => item.Plane.Name)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
+
+<!-- External CSS and JS -->
+<link rel="stylesheet" href="~/css/inquiries.css" />
+<script src="~/js/inquiries.js"></script>

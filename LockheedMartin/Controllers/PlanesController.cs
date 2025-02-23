@@ -26,6 +26,10 @@ namespace LockheedMartin.Controllers
         public async Task<IActionResult> Index()
         {
             var applicationDbContext = _context.Planes.Include(p => p.PlaneType);
+            var planeTypes = _context.PlaneTypes.ToList();
+
+            ViewBag.PlaneTypes = planeTypes;
+
             return View(await applicationDbContext.ToListAsync());
         }
 

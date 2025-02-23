@@ -28,6 +28,26 @@ namespace LockheedMartin.Controllers
         public async Task<IActionResult> Index()
         {
             var applicationDbContext = _context.Inquiries.Include(i => i.Plane);
+
+            // Get unique countries for filters
+            var countries = _context.Inquiries
+                .Select(i => i.Country)
+                .Distinct()
+                .OrderBy(c => c)
+                .ToList();
+
+            // Get unique plane names for filters
+            var planeNames = _context.Inquiries
+                .Where(i => i.Plane != null) // Ensure Plane is not null
+                .Select(i => i.Plane.Name)
+                .Distinct()
+                .OrderBy(name => name)
+                .ToList();
+
+            // Pass data to the view
+            ViewBag.Countries = countries;
+            ViewBag.PlaneNames = planeNames;
+
             return View(await applicationDbContext.ToListAsync());
         }
 

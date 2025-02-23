@@ -1,5 +1,4 @@
 ﻿@model IEnumerable<LockheedMartin.Models.Plane>
-
 @{
     ViewData["Title"] = "Index";
 }
@@ -10,58 +9,76 @@
     <a asp-action="Create">Нов Самолет</a>
     <a asp-controller="PlaneTypes" asp-action="Index">Типове самолети</a>
 </p>
-<table class="table">
+
+<!-- Toggle Button -->
+<button id="filterToggle">Филтър</button>
+
+<!-- Sidebar for Filters -->
+<div id="filterSidebar">
+    <h3>Филтри</h3>
+    <div>
+        <h5>Типове</h5>
+        @foreach (var planeType in ViewBag.PlaneTypes)
+        {
+            <label>
+                <input type="checkbox" name="planeType" value="@planeType.Name">
+                @planeType.Name
+            </label>
+        }
+    </div>
+    <div>
+        <h5>Наличен</h5>
+        <label><input type="checkbox" name="isAvailable" value="Да"> Да</label>
+        <label><input type="checkbox" name="isAvailable" value="Не"> Не</label>
+    </div>
+    <button id="applyFilters">Приложи</button>
+    <button id="clearFilters">Изчисти</button>
+</div>
+
+<!-- Overlay -->
+<div id="overlay"></div>
+
+<!-- DataTable -->
+<table id="planesTable" class="table display">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Specification)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.IsAvailable)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.PlaneType)
-            </th>
-            <th>
-                Image
-            </th>
-            <th></th>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.Specification)</th>
+            <th>@Html.DisplayNameFor(model => model.IsAvailable)</th>
+            <th>@Html.DisplayNameFor(model => model.PlaneType.Name)</th>
+            <th>Image</th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Specification)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.IsAvailable)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.PlaneType.Name)
-            </td>
-            <td>
-            @if (!string.IsNullOrEmpty(item.ImagePath))
-            {
-                <img src="@item.ImagePath" alt="Plane Image" style="width: 100px; height: auto;" />
-            }
-            else
-            {
-                <span>Няма снимка</span>
-            }
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Specification)</td>
+                <td>@(item.IsAvailable ? "Да" : "Не")</td>
+                <td>@Html.DisplayFor(modelItem => item.PlaneType.Name)</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <img src="@item.ImagePath" alt="Plane Image" style="width: 100px; height: auto;" />
+                    }
+                    else
+                    {
+                        <span>Няма снимка</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
+
+<!-- External CSS and JS -->
+
+<link rel="stylesheet" href="~/css/planes.css" />
+<script src="~/js/planes.js"></script>
