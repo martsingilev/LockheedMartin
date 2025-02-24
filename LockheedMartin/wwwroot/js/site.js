@@ -11,7 +11,6 @@ forms.forEach(form => {
             const fileExtension = file.name.split('.').pop().toLowerCase();
             if (!allowedExtensions.includes('.' + fileExtension)) {
                 alert('Only .jpg or .jpeg files are allowed.');
-                console.log("penis");
                 event.preventDefault();
                 return;
             }
