@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace LockheedMartin.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250221121332_init")]
-    partial class init
+    [Migration("20250311154221_Init")]
+    partial class Init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -141,7 +141,7 @@ namespace LockheedMartin.Migrations
                     b.Property<int>("PlaneId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("Status")
+                    b.Property<int>("Status")
                         .HasColumnType("int");
 
                     b.Property<string>("Subject")
@@ -171,7 +171,6 @@ namespace LockheedMartin.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("ChangedById")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<int>("InquiryId")
@@ -186,7 +185,7 @@ namespace LockheedMartin.Migrations
 
                     b.HasIndex("InquiryId");
 
-                    b.ToTable("InquiryStatusHistory");
+                    b.ToTable("StatusHistories");
                 });
 
             modelBuilder.Entity("LockheedMartin.Models.Plane", b =>
@@ -196,9 +195,6 @@ namespace LockheedMartin.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("ImagePath")
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsAvailable")
                         .HasColumnType("bit");
@@ -219,6 +215,28 @@ namespace LockheedMartin.Migrations
                     b.HasIndex("PlaneTypeId");
 
                     b.ToTable("Planes");
+                });
+
+            modelBuilder.Entity("LockheedMartin.Models.PlaneImage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ImagePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PlaneId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlaneId");
+
+                    b.ToTable("PlaneImage");
                 });
 
             modelBuilder.Entity("LockheedMartin.Models.PlaneType", b =>
@@ -394,12 +412,10 @@ namespace LockheedMartin.Migrations
                 {
                     b.HasOne("LockheedMartin.Models.ApplicationUser", "ChangedBy")
                         .WithMany()
-                        .HasForeignKey("ChangedById")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("ChangedById");
 
                     b.HasOne("LockheedMartin.Models.Inquiry", "Inquiry")
-                        .WithMany("StatusHistory")
+                        .WithMany("StatusHistories")
                         .HasForeignKey("InquiryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -418,6 +434,17 @@ namespace LockheedMartin.Migrations
                         .IsRequired();
 
                     b.Navigation("PlaneType");
+                });
+
+            modelBuilder.Entity("LockheedMartin.Models.PlaneImage", b =>
+                {
+                    b.HasOne("LockheedMartin.Models.Plane", "Plane")
+                        .WithMany("Images")
+                        .HasForeignKey("PlaneId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Plane");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -473,7 +500,12 @@ namespace LockheedMartin.Migrations
 
             modelBuilder.Entity("LockheedMartin.Models.Inquiry", b =>
                 {
-                    b.Navigation("StatusHistory");
+                    b.Navigation("StatusHistories");
+                });
+
+            modelBuilder.Entity("LockheedMartin.Models.Plane", b =>
+                {
+                    b.Navigation("Images");
                 });
 
             modelBuilder.Entity("LockheedMartin.Models.PlaneType", b =>

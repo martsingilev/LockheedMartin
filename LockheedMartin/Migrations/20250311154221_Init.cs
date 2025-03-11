@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace LockheedMartin.Migrations
 {
     /// <inheritdoc />
-    public partial class init : Migration
+    public partial class Init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -183,7 +183,6 @@ namespace LockheedMartin.Migrations
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Specification = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     IsAvailable = table.Column<bool>(type: "bit", nullable: false),
-                    ImagePath = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     PlaneTypeId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
@@ -212,7 +211,7 @@ namespace LockheedMartin.Migrations
                     Country = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     City = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Status = table.Column<int>(type: "int", nullable: true),
+                    Status = table.Column<int>(type: "int", nullable: false),
                     PlaneId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
@@ -227,27 +226,46 @@ namespace LockheedMartin.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "InquiryStatusHistory",
+                name: "PlaneImage",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ImagePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    PlaneId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PlaneImage", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_PlaneImage_Planes_PlaneId",
+                        column: x => x.PlaneId,
+                        principalTable: "Planes",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "StatusHistories",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     NewStatus = table.Column<int>(type: "int", nullable: false),
-                    ChangedById = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ChangedById = table.Column<string>(type: "nvarchar(450)", nullable: true),
                     ChangedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     InquiryId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_InquiryStatusHistory", x => x.Id);
+                    table.PrimaryKey("PK_StatusHistories", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_InquiryStatusHistory_AspNetUsers_ChangedById",
+                        name: "FK_StatusHistories_AspNetUsers_ChangedById",
                         column: x => x.ChangedById,
                         principalTable: "AspNetUsers",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                     table.ForeignKey(
-                        name: "FK_InquiryStatusHistory_Inquiries_InquiryId",
+                        name: "FK_StatusHistories_Inquiries_InquiryId",
                         column: x => x.InquiryId,
                         principalTable: "Inquiries",
                         principalColumn: "Id",
@@ -299,19 +317,24 @@ namespace LockheedMartin.Migrations
                 column: "PlaneId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_InquiryStatusHistory_ChangedById",
-                table: "InquiryStatusHistory",
-                column: "ChangedById");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_InquiryStatusHistory_InquiryId",
-                table: "InquiryStatusHistory",
-                column: "InquiryId");
+                name: "IX_PlaneImage_PlaneId",
+                table: "PlaneImage",
+                column: "PlaneId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Planes_PlaneTypeId",
                 table: "Planes",
                 column: "PlaneTypeId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_StatusHistories_ChangedById",
+                table: "StatusHistories",
+                column: "ChangedById");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_StatusHistories_InquiryId",
+                table: "StatusHistories",
+                column: "InquiryId");
         }
 
         /// <inheritdoc />
@@ -333,7 +356,10 @@ namespace LockheedMartin.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "InquiryStatusHistory");
+                name: "PlaneImage");
+
+            migrationBuilder.DropTable(
+                name: "StatusHistories");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");

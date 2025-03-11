@@ -6,51 +6,64 @@
 
 <h1>Details</h1>
 
-<div>
-    <h4>Plane</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Specification)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Specification)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.IsAvailable)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.IsAvailable)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PlaneType)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PlaneType.Name)
-        </dd>
-        <dt class="col-sm-2">
-            Снимка
-        </dt>
-        <dd class="col-sm-10">
-            @if (!string.IsNullOrEmpty(Model.ImagePath))
+<div class="plane-details-container">
+    <div class="plane-header">
+        <h2>@Model.Name</h2>
+        <p><strong>Тип:</strong> @Model.PlaneType?.Name</p>
+    </div>
+
+    <!-- Main Image Section -->
+    <div class="main-image-section">
+        @if (Model.Images != null && Model.Images.Any())
+        {
+            var firstImage = Model.Images.First(); // Get the first image as the main image
+            <img id="mainImage" src="@firstImage.ImagePath" alt="Main Plane Image" class="main-image" />
+        }
+        else
+        {
+            <div class="no-image">Няма налична снимка</div>
+        }
+
+        <!-- Thumbnail Gallery -->
+        <div class="thumbnail-gallery">
+            @if (Model.Images != null && Model.Images.Count > 1)
             {
-                <img src="@Model.ImagePath" alt="Plane Image" style="width: 100px;" />
+                foreach (var image in Model.Images)
+                {
+                    <img src="@image.ImagePath" alt="Thumbnail" class="thumbnail" onclick="changeMainImage('@image.ImagePath')" />
+                }
             }
-            else
-            {
-                <span>Не е налична снимка</span>
-            }
-        </dd>
-    </dl>
+        </div>
+    </div>
+
+    <!-- Plane Details Section -->
+    <div class="plane-info">
+        <h3>Информация за самолета</h3>
+        <dl class="row">
+            <dt class="col-sm-4">Име:</dt>
+            <dd class="col-sm-8">@Model.Name</dd>
+
+            <dt class="col-sm-4">Спецификация:</dt>
+            <dd class="col-sm-8">@Model.Specification</dd>
+
+            <dt class="col-sm-4">Наличност:</dt>
+            <dd class="col-sm-8">@(Model.IsAvailable ? "Да" : "Не")</dd>
+
+            <dt class="col-sm-4">Тип:</dt>
+            <dd class="col-sm-8">@Model.PlaneType?.Name</dd>
+        </dl>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">Редактиране</a>
+        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="@Model?.Id" class="btn btn-secondary">Запитване</a>
+        <a asp-action="Index" class="btn btn-light">Обратно към списъка</a>
+    </div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="@Model?.Id">Запитване</a> |
-    <a asp-action="Index">Back to List</a>
-</div>
+
+<!-- External CSS -->
+<link rel="stylesheet" href="~/css/plane-details.css" />
+
+<!-- External JS -->
+<script src="~/js/plane-details.js"></script>

@@ -6,7 +6,9 @@ namespace LockheedMartin.Models.ViewModels
     public class PlaneViewModel : Plane
     {
         [Display(Name = "Качване на снимка")]
-        [AllowedImage(".jpg,.jpeg", 15)]
-        public IFormFile? ImageFile { get; set; }
+        public List<IFormFile>? ImageFiles { get; set; }
+
+        [Display(Name = "Изтриване на изображения")]
+        public List<int>? ImagesToDelete { get; set; } // IDs of images to delete
     }
 }

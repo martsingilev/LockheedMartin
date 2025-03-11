@@ -9,33 +9,46 @@
 <h4>Plane</h4>
 <hr />
 <div class="row">
-    <div class="col-md-4">
+    <div class="col-md-6">
         <form asp-action="Create" method="post" enctype="multipart/form-data">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- Plane Name -->
             <div class="form-group">
                 <label asp-for="Name" class="control-label"></label>
                 <input asp-for="Name" class="form-control" />
                 <span asp-validation-for="Name" class="text-danger"></span>
             </div>
+
+            <!-- Specification -->
             <div class="form-group">
                 <label asp-for="Specification" class="control-label"></label>
-                <input asp-for="Specification" class="form-control" />
+                <textarea asp-for="Specification" class="form-control"></textarea>
                 <span asp-validation-for="Specification" class="text-danger"></span>
             </div>
+
+            <!-- Availability -->
             <div class="form-group form-check">
-                <label class="form-check-label">
-                    <input class="form-check-input" asp-for="IsAvailable" /> @Html.DisplayNameFor(model => model.IsAvailable)
-                </label>
+                <label asp-for="IsAvailable" class="control-label"></label>
+                <input asp-for="IsAvailable" class="form-check-input" />
+                <span asp-validation-for="IsAvailable" class="text-danger"></span>
             </div>
+
+            <!-- Plane Type -->
             <div class="form-group">
                 <label asp-for="PlaneTypeId" class="control-label"></label>
-                <select asp-for="PlaneTypeId" class ="form-control" asp-items="ViewBag.PlaneTypeId"></select>
+                <select asp-for="PlaneTypeId" class="form-control" asp-items="ViewBag.PlaneTypeId"></select>
+                <span asp-validation-for="PlaneTypeId" class="text-danger"></span>
             </div>
-            <div>
-                <label asp-for="ImageFile"></label>
-                <input asp-for="ImageFile" type="file" />
-                <span asp-validation-for="ImageFile"></span>
+
+            <!-- Upload Multiple Images -->
+            <div class="form-group">
+                <label asp-for="ImageFiles" class="control-label"></label>
+                <input asp-for="ImageFiles" type="file" multiple class="form-control" />
+                <span asp-validation-for="ImageFiles" class="text-danger"></span>
             </div>
+
+            <!-- Submit Button -->
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
             </div>
@@ -46,8 +59,3 @@
 <div>
     <a asp-action="Index">Back to List</a>
 </div>
-
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-    <script src="~/js/site.js"></script>
-}

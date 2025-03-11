@@ -19,7 +19,8 @@ namespace LockheedMartin.Models
         [Required(ErrorMessage = "Статус на наличност е задължителен.")]
         public bool IsAvailable { get; set; }
 
-        public string? ImagePath { get; set; }
+        // Navigation property for multiple images
+        public ICollection<PlaneImage> Images { get; set; } = new List<PlaneImage>();
 
         // Foreign key to PlaneType
         [Display(Name = "Тип")]
@@ -29,5 +30,15 @@ namespace LockheedMartin.Models
         [Display(Name = "Тип")]
         [ForeignKey("PlaneTypeId")]
         public virtual PlaneType? PlaneType { get; set; }
+    }
+
+    public class PlaneImage
+    {
+        public int Id { get; set; }
+        public string ImagePath { get; set; } // Path to the image in wwwroot
+        public int PlaneId { get; set; } // Foreign key to Plane
+
+        [ForeignKey("PlaneId")]
+        public virtual Plane Plane { get; set; }
     }
 }

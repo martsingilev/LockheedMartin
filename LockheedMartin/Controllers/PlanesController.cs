@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
@@ -22,10 +21,24 @@ namespace LockheedMartin.Controllers
             _webHostEnvironment = webHostEnvironment;
         }
 
+        public IActionResult Catalog()
+        {
+            var applicationDbContext = _context.Planes
+                .Include(p => p.PlaneType)
+                .Include(p => p.Images);
+            var planeTypes = _context.PlaneTypes.ToList();
+
+            ViewBag.PlaneTypes = planeTypes;
+
+            return View(applicationDbContext.ToList());
+        }
+
         // GET: Planes
         public async Task<IActionResult> Index()
         {
-            var applicationDbContext = _context.Planes.Include(p => p.PlaneType);
+            var applicationDbContext = _context.Planes
+                .Include(p => p.PlaneType)
+                .Include(p => p.Images);
             var planeTypes = _context.PlaneTypes.ToList();
 
             ViewBag.PlaneTypes = planeTypes;
@@ -43,6 +56,7 @@ namespace LockheedMartin.Controllers
 
             var plane = await _context.Planes
                 .Include(p => p.PlaneType)
+                .Include(p => p.Images)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (plane == null)
             {
@@ -68,30 +82,36 @@ namespace LockheedMartin.Controllers
         {
             if (ModelState.IsValid)
             {
-                string uniqueFileName = null;
-
-                // Save the uploaded image to wwwroot/Images
-                if (viewModel.ImageFile != null)
-                {
-                    string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "Images");
-                    uniqueFileName = Guid.NewGuid().ToString() + "_" + viewModel.ImageFile.FileName;
-                    string filePath = Path.Combine(uploadsFolder, uniqueFileName);
-
-                    using (var fileStream = new FileStream(filePath, FileMode.Create))
-                    {
-                        await viewModel.ImageFile.CopyToAsync(fileStream);
-                    }
-                }
-
-                // Map the ViewModel to the Plane entity
                 var plane = new Plane
                 {
                     Name = viewModel.Name,
                     Specification = viewModel.Specification,
-                    IsAvailable = true, // Default value
+                    IsAvailable = viewModel.IsAvailable,
                     PlaneTypeId = viewModel.PlaneTypeId,
-                    ImagePath = uniqueFileName != null ? "/Images/" + uniqueFileName : null
+                    Images = new List<PlaneImage>()
                 };
+
+                // Handle multiple image uploads
+                if (viewModel.ImageFiles != null && viewModel.ImageFiles.Count > 0)
+                {
+                    foreach (var file in viewModel.ImageFiles)
+                    {
+                        string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "Images");
+                        string uniqueFileName = Guid.NewGuid().ToString() + "_" + file.FileName;
+                        string filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+                        using (var fileStream = new FileStream(filePath, FileMode.Create))
+                        {
+                            await file.CopyToAsync(fileStream);
+                        }
+
+                        // Add the image to the plane's images collection
+                        plane.Images.Add(new PlaneImage
+                        {
+                            ImagePath = "/Images/" + uniqueFileName
+                        });
+                    }
+                }
 
                 _context.Add(plane);
                 await _context.SaveChangesAsync();
@@ -109,7 +129,10 @@ namespace LockheedMartin.Controllers
                 return NotFound();
             }
 
-            var plane = await _context.Planes.FindAsync(id);
+            var plane = await _context.Planes
+                .Include(p => p.Images) // Include related images
+                .FirstOrDefaultAsync(p => p.Id == id);
+
             if (plane == null)
             {
                 return NotFound();
@@ -123,12 +146,13 @@ namespace LockheedMartin.Controllers
                 Specification = plane.Specification,
                 IsAvailable = plane.IsAvailable,
                 PlaneTypeId = plane.PlaneTypeId,
-                ImagePath = plane.ImagePath // Pass the existing image path (can be null)
+                Images = plane.Images,
+                ImagesToDelete = new List<int>() // Initialize the list for deletion
             };
 
-            ViewData["PlaneTypeId"] = new SelectList(_context.PlaneTypes, "Id", "Name");
+            ViewData["PlaneTypeId"] = new SelectList(_context.PlaneTypes, "Id", "Name", plane.PlaneTypeId);
 
-            return View(viewModel); // Ensure the ViewModel is passed to the view
+            return View(viewModel);
         }
 
         // POST: Planes/Edit/5
@@ -148,7 +172,10 @@ namespace LockheedMartin.Controllers
                 try
                 {
                     // Retrieve the existing Plane entity from the database
-                    var plane = await _context.Planes.FindAsync(id);
+                    var plane = await _context.Planes
+                        .Include(p => p.Images) // Include related images
+                        .FirstOrDefaultAsync(p => p.Id == id);
+
                     if (plane == null)
                     {
                         return NotFound();
@@ -160,31 +187,47 @@ namespace LockheedMartin.Controllers
                     plane.IsAvailable = viewModel.IsAvailable;
                     plane.PlaneTypeId = viewModel.PlaneTypeId;
 
-                    // Handle image upload
-                    if (viewModel.ImageFile != null)
+                    // Handle image deletions
+                    if (viewModel.ImagesToDelete != null && viewModel.ImagesToDelete.Any())
                     {
-                        // Save the new image
-                        string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "Images");
-                        string uniqueFileName = Guid.NewGuid().ToString() + "_" + viewModel.ImageFile.FileName;
-                        string filePath = Path.Combine(uploadsFolder, uniqueFileName);
-
-                        using (var fileStream = new FileStream(filePath, FileMode.Create))
+                        foreach (var imageId in viewModel.ImagesToDelete)
                         {
-                            await viewModel.ImageFile.CopyToAsync(fileStream);
-                        }
-
-                        // Delete the old image if it exists
-                        if (!string.IsNullOrEmpty(plane.ImagePath))
-                        {
-                            string oldFilePath = Path.Combine(_webHostEnvironment.WebRootPath, plane.ImagePath.TrimStart('/'));
-                            if (System.IO.File.Exists(oldFilePath))
+                            var imageToDelete = plane.Images.FirstOrDefault(i => i.Id == imageId);
+                            if (imageToDelete != null)
                             {
-                                System.IO.File.Delete(oldFilePath);
+                                // Delete the image file from wwwroot
+                                string imagePath = Path.Combine(_webHostEnvironment.WebRootPath, imageToDelete.ImagePath.TrimStart('/'));
+                                if (System.IO.File.Exists(imagePath))
+                                {
+                                    System.IO.File.Delete(imagePath);
+                                }
+
+                                // Remove the image from the database
+                                plane.Images.Remove(imageToDelete);
                             }
                         }
+                    }
 
-                        // Update the ImagePath with the new file name
-                        plane.ImagePath = "/Images/" + uniqueFileName;
+                    // Handle new image uploads
+                    if (viewModel.ImageFiles != null && viewModel.ImageFiles.Count > 0)
+                    {
+                        foreach (var file in viewModel.ImageFiles)
+                        {
+                            string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "Images");
+                            string uniqueFileName = Guid.NewGuid().ToString() + "_" + file.FileName;
+                            string filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+                            using (var fileStream = new FileStream(filePath, FileMode.Create))
+                            {
+                                await file.CopyToAsync(fileStream);
+                            }
+
+                            // Add the new image to the plane's images collection
+                            plane.Images.Add(new PlaneImage
+                            {
+                                ImagePath = "/Images/" + uniqueFileName
+                            });
+                        }
                     }
 
                     // Save changes to the database
@@ -207,7 +250,7 @@ namespace LockheedMartin.Controllers
             }
 
             // Repopulate the dropdown if validation fails
-            ViewData["PlaneTypeId"] = new SelectList(_context.PlaneTypes, "PlaneTypeId", "Name", viewModel.PlaneTypeId);
+            ViewData["PlaneTypeId"] = new SelectList(_context.PlaneTypes, "Id", "Name", viewModel.PlaneTypeId);
 
             return View(viewModel);
         }
@@ -221,8 +264,9 @@ namespace LockheedMartin.Controllers
             }
 
             var plane = await _context.Planes
-                .Include(p => p.PlaneType)
-                .FirstOrDefaultAsync(m => m.Id == id);
+                .Include(p => p.Images) // Include related images
+                .FirstOrDefaultAsync(p => p.Id == id);
+
             if (plane == null)
             {
                 return NotFound();
@@ -237,6 +281,16 @@ namespace LockheedMartin.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var plane = await _context.Planes.FindAsync(id);
+
+            foreach (var image in plane.Images)
+            {
+                string imagePath = Path.Combine(_webHostEnvironment.WebRootPath, image.ImagePath.TrimStart('/'));
+                if (System.IO.File.Exists(imagePath))
+                {
+                    System.IO.File.Delete(imagePath);
+                }
+            }
+
             if (plane != null)
             {
                 _context.Planes.Remove(plane);

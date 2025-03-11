@@ -1,0 +1,61 @@
+﻿@model IEnumerable<LockheedMartin.Models.Plane>
+@{
+    ViewData["Title"] = "Catalog";
+}
+
+<h1>Catalog</h1>
+
+<!-- Search and Filter -->
+<div class="filters">
+    <label for="planeTypeFilter">Филтрирай по тип:</label>
+    <select id="planeTypeFilter" class="form-control">
+        <option value="">Всички</option>
+        @foreach (var planeType in ViewBag.PlaneTypes)
+        {
+            <option value="@planeType.Name">@planeType.Name</option>
+        }
+    </select>
+    <input type="text" id="searchBox" placeholder="Търсене..." class="form-control" />
+</div>
+
+<!-- Catalog Grid -->
+<div id="catalog-grid" class="catalog-grid">
+    @foreach (var plane in Model)
+    {
+        <div class="catalog-tile" data-plane-id="@plane.Id" data-plane-type="@plane.PlaneType?.Name" data-plane-name="@plane.Name">
+            <!-- Plane Image -->
+            <a asp-action="Details" asp-route-id="@plane.Id" class="catalog-tile-link">
+                <div class="image-container">
+                    @if (plane.Images != null && plane.Images.Any())
+                    {
+                        var firstImage = plane.Images.First();
+                        <img src="@firstImage.ImagePath" alt="Plane Image" class="plane-image" />
+                    }
+                    else
+                    {
+                        <div class="no-image">Няма снимка</div>
+                    }
+                </div>
+
+                <!-- Tile Content -->
+                <div class="tile-content">
+                    <h3>@plane.Name</h3>
+                    <p>@plane.PlaneType?.Name</p>
+                </div>
+            </a>
+        </div>
+    }
+</div>
+
+<!-- Pagination Controls -->
+<div id="pagination-controls" class="pagination">
+    <button id="prev-page">Предишна</button>
+    <span id="page-info"></span>
+    <button id="next-page">Следваща</button>
+</div>
+
+<!-- External CSS -->
+<link rel="stylesheet" href="~/css/catalog.css" />
+
+<!-- External JS -->
+<script src="~/js/catalog.js"></script>
