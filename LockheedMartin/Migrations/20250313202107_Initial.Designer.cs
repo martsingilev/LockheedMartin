@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace LockheedMartin.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250311154221_Init")]
-    partial class Init
+    [Migration("20250313202107_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

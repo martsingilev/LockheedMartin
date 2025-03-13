@@ -80,6 +80,31 @@ namespace LockheedMartin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(PlaneViewModel viewModel)
         {
+            foreach (var file in viewModel.ImageFiles)
+            {
+                bool isValid = true;
+
+                // Validate file size (max 15 KB)
+                if (file.Length > 15 * 1024) // 15 KB = 15 * 1024 bytes
+                {
+                    isValid = false;
+                }
+
+                // Validate file format (only JPG or JPEG)
+                var allowedExtensions = new[] { ".jpg", ".jpeg" };
+                var fileExtension = Path.GetExtension(file.FileName)?.ToLowerInvariant();
+                if (!allowedExtensions.Contains(fileExtension))
+                {
+                    isValid = false;
+                }
+
+                // Add a consistent error message
+                if (!isValid)
+                {
+                    ModelState.AddModelError("NewImages", "Файлът трябва да бъде под 15 KB и в JPG или JPEG формат.");
+                }
+            }
+
             if (ModelState.IsValid)
             {
                 var plane = new Plane
