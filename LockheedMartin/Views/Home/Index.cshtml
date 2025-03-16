@@ -1,8 +1,109 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Начало";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Добре дошли в Lockheed Martin</h1>
+        <p class="subtitle">Предвождащи иновациите в авиацията и отбраната от 1912 г.</p>
+        <a href="#history" class="btn">Научете повече</a>
+    </div>
+    <img src="~/images/lockheed-martin-hero.jpg" alt="Lockheed Martin самолет" class="hero-image">
+</section>
+
+<!-- History Section -->
+<section id="history" class="history-section">
+    <div class="container">
+        <h2>Нашето наследство: Век на иновации</h2>
+        <p>
+            Основана през 1912 г. от Алън и Малколм Лаукхед, Lockheed Martin се превърна в един от водещите играчи в света на авиацията и отбраната. От първия дървен самолет до разработването на най-съвременните технологии за невидимост, Lockheed Martin постоянно разширява границите на възможното.
+        </p>
+        <p>
+            През годините Lockheed Martin е отговорна за иконични проекти като SR-71 Блекбард, F-35 Лайтинг II, марсохода Персевиърънс и много други. Нашето стремеж към иновации гарантира, че оставаме в челните редици на глобалната сигурност и изследването на космоса.
+        </p>
+    </div>
+    <div class="image-gallery">
+        <div class="gallery-item">
+            <img src="~/images/sr71-blackbird.jpg" alt="SR-71 Блекбард">
+            <div class="overlay">
+                <h3>SR-71 Блекбард</h3>
+                <p>Известен като най-бързият самолет в света.</p>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="~/images/f35-lightning.jpg" alt="F-35 Лайтинг II">
+            <div class="overlay">
+                <h3>F-35 Лайтинг II</h3>
+                <p>Най-съвременният многоцелеви изтребител.</p>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="~/images/mars-rover.jpg" alt="Марсоход Персевиърънс">
+            <div class="overlay">
+                <h3>Марсоход Персевиърънс</h3>
+                <p>Роботизиран изследовател на Марс.</p>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="~/images/u2-spy-plane.jpg" alt="U-2 Шпионски самолет">
+            <div class="overlay">
+                <h3>U-2 Шпионски самолет</h3>
+                <p>Иконичен високопланиращ шпионски самолет.</p>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="~/images/c130-hercules.jpg" alt="C-130 Херкулес">
+            <div class="overlay">
+                <h3>C-130 Херкулес</h3>
+                <p>Воен транспортен самолет с дългогодишна служба.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission Statement Section -->
+<section class="mission-section">
+    <div class="container">
+        <h2>Нашата мисия</h2>
+        <p>
+            В Lockheed Martin нашата мисия е проста: да решаваме сложни предизвикателства и да правим света по-безопасен. Независимо дали става дума за защита на нашите небеса, изследване на далечни планети или напредък в устойчивите технологии, ние сме ангажирани да предоставяме решения, които формират бъдещето.
+        </p>
+    </div>
+</section>
+
+<!-- Fun Facts Section -->
+<section class="fun-facts-section">
+    <div class="container">
+        <h2>Интересни факти за Lockheed Martin</h2>
+        <div class="fact-cards">
+            <div class="fact-card">
+                <h3>100+ ГОДИНИ ИНОВАЦИИ</h3>
+                <p>От основаването си през 1912 г., Lockheed Martin е предвождал технологичните промени в авиацията и отбраната.</p>
+            </div>
+            <div class="fact-card">
+                <h3>НАЙ-БЪРЗИЯТ САМОЛЕТ</h3>
+                <p>SR-71 Блекбард достига скорост над 3,200 км/ч, което го прави най-бързият самолет в света.</p>
+            </div>
+            <div class="fact-card">
+                <h3>МАРСОХОД ПЕРСЕВИЪРЪНС</h3>
+                <p>Персевиърънс е първият марсоход, който търси следи от древен живот на Марс.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="cta-section">
+    <div class="cta-content">
+        <h2>Присъединете се към нас на нашето пътуване</h2>
+        <p>Разгледайте нашия каталог с най-съвременни самолети и научете за иновациите, които движат авиационната индустрия напред.</p>
+        <a href="/Catalog" class="btn">Вижте каталога</a>
+    </div>
+</section>
+
+<!-- External CSS -->
+<link rel="stylesheet" href="~/css/site.css" />
+
+<!-- External JS -->
+<script src="~/js/site.js"></script>
