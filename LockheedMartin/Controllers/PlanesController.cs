@@ -305,7 +305,9 @@ namespace LockheedMartin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var plane = await _context.Planes.FindAsync(id);
+            var plane = await _context.Planes
+                .Include(p => p.Images) // Include related images
+                .FirstOrDefaultAsync(p => p.Id == id);
 
             foreach (var image in plane.Images)
             {
