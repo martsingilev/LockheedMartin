@@ -121,7 +121,7 @@ namespace LockheedMartin.Controllers
                 {
                     foreach (var file in viewModel.ImageFiles)
                     {
-                        string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "Images");
+                        string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "Images/Planes");
                         string uniqueFileName = Guid.NewGuid().ToString() + "_" + file.FileName;
                         string filePath = Path.Combine(uploadsFolder, uniqueFileName);
 
@@ -133,7 +133,7 @@ namespace LockheedMartin.Controllers
                         // Add the image to the plane's images collection
                         plane.Images.Add(new PlaneImage
                         {
-                            ImagePath = "/Images/" + uniqueFileName
+                            ImagePath = "/Images/Planes/" + uniqueFileName
                         });
                     }
                 }
@@ -238,7 +238,7 @@ namespace LockheedMartin.Controllers
                     {
                         foreach (var file in viewModel.ImageFiles)
                         {
-                            string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "Images");
+                            string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "Images/Planes");
                             string uniqueFileName = Guid.NewGuid().ToString() + "_" + file.FileName;
                             string filePath = Path.Combine(uploadsFolder, uniqueFileName);
 
@@ -250,7 +250,7 @@ namespace LockheedMartin.Controllers
                             // Add the new image to the plane's images collection
                             plane.Images.Add(new PlaneImage
                             {
-                                ImagePath = "/Images/" + uniqueFileName
+                                ImagePath = "/Images/Planes/" + uniqueFileName
                             });
                         }
                     }

@@ -1,109 +1,375 @@
-﻿@{
-    ViewData["Title"] = "Начало";
+﻿@using LockheedMartin.Enums
+@model LockheedMartin.Models.Inquiry
+
+@{
+    ViewBag.Title = "Lockheed Martin";
 }
 
-<!-- Hero Section -->
-<section class="hero">
-    <div class="hero-content">
-        <h1>Добре дошли в Lockheed Martin</h1>
-        <p class="subtitle">Предвождащи иновациите в авиацията и отбраната от 1912 г.</p>
-        <a href="#history" class="btn">Научете повече</a>
+<!-- Hero Section with Background Image -->
+<!-- Hero Section with Better Text Visibility -->
+<section class="hero-section py-5 mb-4 text-white text-center d-flex align-items-center justify-content-center">
+    <div class="container py-5">
+        <div class="hero-content p-4">
+            <h1 class="display-3 fw-bold mb-4">Добре дошли в Lockheed Martin</h1>
+            <p class="lead fs-4 mb-5">Пионери в създаването на напреднали решения за авиацията и глобалната отбрана.</p>
+            <div class="d-grid gap-3 d-md-flex justify-content-md-center mt-4">
+                <a href="#inquiry" class="btn btn-outline-light btn-lg px-5 py-3">Направете запитване</a>
+                <a href="#products" class="btn btn-outline-light btn-lg px-5 py-3">Вижте самолети</a>
+            </div>
+        </div>
     </div>
-    <img src="~/images/lockheed-martin-hero.jpg" alt="Lockheed Martin самолет" class="hero-image">
 </section>
 
-<!-- History Section -->
-<section id="history" class="history-section">
+<!-- About Us Section -->
+<section class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <h2 class="fw-bold mb-3" style="color: var(--bs-heading-color);">За нас</h2>
+            <p class="lead">Lockheed Martin е глобална компания в областта на аерокосмическата и отбранителната сфера, сигурността и напредналите технологии с около 114 000 служители по целия свят.</p>
+            <p>Ние сме посветени на изследване, проектиране, разработка, производство, интегриране и поддържане на напреднали технологични системи, продукти и услуги. Нашата мисия е да решаваме сложни предизвикателства, да насърчаваме научните открития и да доставяме иновативни решения, за да помогнем на нашите клиенти да запазят хората в безопасност.</p>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm overflow-hidden">
+                <img src="/images/others/facilities.jpg" class="img-fluid" alt="Lockheed Martin Facility">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Mission Section-->
+<section class="container-fluid py-5" style="background-color: var(--bs-gray-100);">
     <div class="container">
-        <h2>Нашето наследство: Век на иновации</h2>
-        <p>
-            Основана през 1912 г. от Алън и Малколм Лаукхед, Lockheed Martin се превърна в един от водещите играчи в света на авиацията и отбраната. От първия дървен самолет до разработването на най-съвременните технологии за невидимост, Lockheed Martin постоянно разширява границите на възможното.
-        </p>
-        <p>
-            През годините Lockheed Martin е отговорна за иконични проекти като SR-71 Блекбард, F-35 Лайтинг II, C-5 Галакси и много други. Нашето стремеж към иновации гарантира, че оставаме в челните редици на глобалната сигурност и изследването на космоса.
-        </p>
-    </div>
-    <div class="image-gallery">
-        <div class="gallery-item">
-            <img src="~/images/sr71-blackbird.jpg" alt="SR-71 Блекбард">
-            <div class="overlay">
-                <h3>SR-71 Блекбард</h3>
-                <p>Известен като най-бързият самолет в света.</p>
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center mb-5">
+                <h2 class="fw-bold mb-4" style="color: var(--bs-heading-color);">Нашата мисия</h2>
+                <p class="lead mb-0">Укрепване на глобалната сигурност, задвижване на иновациите и решаване на сложни предизвикателства.</p>
             </div>
         </div>
-        <div class="gallery-item">
-            <img src="~/images/f35-lightning.jpg" alt="F-35 Лайтинг II">
-            <div class="overlay">
-                <h3>F-35 Лайтинг II</h3>
-                <p>Най-съвременният многоцелеви изтребител.</p>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-wrapper mb-4">
+                            <i class="bi bi-lightbulb fs-1" style="color: var(--bs-purple);"></i>
+                        </div>
+                        <h4 style="color: var(--bs-purple);">Иновации</h4>
+                        <p>Разширяване на границите на възможното чрез най-съвременните изследвания и разработки.</p>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="gallery-item">
-            <img src="~/images/c5-galaxy.jpg" alt="C-5 Галакси">
-            <div class="overlay">
-                <h3>C-5 Галакси</h3>
-                <p>Един от най-големите военни транспортни самолети в света.</p>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-wrapper mb-4">
+                            <i class="bi bi-award fs-1" style="color: var(--bs-primary);"></i>
+                        </div>
+                        <h4 style="color: var(--bs-primary);">Отличие</h4>
+                        <p>Доставяне на превъзходно качество във всичко, което правим, надхвърляйки очакванията.</p>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="gallery-item">
-            <img src="~/images/u2-spy-plane.jpg" alt="U-2 Шпионски самолет">
-            <div class="overlay">
-                <h3>U-2 Шпионски самолет</h3>
-                <p>Иконичен високопланиращ шпионски самолет.</p>
-            </div>
-        </div>
-        <div class="gallery-item">
-            <img src="~/images/c130-hercules.jpg" alt="C-130 Херкулес">
-            <div class="overlay">
-                <h3>C-130 Херкулес</h3>
-                <p>Воен транспортен самолет с дългогодишна служба.</p>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-wrapper mb-4">
+                            <i class="bi bi-shield-check fs-1" style="color: var(--bs-gray-700);"></i>
+                        </div>
+                        <h4 style="color: var(--bs-gray-700);">Честност</h4>
+                        <p>Спазване на най-високите етични стандарти и изграждане на доверие чрез честни отношения.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Mission Statement Section -->
-<section class="mission-section">
+<!-- Our Achievements Section -->
+<section class="container py-5">
+    <h2 class="fw-bold mb-4 text-center" style="color: var(--bs-heading-color);">Нашите постижения</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <img src="/images/planes/c130-hercules.jpg" class="card-img-top" alt="C-130 Hercules">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold" style="color: var(--bs-info);">C-130 Hercules</h5>
+                    <p class="card-text">Най-напредният тактически транспортен самолет в света, предлагайки превъзходна производителност и подобрени възможности.</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a asp-controller="Planes" asp-action="Details" asp-route-id="9" class=" btn btn-sm btn-outline-info">Научете повече</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <img src="/images/planes/f35-lightning.jpg" class="card-img-top" alt="F-35 Lightning II">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold" style="color: var(--bs-primary);">F-35 Lightning II</h5>
+                    <p class="card-text">Най-напредният многофункционален истребител в света, комбиниращ стелт технологии, сензорна интеграция и безпрецедентна осведоменост за ситуацията.</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a asp-controller="Planes" asp-action="Details" asp-route-id="6" class="btn btn-sm btn-outline-primary">Научете повече</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <img src="/images/planes/blackhawk.jpg" class="card-img-top" alt="Black Hawk Achievement">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold" style="color: var(--bs-gray-700);">Black Hawk Helicopter</h5>
+                    <p class="card-text">Най-изпитаният на поле на боя вертолет в света, известен с универсалността и надеждността си в най-изискващи условия.</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="#" class="btn btn-sm" style="border: 1px solid var(--bs-gray-700); color: var(--bs-gray-700);">Научете повече</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Products Section -->
+<section id="products" class="container-fluid py-5" style="background-color: var(--bs-light);">
     <div class="container">
-        <h2>Нашата мисия</h2>
-        <p>
-            В Lockheed Martin нашата мисия е проста: да решаваме сложни предизвикателства и да правим света по-безопасен. Независимо дали става дума за защита на нашите небеса, доставки на хуманитарна помощ или напредък в устойчивите технологии, ние сме ангажирани да предоставяме решения, които формират бъдещето.
-        </p>
+        <h2 class="fw-bold mb-4 text-center" style="color: var(--bs-heading-color);">Нашите самолети</h2>
+
+        <!-- Military Aircraft -->
+        <h3 class="fw-bold mb-4" style="color: var(--bs-primary);">Военни самолети</h3>
+        <div class="row g-4 mb-5">
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="/images/planes/f35-lightning.jpg" class="card-img-top" alt="F-35 Lightning II">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold" style="color: var(--bs-primary);">F-35 Lightning II</h5>
+                        <p class="card-text">Най-напредният многофункционален истребител в света със стелт технологии.</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="6" class="btn btn-sm btn-outline-primary">Запитване сега</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="/images/planes/c130-hercules.jpg" class="card-img-top" alt="C-130 Hercules">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold" style="color: var(--bs-primary);">C-130 Hercules</h5>
+                        <p class="card-text">Най-напредният тактически транспортен самолет с превъзходна производителност.</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="9" class="btn btn-sm btn-outline-primary">Запитване сега</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="/images/planes/c5-galaxy.jpg" class="card-img-top" alt="C-5M Super Galaxy">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold" style="color: var(--bs-primary);">C-5 Galaxy</h5>
+                        <p class="card-text">Най-големият транспортен самолет в американските военновъздушни сили.</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="7" class="btn btn-sm btn-outline-primary">Запитване сега</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Commercial Aircraft -->
+        <h3 class="fw-bold mb-4" style="color: var(--bs-info);">Граждански самолети</h3>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="/images/planes/lm-100j.jpg" class="card-img-top" alt="LM-100J Commercial Freighter">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold" style="color: var(--bs-info);">LM-100J Commercial Freighter</h5>
+                        <p class="card-text">Гражданска товарна версия на проверения C-130J Super Hercules.</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="#inquiry" class="btn btn-sm btn-outline-info">Запитване сега</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="/images/planes/m-28.png" class="card-img-top" alt="Sikorsky M-28">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold" style="color: var(--bs-info);">Sikorsky M-28</h5>
+                        <p class="card-text">Многоцелев самолет с възможности за късо излитане и кацане, подходящ за транспорт и специални задачи.</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="#inquiry" class="btn btn-sm btn-outline-info">Запитване сега</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="/images/planes/sikorsky-firehawk.jpg" class="card-img-top" alt="Sikorsky FIREHAWK aircraft">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold" style="color: var(--bs-info);">Sikorsky FIREHAWK aircraft</h5>
+                        <p class="card-text">Самолет, адаптиран за гасене на пожари и спешни операции, с висока надеждност.</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="#inquiry" class="btn btn-sm btn-outline-info">Запитване сега</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container text-center p-4">
+            <a asp-controller="Planes" asp-action="Catalog" class="btn btn-outline-light btn-lg px-5 py-3">Вижте още</a>
+        </div>
     </div>
 </section>
 
-<!-- Fun Facts Section -->
-<section class="fun-facts-section">
-    <div class="container">
-        <h2>Интересни факти за Lockheed Martin</h2>
-        <div class="fact-cards">
-            <div class="fact-card">
-                <h3>100+ ГОДИНИ ИНОВАЦИИ</h3>
-                <p>От основаването си през 1912 г., Lockheed Martin е предвождал технологичните промени в авиацията и отбраната.</p>
+<!-- Latest News Section -->
+<section class="container py-5">
+    <h2 class="fw-bold mb-4 text-center" style="color: var(--bs-heading-color);">Последни новини</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header text-white" style="background-color: var(--bs-primary);">Препоръчано</div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold" style="color: var(--bs-primary);">Подписан е нов договор за F-35</h5>
+                    <p class="text-muted small">15 март 2025</p>
+                    <p class="card-text">Lockheed Martin подписа нов договор за доставка на 50 самолета F-35 Lightning II на съюзнически нации.</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="https://www.bta.bg/bg/news/balkans/news/785380-rumaniya-i-sasht-podpisaha-protokol-za-pokupkata-na-32-nevidimi-iztrebitelya-f" class="btn btn-sm btn-outline-primary">Прочетете още</a>
+                </div>
             </div>
-            <div class="fact-card">
-                <h3>НАЙ-БЪРЗИЯТ САМОЛЕТ</h3>
-                <p>SR-71 Блекбард достига скорост над 3,200 км/ч, което го прави най-бързият самолет в света.</p>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header text-white" style="background-color: var(--bs-info);">Етапен показател</div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold" style="color: var(--bs-info);">C-130J достигна етапен показател</h5>
+                    <p class="text-muted small">28 февруари 2025</p>
+                    <p class="card-text">Флотът от C-130J Super Hercules достигна 2 милиона часа полет, демонстрирайки надеждността и универсалността си.</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="https://news.lockheedmartin.com/2019-10-15-Super-Herculean-Accomplishment-Global-C-130J-Fleet-Surpasses-2-Million-Flight-Hours" class="btn btn-sm btn-outline-info">Прочетете още</a>
+                </div>
             </div>
-            <div class="fact-card">
-                <h3>C-5 ГАЛАКСИ</h3>
-                <p>C-5 Галакси може да транспортира товари с тегло до 122 тона, като е един от най-големите самолети в света.</p>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header text-white" style="background-color: var(--bs-gray-700);">Иновации</div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold" style="color: var(--bs-gray-700);">Представен е концепт за следващо поколение самолети</h5>
+                    <p class="text-muted small">10 януари 2025</p>
+                    <p class="card-text">Lockheed Martin представи концепция за самолет от следващо поколение с революционна технология за задвижване.</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="https://www.novinite.bg/articles/99621/Amerikanska-kompaniya-razrabotva-novo-pokolenie-shpionski-samoleti" class="btn btn-sm" style="border: 1px solid var(--bs-gray-700); color: var(--bs-gray-700);">Прочетете още</a>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Call to Action Section -->
-<section class="cta-section">
-    <div class="cta-content">
-        <h2>Присъединете се към нас на нашето пътуване</h2>
-        <p>Разгледайте нашия каталог с най-съвременни самолети и научете за иновациите, които движат авиационната индустрия напред.</p>
-        <a asp-controller="Planes" asp-action="Catalog" class="btn">Вижте каталога</a>
+<!-- Inquiry Section with Updated Form -->
+<section id="inquiry" class="container-fluid py-5" style="background-color: var(--bs-primary-bg-subtle);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="fw-bold mb-4" style="color: var(--bs-heading-color);">Направете запитване</h2>
+                <p class="lead mb-4">Заинтересовани ли сте в нашите решения за авиация? Свържете се с нас за повече информация.</p>
+                <div class="card border-0 shadow">
+                    <div class="card-body p-4">
+                        <form asp-controller="Inquiries" asp-action="Create">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <div class="row g-3">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label asp-for="Subject" class="control-label"></label>
+                                        <input asp-for="Subject" class="form-control" placeholder="Въведете тема" />
+                                        <span asp-validation-for="Subject" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label asp-for="Email" class="control-label"></label>
+                                        <input asp-for="Email" class="form-control" placeholder="Въведете имейл" />
+                                        <span asp-validation-for="Email" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label asp-for="FirmName" class="control-label"></label>
+                                        <input asp-for="FirmName" class="form-control" placeholder="Името на фирмата" />
+                                        <span asp-validation-for="FirmName" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label asp-for="UIC" class="control-label"></label>
+                                        <input asp-for="UIC" class="form-control" placeholder="Единен идентификационен код" />
+                                        <span asp-validation-for="UIC" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label asp-for="Custodian" class="control-label"></label>
+                                        <input asp-for="Custodian" class="form-control" placeholder="Име на материално отговорното лице" />
+                                        <span asp-validation-for="Custodian" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label asp-for="Country" class="control-label"></label>
+                                        <select asp-for="Country" class="form-control" asp-items="@(new SelectList(Enum.GetValues(typeof(Country)), "Country"))">
+                                            <option value="">Изберете държава</option>
+                                        </select>
+                                        <span asp-validation-for="Country" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label asp-for="City" class="control-label"></label>
+                                        <input asp-for="City" class="form-control" placeholder="Въведете град" />
+                                        <span asp-validation-for="City" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label asp-for="Address" class="control-label"></label>
+                                        <input asp-for="Address" class="form-control" placeholder="Въведете адрес" />
+                                        <span asp-validation-for="Address" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <div class="form-group">
+                                        <label asp-for="Content" class="control-label"></label>
+                                        <textarea asp-for="Content" class="form-control" rows="4" placeholder="Въведете съдържание"></textarea>
+                                        <span asp-validation-for="Content" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <div class="form-group">
+                                        <label asp-for="PlaneId" class="control-label"></label>
+                                        <select asp-for="PlaneId" class="form-control" asp-items="ViewBag.PlaneId">
+                                            <option value="">Изберете самолет</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-12 text-center mt-4">
+                                    <div class="form-group">
+                                        <input type="submit" value="Изпрати запитване" class="btn btn-outline-light btn-lg px-5 py-3"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- External CSS -->
-<link rel="stylesheet" href="~/css/site.css" />
-
-<!-- External JS -->
-<script src="~/js/site.js"></script>
+<script>
+    function scrollToInquiry() {
+        setTimeout(() => {
+            const inquirySection = document.getElementById('inquiry');
+            if (inquirySection) {
+                inquirySection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }, 100);
+    }
+</script>

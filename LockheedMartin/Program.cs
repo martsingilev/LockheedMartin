@@ -52,6 +52,7 @@ using (var scope = app.Services.CreateScope())
     var services = scope.ServiceProvider;
     await SeedRoles.Initialize(services);
     await PlaneTypeSeeder.Initialize(services);
+    await PlaneSeeder.Initialize(services);
 }
 
 app.Run();
