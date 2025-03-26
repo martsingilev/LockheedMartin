@@ -1,61 +1,115 @@
 ﻿@model IEnumerable<LockheedMartin.Models.Plane>
 @{
-    ViewData["Title"] = "Catalog";
+    ViewData["Title"] = "Aircraft Catalog";
 }
 
-<h1>Catalog</h1>
-
-<!-- Search and Filter -->
-<div class="filters">
-    <label for="planeTypeFilter">Филтрирай по тип:</label>
-    <select id="planeTypeFilter" class="form-control">
-        <option value="">Всички</option>
-        @foreach (var planeType in ViewBag.PlaneTypes)
-        {
-            <option value="@planeType.Name">@planeType.Name</option>
-        }
-    </select>
-    <input type="text" id="searchBox" placeholder="Търсене..." class="form-control" />
-</div>
-
-<!-- Catalog Grid -->
-<div id="catalog-grid" class="catalog-grid">
-    @foreach (var plane in Model)
-    {
-        <div class="catalog-tile" data-plane-id="@plane.Id" data-plane-type="@plane.PlaneType?.Name" data-plane-name="@plane.Name">
-            <!-- Plane Image -->
-            <a asp-action="Details" asp-route-id="@plane.Id" class="catalog-tile-link">
-                <div class="image-container">
-                    @if (plane.Images != null && plane.Images.Any())
-                    {
-                        var firstImage = plane.Images.First();
-                        <img src="@firstImage.ImagePath" alt="Plane Image" class="plane-image" />
-                    }
-                    else
-                    {
-                        <div class="no-image">Няма снимка</div>
-                    }
-                </div>
-
-                <!-- Tile Content -->
-                <div class="tile-content">
-                    <h3>@plane.Name</h3>
-                    <p>@plane.PlaneType?.Name</p>
-                </div>
-            </a>
+<!-- Hero Section -->
+<section class="hero-section py-4 mb-4 text-white text-center d-flex align-items-center justify-content-center">
+    <div class="container py-4">
+        <div class="hero-content p-4">
+            <h1 class="display-4 fw-bold mb-3">Aircraft Catalog</h1>
+            <p class="lead mb-0">Explore our comprehensive range of military and commercial aircraft</p>
         </div>
-    }
+    </div>
+</section>
+
+<div class="container py-4">
+    <!-- Search and Filter Section -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <h2 class="h4 fw-bold mb-4" style="color: var(--bs-heading-color);">Find Your Aircraft</h2>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label for="planeTypeFilter" class="form-label">Filter by Type:</label>
+                    <select id="planeTypeFilter" class="form-select">
+                        <option value="">All Types</option>
+                        @foreach (var planeType in ViewBag.PlaneTypes)
+                        {
+                            <option value="@planeType.Name">@planeType.Name</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-8">
+                    <label for="searchBox" class="form-label">Search:</label>
+                    <div class="input-group">
+                        <input type="text" id="searchBox" placeholder="Search by name, model, or features..." class="form-control">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Count -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <p class="mb-0"><span id="results-count">@Model.Count()</span> aircraft found</p>
+    </div>
+
+    <!-- Catalog Grid -->
+    <div id="catalog-grid" class="row g-4 mb-4">
+        @foreach (var plane in Model)
+        {
+            <div class="col-md-6 col-lg-4 catalog-item" data-plane-id="@plane.Id" data-plane-type="@plane.PlaneType?.Name" data-plane-name="@plane.Name">
+                <div class="card h-100 border-0 shadow-sm hover-card">
+                    <a asp-action="Details" asp-route-id="@plane.Id" class="text-decoration-none">
+                        <div class="card-img-container">
+                            @if (plane.Images != null && plane.Images.Any())
+                            {
+                                var firstImage = plane.Images.First();
+                                <img src="@firstImage.ImagePath" alt="@plane.Name" class="card-img-top plane-image">
+                            }
+                            else
+                            {
+                                <div class="no-image d-flex align-items-center justify-content-center bg-light" style="height: 220px;">
+                                    <i class="bi bi-image text-secondary" style="font-size: 3rem;"></i>
+                                </div>
+                            }
+                            <div class="plane-type-badge" style="background-color: var(--bs-primary);">
+                                @plane.PlaneType?.Name
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title h5 fw-bold" style="color: var(--bs-heading-color);">@plane.Name</h3>
+                            <p class="card-text text-muted small mb-0">
+                                @(plane.Specification?.Length > 100 ? plane.Specification.Substring(0, 100) + "..." : plane.Specification)
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center">
+                            <button class="btn btn-sm btn-primary">View Details</button>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="text-center py-5 d-none">
+        <div class="py-5">
+            <i class="bi bi-search text-secondary" style="font-size: 3rem;"></i>
+            <h3 class="mt-3" style="color: var(--bs-heading-color);">No Aircraft Found</h3>
+            <p class="text-muted">Try adjusting your search or filter criteria</p>
+            <button id="reset-filters" class="btn btn-outline-primary mt-2">Reset Filters</button>
+        </div>
+    </div>
+
+    <!-- Pagination Controls -->
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            <li class="page-item disabled">
+                <a class="page-link" href="#" id="prev-page" tabindex="-1" aria-disabled="true">Previous</a>
+            </li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item">
+                <a class="page-link" href="#" id="next-page">Next</a>
+            </li>
+        </ul>
+    </nav>
 </div>
 
-<!-- Pagination Controls -->
-<div id="pagination-controls" class="pagination">
-    <button id="prev-page">Предишна</button>
-    <span id="page-info"></span>
-    <button id="next-page">Следваща</button>
-</div>
-
-<!-- External CSS -->
-<link rel="stylesheet" href="~/css/catalog.css" />
-
-<!-- External JS -->
-<script src="~/js/catalog.js"></script>
+@section Scripts {
+    <script src="~/js/catalog.js"></script>
+}

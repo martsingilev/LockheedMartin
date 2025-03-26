@@ -16,3 +16,74 @@
     margin: 0 auto;
 }
 
+.hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .hover-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--bs-box-shadow-lg) !important;
+    }
+
+/* Image container */
+.card-img-container {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.plane-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Type badge */
+.plane-type-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* No image placeholder */
+.no-image {
+    height: 100%;
+    color: var(--bs-gray-600);
+}
+
+/* List view styling (hidden by default) */
+.list-view-item {
+    display: none; /* Will be toggled with JavaScript */
+}
+
+/* Pagination styling */
+.pagination .page-link {
+    color: var(--bs-primary);
+    border: none;
+    padding: 0.5rem 1rem;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--bs-primary);
+    color: white;
+}
+
+.pagination .page-item.disabled .page-link {
+    color: var(--bs-gray-500);
+}
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+    .hero-section {
+        min-height: 200px;
+    }
+
+    .card-img-container {
+        height: 180px;
+    }
+}

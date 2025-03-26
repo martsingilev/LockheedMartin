@@ -1,68 +1,58 @@
-﻿$(document).ready(function () {
-    const tiles = $('.catalog-tile'); // All tiles
-    const pageSize = 12; // Number of tiles per page
-    let currentPage = 1; // Current page
-    let filteredTiles = tiles; // Initially, all tiles are visible
+﻿document.addEventListener('DOMContentLoaded', function () {
+    const catalogGrid = document.getElementById('catalog-grid');
+    const emptyState = document.getElementById('empty-state');
+    const resultsCount = document.getElementById('results-count');
+    const planeTypeFilter = document.getElementById('planeTypeFilter');
+    const searchBox = document.getElementById('searchBox');
+    const resetFiltersButton = document.getElementById('reset-filters');
 
-    // Function to update the grid
-    function updateGrid() {
-        const totalTiles = filteredTiles.length;
-        const totalPages = Math.ceil(totalTiles / pageSize);
+    // Store all planes initially
+    let allPlanes = Array.from(catalogGrid.querySelectorAll('.catalog-item'));
 
-        // Hide all tiles
-        tiles.hide();
-
-        // Show only the tiles for the current page
-        const start = (currentPage - 1) * pageSize;
-        const end = start + pageSize;
-        filteredTiles.slice(start, end).show();
-
-        // Update pagination info
-        $('#page-info').text(`Страница ${currentPage} от ${totalPages}`);
-        $('#prev-page').prop('disabled', currentPage === 1);
-        $('#next-page').prop('disabled', currentPage === totalPages);
+    // Function to update the display of aircraft
+    function updateCatalog(filteredPlanes) {
+        // Clear the current catalog
+        catalogGrid.innerHTML = '';
+        if (filteredPlanes.length === 0) {
+            // Show empty state if no results
+            emptyState.classList.remove('d-none');
+            resultsCount.textContent = '0';
+        } else {
+            // Hide empty state and show filtered planes
+            emptyState.classList.add('d-none');
+            filteredPlanes.forEach(plane => catalogGrid.appendChild(plane));
+            resultsCount.textContent = filteredPlanes.length;
+        }
     }
 
-    // Initial display
-    updateGrid();
+    // Filter planes based on type and search query
+    function filterPlanes() {
+        const selectedType = planeTypeFilter.value.toLowerCase();
+        const searchTerm = searchBox.value.toLowerCase();
 
-    // Filter by plane type
-    $('#planeTypeFilter').on('change', function () {
-        const selectedType = $(this).val().toLowerCase();
-        filteredTiles = selectedType
-            ? tiles.filter((i, tile) => $(tile).data('plane-type')?.toLowerCase() === selectedType)
-            : tiles;
+        const filteredPlanes = allPlanes.filter(plane => {
+            const planeName = plane.dataset.planeName.toLowerCase();
+            const planeType = plane.dataset.planeType.toLowerCase();
+            return (
+                (selectedType === '' || planeType.includes(selectedType)) &&
+                (searchTerm === '' || planeName.includes(searchTerm))
+            );
+        });
 
-        currentPage = 1; // Reset to the first page
-        updateGrid();
+        updateCatalog(filteredPlanes);
+    }
+
+    // Event listeners for filtering and searching
+    planeTypeFilter.addEventListener('change', filterPlanes);
+    searchBox.addEventListener('input', filterPlanes);
+
+    // Reset filters and search
+    resetFiltersButton.addEventListener('click', () => {
+        planeTypeFilter.value = '';
+        searchBox.value = '';
+        filterPlanes();
     });
 
-    // Search functionality
-    $('#searchBox').on('input', function () {
-        const query = $(this).val().toLowerCase();
-        filteredTiles = query
-            ? tiles.filter((i, tile) => $(tile).data('plane-name')?.toLowerCase().includes(query))
-            : tiles;
-
-        currentPage = 1; // Reset to the first page
-        updateGrid();
-    });
-
-    // Pagination controls
-    $('#prev-page').on('click', function () {
-        if (currentPage > 1) {
-            currentPage--;
-            updateGrid();
-        }
-    });
-
-    $('#next-page').on('click', function () {
-        const totalTiles = filteredTiles.length;
-        const totalPages = Math.ceil(totalTiles / pageSize);
-
-        if (currentPage < totalPages) {
-            currentPage++;
-            updateGrid();
-        }
-    });
+    // Initialize the page with default view
+    filterPlanes();
 });
