@@ -1,64 +1,273 @@
 ﻿@model LockheedMartin.Models.Plane
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = $"{Model.Name}";
+
+    // Determine badge color based on plane type
+    string badgeColor = "var(--bs-primary)"; // Default color
+    string badgeBgColor = "rgba(13, 110, 253, 0.1)"; // Default background with opacity
+
+    // Assign colors based on plane type
+    switch (Model.PlaneType?.Name)
+    {
+        case "Товарен самолет":
+            badgeColor = "var(--bs-info)";
+            badgeBgColor = "rgba(13, 202, 240, 0.1)";
+            break;
+        case "Многоцелеви изтребител":
+            badgeColor = "var(--bs-primary)";
+            badgeBgColor = "rgba(13, 110, 253, 0.1)";
+            break;
+        case "Стелт изтребител":
+            badgeColor = "var(--bs-purple)";
+            badgeBgColor = "rgba(111, 66, 193, 0.1)";
+            break;
+        case "Летящ радар":
+            badgeColor = "var(--bs-teal)";
+            badgeBgColor = "rgba(32, 201, 151, 0.1)";
+            break;
+        default:
+            badgeColor = "var(--bs-gray-700)";
+            badgeBgColor = "rgba(73, 80, 87, 0.1)";
+            break;
+    }
+
+    // Split specifications by comma
+    var specificationsList = Model.Specification?.Split(',').Select(s => s.Trim()).Where(s => !string.IsNullOrEmpty(s)).ToList() ?? new List<string>();
 }
 
-<h1>Details</h1>
-
-<div class="plane-details-container">
-    <div class="plane-header">
-        <h2>@Model.Name</h2>
-        <p><strong>Тип:</strong> @Model.PlaneType?.Name</p>
-    </div>
-
-    <!-- Main Image Section -->
-    <div class="main-image-section">
-        @if (Model.Images != null && Model.Images.Any())
-        {
-            var firstImage = Model.Images.First(); // Get the first image as the main image
-            <img id="mainImage" src="@firstImage.ImagePath" alt="Main Plane Image" class="main-image" />
-        }
-        else
-        {
-            <div class="no-image">Няма налична снимка</div>
-        }
-
-        <!-- Thumbnail Gallery -->
-        <div class="thumbnail-gallery">
-            @if (Model.Images != null && Model.Images.Count > 1)
-            {
-                foreach (var image in Model.Images)
-                {
-                    <img src="@image.ImagePath" alt="Thumbnail" class="thumbnail" onclick="changeMainImage('@image.ImagePath')" />
-                }
-            }
+<!-- Hero Section - Similar to the provided image -->
+<section class="hero-section py-5 mb-4 text-white text-center d-flex align-items-center justify-content-center");">
+    <div class="container py-5">
+        <div class="hero-content p-4">
+            <div class="badge-container mb-3">
+                <span class="badge rounded-pill px-3 py-2 me-2" style="background-color: @badgeColor;">
+                    @Model.PlaneType?.Name
+                </span>
+                <span class="badge rounded-pill px-3 py-2 @(Model.IsAvailable ? "bg-success" : "bg-danger")">
+                    @(Model.IsAvailable ? "Наличен" : "Не е наличен")
+                </span>
+            </div>
+            <h1 class="display-3 fw-bold mb-3">@Model.Name</h1>
+            <div class="d-flex justify-content-center gap-3">
+                <a asp-action="Catalog" class="btn btn-outline-light btn-lg px-5 py-3">
+                    <i class="bi bi-arrow-left me-2"></i>Обратно към каталога
+                </a>
+                <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="@Model?.Id"
+                   class="btn btn-outline-light btn-lg px-5 py-3" style="background-color: @badgeColor; color: white;">
+                    <i class="bi bi-envelope me-2"></i>Направете запитване
+                </a>
+            </div>
         </div>
     </div>
+</section>
 
-    <!-- Plane Details Section -->
-    <div class="plane-info">
-        <h3>Информация за самолета</h3>
-        <dl class="row">
-            <dt class="col-sm-4">Име:</dt>
-            <dd class="col-sm-8">@Model.Name</dd>
+<!-- Main Content -->
+<div class="container py-5">
+    <div class="row">
+        <!-- Left Column - Gallery and Key Features -->
+        <div class="col-lg-8 mb-4 mb-lg-0">
+            <!-- Gallery Section -->
+            <div class="card border-0 shadow-sm overflow-hidden mb-4">
+                <div class="card-header py-3 bg-white border-bottom border-2" style="border-color: @badgeColor !important;">
+                    <h3 class="h4 mb-0 fw-bold" style="color: var(--bs-gray-800);">
+                        <i class="bi bi-images me-2" style="color: @badgeColor;"></i>Галерия
+                    </h3>
+                </div>
+                <div class="card-body p-0">
+                    <!-- Main Image -->
+                    <div class="main-image-container bg-white position-relative" style="height: 450px;">
+                        @if (Model.Images != null && Model.Images.Any())
+                        {
+                            var firstImage = Model.Images.First();
+                            <img id="mainImage" src="@firstImage.ImagePath" alt="@Model.Name"
+                                 class="w-100 h-100 object-fit-contain" />
+                        }
+                        else
+                        {
+                            <div class="d-flex align-items-center justify-content-center h-100 bg-light">
+                                <div class="text-center">
+                                    <i class="bi bi-image text-secondary" style="font-size: 5rem;"></i>
+                                    <p class="mt-3 text-secondary">Няма налична снимка</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
 
-            <dt class="col-sm-4">Спецификация:</dt>
-            <dd class="col-sm-8">@Model.Specification</dd>
+                    <!-- Thumbnails -->
+                    @if (Model.Images != null && Model.Images.Count > 1)
+                    {
+                        <div class="card-footer bg-white p-3 border-0">
+                            <div class="row g-2 thumbnail-gallery">
+                                @foreach (var image in Model.Images)
+                                {
+                                    <div class="col-2">
+                                        <div class="thumbnail-container" onclick="changeMainImage('@image.ImagePath')">
+                                            <img src="@image.ImagePath" alt="Thumbnail"
+                                                 class="img-thumbnail w-100 h-100 object-fit-cover cursor-pointer"
+                                                 style="height: 70px;" />
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
 
-            <dt class="col-sm-4">Наличност:</dt>
-            <dd class="col-sm-8">@(Model.IsAvailable ? "Да" : "Не")</dd>
+            <!-- Key Features -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header py-3 bg-white border-bottom border-2" style="border-color: @badgeColor !important;">
+                    <h3 class="h4 mb-0 fw-bold" style="color: var(--bs-gray-800);">
+                        <i class="bi bi-star me-2" style="color: @badgeColor;"></i>Ключови характеристики
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        @{
+                            // Generate key features based on plane type
+                            var features = new List<(string icon, string title, string description)>();
 
-            <dt class="col-sm-4">Тип:</dt>
-            <dd class="col-sm-8">@Model.PlaneType?.Name</dd>
-        </dl>
-    </div>
+                            switch (Model.PlaneType?.Name)
+                            {
+                                case "Товарен самолет":
+                                    features.Add(("bi-box-seam", "Голям товарен капацитет", "Проектиран за транспортиране на тежки и обемни товари на дълги разстояния."));
+                                    features.Add(("bi-door-open", "Широка товарна врата", "Улеснява товаренето и разтоварването на големи предмети и оборудване."));
+                                    features.Add(("bi-fuel-pump", "Ефективен разход на гориво", "Оптимизиран за максимална ефективност при пълно натоварване."));
+                                    features.Add(("bi-globe", "Глобален обхват", "Способен да доставя товари до всяка точка на света."));
+                                    break;
+                                case "Многоцелеви изтребител":
+                                    features.Add(("bi-speedometer2", "Висока маневреност", "Изключителна маневреност и управление при високи скорости."));
+                                    features.Add(("bi-shield-check", "Многофункционален", "Способен да изпълнява различни бойни мисии с минимално преконфигуриране."));
+                                    features.Add(("bi-radar", "Модерни радарни системи", "Оборудван с най-съвременни радарни и навигационни системи."));
+                                    features.Add(("bi-bullseye", "Прецизно въоръжение", "Оборудван с високоточни оръжейни системи за различни цели."));
+                                    break;
+                                case "Стелт изтребител":
+                                    features.Add(("bi-eye-slash", "Ниска радарна видимост", "Проектиран да бъде почти невидим за радарните системи."));
+                                    features.Add(("bi-layers", "Специални материали", "Изработен от композитни материали, поглъщащи радарните вълни."));
+                                    features.Add(("bi-lightning", "Напреднали електронни системи", "Оборудван с най-модерните електронни системи за противодействие."));
+                                    features.Add(("bi-shield", "Тактическо предимство", "Осигурява стратегическо предимство при проникване в защитено въздушно пространство."));
+                                    break;
+                                case "Летящ радар":
+                                    features.Add(("bi-broadcast-pin", "Мощен радар", "Оборудван с мощен радар с голям обхват за наблюдение на въздушното пространство."));
+                                    features.Add(("bi-cpu", "Център за управление", "Функционира като летящ команден център за координация на въздушни операции."));
+                                    features.Add(("bi-reception-4", "Комуникационни възможности", "Разполага с разширени комуникационни възможности за връзка с наземни и въздушни единици."));
+                                    features.Add(("bi-people", "Голям екипаж", "Разполага с места за голям екип от специалисти за анализ на данни в реално време."));
+                                    break;
+                                default:
+                                    features.Add(("bi-airplane", "Висока производителност", "Проектиран за оптимална производителност при различни условия."));
+                                    features.Add(("bi-gear", "Надеждна конструкция", "Изработен с фокус върху издръжливостта и надеждността."));
+                                    features.Add(("bi-tools", "Лесна поддръжка", "Проектиран за лесен достъп и поддръжка на ключови компоненти."));
+                                    features.Add(("bi-graph-up", "Ефективност", "Оптимизиран за максимална ефективност и производителност."));
+                                    break;
+                            }
+                        }
 
-    <!-- Actions -->
-    <div class="actions">
-        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">Редактиране</a>
-        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="@Model?.Id" class="btn btn-secondary">Запитване</a>
-        <a asp-action="Index" class="btn btn-light">Обратно към списъка</a>
+                        @foreach (var feature in features)
+                        {
+                            <div class="col-md-6">
+                                <div class="feature-card h-100 p-4 rounded shadow-sm"
+                                     style="border-top: 3px solid @badgeColor; background-color: white;">
+                                    <div class="d-flex">
+                                        <div class="feature-icon me-3">
+                                            <i class="bi @feature.icon" style="font-size: 2rem; color: @badgeColor;"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="h5 fw-bold mb-2">@feature.title</h3>
+                                            <p class="mb-0 text-muted">@feature.description</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column - Specifications and Basic Info -->
+        <div class="col-lg-4">
+            <!-- Basic Info Card -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header py-3 bg-white border-bottom border-2" style="border-color: @badgeColor !important;">
+                    <h3 class="h4 mb-0 fw-bold" style="color: var(--bs-gray-800);">
+                        <i class="bi bi-info-circle me-2" style="color: @badgeColor;"></i>Основна информация
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless mb-0">
+                        <tbody>
+                            <tr>
+                                <th scope="row" style="width: 40%;">Име:</th>
+                                <td>@Model.Name</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Тип:</th>
+                                <td>
+                                    <span class="badge rounded-pill px-3 py-2" style="background-color: @badgeColor;">
+                                        @Model.PlaneType?.Name
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Статус:</th>
+                                <td>
+                                    <span class="badge rounded-pill px-3 py-2 @(Model.IsAvailable ? "bg-success" : "bg-danger")">
+                                        @(Model.IsAvailable ? "Наличен" : "Не е наличен")
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Specifications -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header py-3 bg-white border-bottom border-2" style="border-color: @badgeColor !important;">
+                    <h3 class="h4 mb-0 fw-bold" style="color: var(--bs-gray-800);">
+                        <i class="bi bi-list-check me-2" style="color: @badgeColor;"></i>Спецификации
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="specifications-list">
+                        @foreach (var spec in specificationsList)
+                        {
+                            <div class="spec-item p-3 rounded mb-3" style="background-color: @badgeBgColor; border-left: 4px solid @badgeColor;">
+                                <p class="mb-0">@spec</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body p-4">
+                    <i class="bi bi-envelope-paper mb-3" style="font-size: 3rem; color: @badgeColor;"></i>
+                    <h3 class="h5 mb-3">Интересувате се от този самолет?</h3>
+                    <p class="text-muted mb-4">Свържете се с нас за повече информация или запитване.</p>
+                    <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="@Model?.Id"
+                       class="btn btn-lg w-100 py-3"
+                       style="background-color: @badgeColor; color: white; border: none;">
+                        Направете запитване
+                    </a>
+                </div>
+            </div>
+
+            <!-- Admin Controls - Fixed position with colors -->
+            <div class="p-4 text-center">
+                <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary shadow">
+                    <i class="bi bi-pencil"></i>
+                    Редактиране
+                </a>
+                <a asp-action="Delete" asp-route-id="@Model?.Id" class="btn btn-danger shadow">
+                    <i class="bi bi-trash"></i>
+                    Изтриване
+                </a>
+            </div>
+
+        </div>
     </div>
 </div>
 

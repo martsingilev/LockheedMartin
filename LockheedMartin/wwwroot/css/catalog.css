@@ -1,119 +1,173 @@
-﻿/* Make the entire tile clickable */
-.catalog-tile-link {
-    text-decoration: none; /* Remove underline */
-    color: inherit; /* Inherit text color from parent */
-    display: block; /* Make the link behave like a block element */
-}
-
-/* Ensure the tile content has no blue underline */
-.tile-content h3 {
-    margin: 0 0 10px;
-    font-size: 18px;
-    color: #333; /* Set a neutral text color */
-    text-decoration: none; /* Ensure no underline */
-}
-
-/* Grid Layout */
-.catalog-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* Exactly 3 columns per row */
-    gap: 20px; /* Space between tiles */
-    padding: 20px;
-}
-
-/* Tile Styling */
-.catalog-tile {
+﻿/* Hero section styling */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/images/others/catalog-banner.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 600px;
     position: relative;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+}
+
+.hero-content {
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Card hover effect */
+.hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .hover-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--bs-box-shadow-lg) !important;
+    }
+
+/* Image container */
+.card-img-container {
+    position: relative;
+    height: 220px;
     overflow: hidden;
-    background: #fff;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease;
-}
-
-.catalog-tile:hover {
-    transform: scale(1.05); /* Slight zoom effect on hover */
-}
-
-/* Image Styling */
-.image-container {
-    height: 200px; /* Fixed height for consistent tiles */
 }
 
 .plane-image {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Ensures the image fills the tile without distortion */
+    object-fit: cover;
 }
 
-.no-image {
-    height: 200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f4f4f4;
-    color: #666;
-    font-size: 16px;
-}
-
-/* Content Styling */
-.tile-content {
-    padding: 10px;
-    text-align: center;
-}
-
-.tile-content h3 {
-    margin: 0 0 10px;
-    font-size: 18px;
-    color: #333;
-}
-
-.tile-content p {
-    margin: 0 0 5px;
-    font-size: 14px;
-    color: #666;
-}
-
-/* Filters */
-.filters {
-    margin-bottom: 20px;
-}
-
-.filters label {
-    font-weight: bold;
-    margin-right: 10px;
-}
-
-.filters select,
-.filters input {
-    width: 200px;
-    margin-bottom: 10px;
-}
-
-/* Pagination Controls */
-.pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 20px;
-}
-
-.pagination button {
+/* Type badge */
+.plane-type-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
     padding: 5px 10px;
-    margin: 0 5px;
-    border: none;
-    background: #007bff;
+    border-radius: 20px;
     color: white;
-    border-radius: 4px;
-    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
 }
 
-.pagination button:disabled {
-    background: #ccc;
-    cursor: not-allowed;
+/* No image placeholder */
+.no-image {
+    height: 100%;
+    color: var(--bs-gray-600);
 }
 
-#page-info {
-    margin: 0 10px;
+/* DataTables custom styling */
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    padding: 0.5em 1em;
+    border: none !important;
+    background: transparent !important;
+    display: none !important;
+}
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background: var(--bs-gray-200) !important;
+        border-radius: 4px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background: var(--bs-primary) !important;
+        color: white !important;
+        border-radius: 4px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+        color: var(--bs-gray-500) !important;
+    }
+
+.dataTables_wrapper .dataTables_info {
+    color: var(--bs-gray-700);
+}
+
+/* DataTables pagination styling */
+#pagination-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    #pagination-container .dataTables_paginate {
+        margin-top: 1rem;
+    }
+
+    #pagination-container .pagination {
+        display: flex;
+        padding-left: 0;
+        list-style: none;
+        border-radius: 0.25rem;
+    }
+
+    #pagination-container .page-item:first-child .page-link {
+        margin-left: 0;
+        border-top-left-radius: 0.25rem;
+        border-bottom-left-radius: 0.25rem;
+    }
+
+    #pagination-container .page-item:last-child .page-link {
+        border-top-right-radius: 0.25rem;
+        border-bottom-right-radius: 0.25rem;
+    }
+
+    #pagination-container .page-item.active .page-link {
+        z-index: 3;
+        color: #fff;
+        background-color: var(--bs-primary);
+        border-color: var(--bs-primary);
+    }
+
+    #pagination-container .page-item.disabled .page-link {
+        color: var(--bs-gray-500);
+        pointer-events: none;
+        cursor: auto;
+        background-color: transparent;
+        border-color: transparent;
+    }
+
+    #pagination-container .page-link {
+        position: relative;
+        display: block;
+        padding: 0.5rem 0.75rem;
+        margin-left: -1px;
+        line-height: 1.25;
+        color: var(--bs-primary);
+        background-color: #fff;
+        border: 1px solid var(--bs-gray-300);
+        text-decoration: none;
+    }
+
+        #pagination-container .page-link:hover {
+            z-index: 2;
+            color: var(--bs-primary);
+            text-decoration: none;
+            background-color: var(--bs-gray-200);
+            border-color: var(--bs-gray-300);
+        }
+
+        #pagination-container .page-link:focus {
+            z-index: 3;
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25);
+        }
+
+    /* DataTables info styling */
+    #pagination-container .dataTables_info {
+        padding-top: 0.85em;
+        color: var(--bs-gray-700);
+        font-size: 0.9rem;
+    }
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+    .hero-section {
+        min-height: 200px;
+    }
+
+    .card-img-container {
+        height: 180px;
+    }
 }

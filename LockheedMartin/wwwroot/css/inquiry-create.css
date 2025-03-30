@@ -1,0 +1,60 @@
+﻿
+.inquiry-hero {
+    position: relative;
+    padding: 4rem 0;
+}
+
+.inquiry-form-image {
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.5)), url('/images/others/create-side.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    height: 100%;
+    border-radius: 0.375rem 0 0 0.375rem;
+}
+
+.inquiry-form-image-content {
+    max-width: 300px;
+    text-align: center;
+}
+
+.form-section {
+    position: relative;
+}
+
+.info-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .inquiry-hero {
+        padding: 3rem 0;
+    }
+
+        .inquiry-hero h1 {
+            font-size: 2.5rem;
+        }
+}
+
+@media (max-width: 576px) {
+    .inquiry-hero {
+        padding: 2rem 0;
+    }
+
+        .inquiry-hero h1 {
+            font-size: 2rem;
+        }
+}
+

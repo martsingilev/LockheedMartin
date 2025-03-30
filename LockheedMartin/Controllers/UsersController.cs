@@ -1,6 +1,7 @@
 ﻿using System.Net;
 using LockheedMartin.Models;
 using LockheedMartin.Models.ViewModels.User;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.AspNetCore.Mvc;
@@ -9,6 +10,7 @@ using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.BlazorIdentity.Pag
 
 namespace LockheedMartin.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class UsersController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
@@ -52,10 +54,12 @@ namespace LockheedMartin.Controllers
             return View(userViewModels);
         }
 
+        [AllowAnonymous]
         public IActionResult LogIn()
         {
             return View();
         }
+        [AllowAnonymous]
         [HttpPost]
         public async Task<IActionResult> LogIn(UserLoginViewModel logInRequest)
         {
@@ -259,6 +263,7 @@ namespace LockheedMartin.Controllers
             return RedirectToAction("Index"); // Redirect to the user list
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> LogOut()
         {
             await _signInManager.SignOutAsync();

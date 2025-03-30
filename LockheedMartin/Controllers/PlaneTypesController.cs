@@ -7,9 +7,11 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using LockheedMartin.Data;
 using LockheedMartin.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace LockheedMartin.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class PlaneTypesController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -114,39 +116,6 @@ namespace LockheedMartin.Controllers
                 return RedirectToAction(nameof(Index));
             }
             return View(planeType);
-        }
-
-        // GET: PlaneTypes/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var planeType = await _context.PlaneTypes
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (planeType == null)
-            {
-                return NotFound();
-            }
-
-            return View(planeType);
-        }
-
-        // POST: PlaneTypes/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            var planeType = await _context.PlaneTypes.FindAsync(id);
-            if (planeType != null)
-            {
-                _context.PlaneTypes.Remove(planeType);
-            }
-
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
         }
 
         private bool PlaneTypeExists(int id)

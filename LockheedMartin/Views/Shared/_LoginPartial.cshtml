@@ -4,28 +4,39 @@
 @inject UserManager<ApplicationUser> UserManager
 
 <ul class="navbar-nav">
-@if (User.Identity.IsAuthenticated)
-{
-    <li class="nav-item">
-        <spam class="nav-link text-dark">Hello @User.Identity.Name!</spam>
-    </li>
-    <li class="nav-item">
-            <form id="logoutForm" class="form-inline" asp-controller="Users" asp-action="LogOut">
-            <button id="logout" type="submit" class="nav-link btn btn-link text-dark border-0">Logout</button>
-        </form>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="" asp-controller="Users" asp-action="Index">Потребители</a>
-    </li>
+    @if (User.Identity.IsAuthenticated)
+    {
+        if(User.IsInRole("Admin"))
+        {
+            <li class="nav-item">
+                <spam class="nav-link text-dark">Hello @User.Identity.Name!</spam>
+            </li>
+            <li class="nav-item">
+                <form id="logoutForm" class="form-inline" asp-controller="Users" asp-action="LogOut">
+                    <button id="logout" type="submit" class="nav-link btn btn-link text-dark border-0">Logout</button>
+                </form>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-controller="Users" asp-action="Index">Потребители</a>
+            </li>
+        }
+        else
+        {
+            <li class="nav-item">
+                <spam class="nav-link text-dark">Hello @User.Identity.Name!</spam>
+            </li>
+            <li class="nav-item">
+                <form id="logoutForm" class="form-inline" asp-controller="Users" asp-action="LogOut">
+                    <button id="logout" type="submit" class="nav-link btn btn-link text-dark border-0">Logout</button>
+                </form>
+            </li>
+        }
 
 }
 else
 {
     <li class="nav-item">
             <a class="nav-link text-dark" id="login" asp-controller="Users" asp-action="LogIn">Login</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="" asp-controller="Users" asp-action="Index">Потребители</a>
     </li>
 }
 </ul>

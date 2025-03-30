@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using LockheedMartin.Data;
 using LockheedMartin.Models;
 using LockheedMartin.Models.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 
 namespace LockheedMartin.Controllers
 {
@@ -21,6 +22,7 @@ namespace LockheedMartin.Controllers
             _webHostEnvironment = webHostEnvironment;
         }
 
+        [AllowAnonymous]
         public IActionResult Catalog()
         {
             var applicationDbContext = _context.Planes
@@ -34,6 +36,7 @@ namespace LockheedMartin.Controllers
         }
 
         // GET: Planes
+        [Authorize(Roles = "Admin,Employee")]
         public async Task<IActionResult> Index()
         {
             var applicationDbContext = _context.Planes
@@ -46,7 +49,8 @@ namespace LockheedMartin.Controllers
             return View(await applicationDbContext.ToListAsync());
         }
 
-        // GET: Planes/Details/5
+        // GET: Planes/Details
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -67,6 +71,7 @@ namespace LockheedMartin.Controllers
         }
 
         // GET: Planes/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewData["PlaneTypeId"] = new SelectList(_context.PlaneTypes, "Id", "Name");
@@ -74,10 +79,9 @@ namespace LockheedMartin.Controllers
         }
 
         // POST: Planes/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(PlaneViewModel viewModel)
         {
             foreach (var file in viewModel.ImageFiles)
@@ -146,7 +150,8 @@ namespace LockheedMartin.Controllers
             return View(viewModel);
         }
 
-        // GET: Planes/Edit/5
+        // GET: Planes/Edit
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -180,11 +185,10 @@ namespace LockheedMartin.Controllers
             return View(viewModel);
         }
 
-        // POST: Planes/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // POST: Planes/Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id, PlaneViewModel viewModel)
         {
             if (id != viewModel.Id)
@@ -280,7 +284,8 @@ namespace LockheedMartin.Controllers
             return View(viewModel);
         }
 
-        // GET: Planes/Delete/5
+        // GET: Planes/Delete
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -300,9 +305,10 @@ namespace LockheedMartin.Controllers
             return View(plane);
         }
 
-        // POST: Planes/Delete/5
+        // POST: Planes/Delete
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var plane = await _context.Planes

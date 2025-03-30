@@ -2,32 +2,194 @@
 
 @{
     ViewData["Title"] = "Log In";
+
+    // Use primary color as default
+    string accentColor = "var(--bs-primary)";
+    string accentBgColor = "rgba(13, 110, 253, 0.05)";
 }
 
-<h2>@ViewData["Title"]</h2>
-
-<form method="post">
-    <div class="form-group">
-        <label asp-for="UserName"></label>
-        <input asp-for="UserName" class="form-control" />
-        <span asp-validation-for="UserName" class="text-danger"></span>
+<!-- Hero Banner for Login -->
+<div class="login-hero" style="background-color: @accentColor;">
+    <div class="container py-5 text-center">
+        <h1 class="display-4 fw-bold text-white mb-2">Вход в системата</h1>
+        <p class="lead text-white-50 mb-0 mx-auto" style="max-width: 700px;">
+            За да използвате системата в пълния ѝ функционален обхват, моля, влезте с помощта на придоставените от работодателя ви данни за автентикация.
+        </p>
     </div>
-
-    <div class="form-group">
-        <label asp-for="Password"></label>
-        <input asp-for="Password" type="password" class="form-control" />
-        <span asp-validation-for="Password" class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Log In</button>
-</form>
-
-<div>
-    Don't have an account? <a href="@Url.Action("Register", "Users")">Register</a>
 </div>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Login Card -->
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-0">
+                    <div class="row g-0">
+                        <!-- Left Column - Login Image -->
+                        <div class="col-md-4 d-none d-md-block">
+                            <div class="login-form-image h-100" style="background-color: @accentColor;">
+                                <div class="login-form-image-content">
+                                    <i class="bi bi-shield-lock text-white mb-4" style="font-size: 4rem;"></i>
+                                    <h3 class="h4 text-white mb-3">Защитен достъп</h3>
+                                    <p class="text-white-50 mb-4">Влезте с вашите потребителски данни за достъп до системата.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column - Login Fields -->
+                        <div class="col-md-8">
+                            <div class="p-4 p-lg-5">
+                                <form method="post" class="login-form">
+                                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                                    <!-- Form Section -->
+                                    <div class="form-section mb-4">
+                                        <h3 class="h5 mb-4 pb-2 border-bottom" style="color: @accentColor;">
+                                            <i class="bi bi-person-badge me-2"></i>Вход в системата
+                                        </h3>
+
+                                        <div class="mb-4">
+                                            <label asp-for="UserName" class="form-label fw-bold">Потребителско име</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text" style="background-color: @accentColor; color: white;">
+                                                    <i class="bi bi-person"></i>
+                                                </span>
+                                                <input asp-for="UserName" class="form-control form-control-lg" placeholder="Въведете потребителско име" />
+                                            </div>
+                                            <span asp-validation-for="UserName" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label asp-for="Password" class="form-label fw-bold">Парола</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text" style="background-color: @accentColor; color: white;">
+                                                    <i class="bi bi-lock"></i>
+                                                </span>
+                                                <input asp-for="Password" type="password" class="form-control form-control-lg" placeholder="Въведете парола" />
+                                                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                            </div>
+                                            <span asp-validation-for="Password" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-4 form-check">
+                                            <input type="checkbox" class="form-check-input" id="rememberMe" name="RememberMe" />
+                                            <label class="form-check-label" for="rememberMe">Запомни ме</label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Form Actions -->
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <a href="#" class="text-decoration-none" style="color: @accentColor;">
+                                            <i class="bi bi-question-circle me-1"></i>Забравена парола?
+                                        </a>
+                                        <button type="submit" class="btn btn-lg px-4 py-2" style="background-color: @accentColor; color: white;">
+                                            <i class="bi bi-box-arrow-in-right me-2"></i>Вход
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="row mt-5 g-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="info-icon mb-3" style="background-color: @accentBgColor; color: @accentColor;">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h3 class="h5 mb-3">Сигурност</h3>
+                            <p class="text-muted mb-0">Вашите данни са защитени и криптирани.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="info-icon mb-3" style="background-color: @accentBgColor; color: @accentColor;">
+                                <i class="bi bi-airplane"></i>
+                            </div>
+                            <h3 class="h5 mb-3">Запитвания</h3>
+                            <p class="text-muted mb-0">Управлявайте запитвания за самолети.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="info-icon mb-3" style="background-color: @accentBgColor; color: @accentColor;">
+                                <i class="bi bi-headset"></i>
+                            </div>
+                            <h3 class="h5 mb-3">Поддръжка</h3>
+                            <p class="text-muted mb-0">Нашият екип е на разположение за помощ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Custom styles for login page */
+    .login-hero {
+        margin-bottom: 2rem;
+    }
+
+    .login-form-image {
+        border-radius: 0.375rem 0 0 0.375rem;
+        min-height: 350px;
+    }
+
+    .login-form-image-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        height: 100%;
+        padding: 2rem;
+    }
+
+    .info-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        font-size: 1.5rem;
+    }
+</style>
 
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script>
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('@Html.IdFor(m => m.Password)');
+            const icon = this.querySelector('i');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('bi-eye');
+                icon.classList.add('bi-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('bi-eye-slash');
+                icon.classList.add('bi-eye');
+            }
+        });
+    </script>
 }

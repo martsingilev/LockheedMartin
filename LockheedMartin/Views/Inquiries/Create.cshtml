@@ -2,87 +2,270 @@
 @model LockheedMartin.Models.Inquiry
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Направете запитване";
+
+    // Determine badge color based on selected plane type (if any)
+    string badgeColor = "var(--bs-primary)";
+    string badgeBgColor = "rgba(13, 110, 253, 0.05)";
+
+    if (ViewData["SelectedPlaneId"] != null)
+    {
+        var planeType = ViewData["SelectedPlaneType"]?.ToString();
+
+        switch (planeType)
+        {
+            case "Товарен самолет":
+                badgeColor = "var(--bs-info)";
+                badgeBgColor = "rgba(13, 202, 240, 0.05)";
+                break;
+            case "Многоцелеви изтребител":
+                badgeColor = "var(--bs-primary)";
+                badgeBgColor = "rgba(13, 110, 253, 0.05)";
+                break;
+            case "Стелт изтребител":
+                badgeColor = "var(--bs-purple)";
+                badgeBgColor = "rgba(111, 66, 193, 0.05)";
+                break;
+            case "Летящ радар":
+                badgeColor = "var(--bs-teal)";
+                badgeBgColor = "rgba(32, 201, 151, 0.05)";
+                break;
+            default:
+                badgeColor = "var(--bs-primary)";
+                badgeBgColor = "rgba(13, 110, 253, 0.05)";
+                break;
+        }
+    }
 }
 
-<h1>Create</h1>
-
-<h4>Inquiry</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="Subject" class="control-label"></label>
-                <input asp-for="Subject" class="form-control" />
-                <span asp-validation-for="Subject" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Content" class="control-label"></label>
-                <input asp-for="Content" class="form-control" />
-                <span asp-validation-for="Content" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Email" class="control-label"></label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="FirmName" class="control-label"></label>
-                <input asp-for="FirmName" class="form-control" />
-                <span asp-validation-for="FirmName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="UIC" class="control-label"></label>
-                <input asp-for="UIC" class="form-control" />
-                <span asp-validation-for="UIC" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Custodian" class="control-label"></label>
-                <input asp-for="Custodian" class="form-control" />
-                <span asp-validation-for="Custodian" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Country" class="control-label"></label>
-                <select asp-for="Country" class="form-control" asp-items="@(new SelectList(Enum.GetValues(typeof(Country)), "Country"))">
-                    <option value="">Select Country</option>
-                </select>
-                <span asp-validation-for="Country" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="City" class="control-label"></label>
-                <input asp-for="City" class="form-control" />
-                <span asp-validation-for="City" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Address" class="control-label"></label>
-                <input asp-for="Address" class="form-control" />
-                <span asp-validation-for="Address" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PlaneId" class="control-label"></label>
-                @if(ViewBag.SelectedPlaneId == null)
-                {
-                    <select asp-for="PlaneId" class ="form-control" asp-items="ViewBag.PlaneId"></select>
-                }
-                else
-                {
-                    <input type="hidden" asp-for="PlaneId" value="@ViewData["SelectedPlaneId"]" />
-                    <input type="text" class="form-control" value="@ViewData["SelectedPlaneName"]" readonly />
-                }
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+<!-- Hero Banner for Inquiry Form -->
+<div class="inquiry-hero" style="background-color: @badgeColor;">
+    <div class="container py-5 text-center">
+        <h1 class="display-4 fw-bold text-white mb-2">Направете запитване</h1>
+        <p class="lead text-white-50 mb-0 mx-auto" style="max-width: 700px;">
+            Попълнете формуляра по-долу, за да получите повече информация за нашите самолети и услуги.
+        </p>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Form Card -->
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-0">
+                    <div class="row g-0">
+                        <!-- Left Column - Form Image -->
+                        <div class="col-md-4 d-none d-md-block">
+                            <div class="inquiry-form-image h-100" style="background-color: @badgeColor;">
+                                <div class="inquiry-form-image-content">
+                                    <i class="bi bi-envelope-paper text-white mb-4" style="font-size: 4rem;"></i>
+                                    <h3 class="h4 text-white mb-3">Свържете се с нас</h3>
+                                    <p class="text-white-50 mb-4">Нашият екип ще се свърже с вас възможно най-скоро.</p>
+
+                                    @if (ViewData["SelectedPlaneId"] != null)
+                                    {
+                                        <div class="selected-plane-info mt-4 p-3 rounded" style="background-color: rgba(255, 255, 255, 0.1);">
+                                            <h4 class="h5 text-white mb-2">Избран самолет</h4>
+                                            <p class="text-white mb-0">@ViewData["SelectedPlaneName"]</p>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column - Form Fields -->
+                        <div class="col-md-8">
+                            <div class="p-4 p-lg-5">
+                                <form asp-action="Create" class="inquiry-form">
+                                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                                    <!-- Form Sections -->
+                                    <div class="form-section mb-4">
+                                        <h3 class="h5 mb-3 pb-2 border-bottom" style="color: @badgeColor;">
+                                            <i class="bi bi-chat-left-text me-2"></i>Информация за запитването
+                                        </h3>
+
+                                        <div class="mb-3">
+                                            <label asp-for="Subject" class="form-label fw-bold">Тема</label>
+                                            <input asp-for="Subject" class="form-control form-control-lg" placeholder="Въведете тема на запитването" />
+                                            <span asp-validation-for="Subject" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="Content" class="form-label fw-bold">Съдържание</label>
+                                            <textarea asp-for="Content" class="form-control" rows="4" placeholder="Опишете вашето запитване подробно..."></textarea>
+                                            <span asp-validation-for="Content" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="PlaneId" class="form-label fw-bold">Самолет</label>
+                                            @if (ViewBag.SelectedPlaneId == null)
+                                            {
+                                                <select asp-for="PlaneId" class="form-select" asp-items="ViewBag.PlaneId">
+                                                    <option value="">Изберете самолет</option>
+                                                </select>
+                                            }
+                                            else
+                                            {
+                                                <input type="hidden" asp-for="PlaneId" value="@ViewData["SelectedPlaneId"]" />
+                                                <div class="input-group">
+                                                    <span class="input-group-text" style="background-color: @badgeColor; color: white;">
+                                                        <i class="bi bi-airplane"></i>
+                                                    </span>
+                                                    <input type="text" class="form-control" value="@ViewData["SelectedPlaneName"]" readonly />
+                                                </div>
+                                            }
+                                            <span asp-validation-for="PlaneId" class="text-danger"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-section mb-4">
+                                        <h3 class="h5 mb-3 pb-2 border-bottom" style="color: @badgeColor;">
+                                            <i class="bi bi-building me-2"></i>Информация за фирмата
+                                        </h3>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label asp-for="FirmName" class="form-label fw-bold">Име на фирмата</label>
+                                                <input asp-for="FirmName" class="form-control" placeholder="Въведете име на фирмата" />
+                                                <span asp-validation-for="FirmName" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="col-md-6 mb-3">
+                                                <label asp-for="UIC" class="form-label fw-bold">ЕИК/Булстат</label>
+                                                <input asp-for="UIC" class="form-control" placeholder="Въведете ЕИК/Булстат" />
+                                                <span asp-validation-for="UIC" class="text-danger"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="Custodian" class="form-label fw-bold">Представляващ</label>
+                                            <input asp-for="Custodian" class="form-control" placeholder="Въведете име на представляващия" />
+                                            <span asp-validation-for="Custodian" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="Email" class="form-label fw-bold">Имейл за контакт</label>
+                                            <div class="input-group">
+                                                <input asp-for="Email" class="form-control" placeholder="example@company.com" />
+                                            </div>
+                                            <span asp-validation-for="Email" class="text-danger"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-section mb-4">
+                                        <h3 class="h5 mb-3 pb-2 border-bottom" style="color: @badgeColor;">
+                                            <i class="bi bi-geo-alt me-2"></i>Адрес
+                                        </h3>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label asp-for="Country" class="form-label fw-bold">Държава</label>
+                                                <select asp-for="Country" class="form-select" asp-items="@(new SelectList(Enum.GetValues(typeof(Country)), "Country"))">
+                                                    <option value="">Изберете държава</option>
+                                                </select>
+                                                <span asp-validation-for="Country" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="col-md-6 mb-3">
+                                                <label asp-for="City" class="form-label fw-bold">Град</label>
+                                                <input asp-for="City" class="form-control" placeholder="Въведете град" />
+                                                <span asp-validation-for="City" class="text-danger"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="Address" class="form-label fw-bold">Адрес</label>
+                                            <textarea asp-for="Address" class="form-control" rows="2" placeholder="Въведете пълен адрес"></textarea>
+                                            <span asp-validation-for="Address" class="text-danger"></span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Form Actions -->
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        @if (ViewData["SelectedPlaneId"] != null)
+                                        {
+                                            <a asp-controller="Planes" asp-action="Details" asp-route-id="@ViewData["SelectedPlaneId"]" class="btn btn-outline-secondary">
+                                                <i class="bi bi-arrow-left me-2"></i>Обратно
+                                            </a>
+                                            <button type="submit" class="btn btn-lg px-4 py-2" style="background-color: @badgeColor; color: white;">
+                                                <i class="bi bi-send me-2"></i>Изпратете запитване
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <a asp-controller="Planes" asp-action="Details" asp-route-id="@ViewData["SelectedPlaneId"]" class="btn btn-outline-secondary">
+                                                <i class="bi bi-arrow-left me-2"></i>Обратно
+                                            </a>
+                                            <button type="submit" class="btn btn-lg px-4 py-2" style="background-color: @badgeColor; color: white;">
+                                                <i class="bi bi-send me-2"></i>Изпратете запитване
+                                            </button>
+                                        }
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="row mt-5 g-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="info-icon mb-3" style="background-color: @badgeBgColor; color: @badgeColor;">
+                                <i class="bi bi-clock"></i>
+                            </div>
+                            <h3 class="h5 mb-3">Бърз отговор</h3>
+                            <p class="text-muted mb-0">Отговаряме на всички запитвания в рамките на 24 часа.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="info-icon mb-3" style="background-color: @badgeBgColor; color: @badgeColor;">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h3 class="h5 mb-3">Сигурност</h3>
+                            <p class="text-muted mb-0">Вашите данни са защитени и се използват само за обработка на запитването.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="info-icon mb-3" style="background-color: @badgeBgColor; color: @badgeColor;">
+                                <i class="bi bi-headset"></i>
+                            </div>
+                            <h3 class="h5 mb-3">Поддръжка</h3>
+                            <p class="text-muted mb-0">Нашият екип е на разположение за всякакви въпроси и консултации.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
+<link rel="stylesheet" href="~/css/inquiry-create.css" />
+
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Form validation enhancement
+        $(document).ready(function() {
+            // Add floating labels effect
+            $('.form-control, .form-select').on('focus blur', function (e) {
+                $(this).parents('.form-group').toggleClass('focused', (e.type === 'focus' || this.value.length > 0));
+            }).trigger('blur');
+        });
+    </script>
 }

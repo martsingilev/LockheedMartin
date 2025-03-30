@@ -10,9 +10,11 @@ using LockheedMartin.Models;
 using System.Numerics;
 using LockheedMartin.Enums;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authorization;
 
 namespace LockheedMartin.Controllers
 {
+    [Authorize(Roles = "Admin,Employee")]
     public class InquiriesController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -73,13 +75,15 @@ namespace LockheedMartin.Controllers
         }
 
         // GET: Inquiries/Create
+        [AllowAnonymous]
         public IActionResult Create(int? planeId)
         {
             if (planeId.HasValue)
             {
-                var plane = _context.Planes.Find(planeId);
+                var plane = _context.Planes.Include(p => p.PlaneType).FirstOrDefault(p => p.Id == planeId);
                 ViewData["SelectedPlaneId"] = plane.Id;
                 ViewData["SelectedPlaneName"] = plane.Name;
+                ViewData["SelectedPlaneType"] = plane.PlaneType.Name;
             }
             else
             {
@@ -95,16 +99,17 @@ namespace LockheedMartin.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [AllowAnonymous]
         public async Task<IActionResult> Create(Inquiry inquiry)
         {
             if (ModelState.IsValid)
             {
                 _context.Add(inquiry);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction("Index", "Home");
             }
             ViewData["PlaneId"] = new SelectList(_context.Planes, "Id", "Name", inquiry.PlaneId);
-            return View(inquiry);
+            return View();
         }
 
         // GET: Inquiries/Edit/5
