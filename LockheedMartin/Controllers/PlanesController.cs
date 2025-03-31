@@ -161,6 +161,7 @@ namespace LockheedMartin.Controllers
 
             var plane = await _context.Planes
                 .Include(p => p.Images) // Include related images
+                .Include(p => p.PlaneType)
                 .FirstOrDefaultAsync(p => p.Id == id);
 
             if (plane == null)
@@ -176,6 +177,7 @@ namespace LockheedMartin.Controllers
                 Specification = plane.Specification,
                 IsAvailable = plane.IsAvailable,
                 PlaneTypeId = plane.PlaneTypeId,
+                PlaneType = plane.PlaneType,
                 Images = plane.Images,
                 ImagesToDelete = new List<int>() // Initialize the list for deletion
             };
@@ -295,6 +297,7 @@ namespace LockheedMartin.Controllers
 
             var plane = await _context.Planes
                 .Include(p => p.Images) // Include related images
+                .Include(p => p.PlaneType)
                 .FirstOrDefaultAsync(p => p.Id == id);
 
             if (plane == null)

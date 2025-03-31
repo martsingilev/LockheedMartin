@@ -45,6 +45,9 @@ namespace LockheedMartin.Models
         [Required(ErrorMessage = "Адрес е задължително поле.")]
         public string Address { get; set; }
 
+        [Display(Name = "Дата")]
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
         [Display(Name = "Статус")]
         public InquiryStatus Status { get; set; } = InquiryStatus.Pending;
         public ICollection<InquiryStatusHistory> StatusHistories { get; set; } = new List<InquiryStatusHistory>();

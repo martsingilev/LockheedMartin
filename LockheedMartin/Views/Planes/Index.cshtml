@@ -135,24 +135,27 @@
                                         </td>
                                         <td class="align-middle">
                                             @{
-                                                string badgeClass = "bg-primary";
-                                                switch (item.PlaneType.Name)
+                                                string badgeColor = "var(--bs-primary)";
+                                                switch (item.PlaneType?.Name)
                                                 {
                                                     case "Товарен самолет":
-                                                        badgeClass = "bg-info";
+                                                        badgeColor = "var(--bs-gray-700)"; // Blue for cargo aircraft
                                                         break;
                                                     case "Многоцелеви изтребител":
-                                                        badgeClass = "bg-primary";
+                                                        badgeColor = "var(--bs-primary)"; // Primary blue for multipurpose fighters
                                                         break;
                                                     case "Стелт изтребител":
-                                                        badgeClass = "bg-purple";
+                                                        badgeColor = "var(--bs-purple)"; // Purple for stealth fighters
                                                         break;
                                                     case "Летящ радар":
-                                                        badgeClass = "bg-teal";
+                                                        badgeColor = "var(--bs-teal)"; // Teal for flying radar
+                                                        break;
+                                                    default:
+                                                        badgeColor = "var(--bs-gray-700)";
                                                         break;
                                                 }
                                             }
-                                            <span class="badge @badgeClass">@Html.DisplayFor(modelItem => item.PlaneType.Name)</span>
+                                            <span class="badge" style="background-color:@badgeColor">@Html.DisplayFor(modelItem => item.PlaneType.Name)</span>
                                         </td>
                                         <td class="align-middle">
                                             @if (item.Images != null && item.Images.Any())
@@ -249,18 +252,6 @@
         border-radius: 0.25rem;
     }
 
-        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-            background: var(--bs-primary) !important;
-            border-color: var(--bs-primary) !important;
-            color: white !important;
-        }
-
-        .dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.current) {
-            background: var(--bs-light) !important;
-            border-color: var(--bs-light) !important;
-            color: var(--bs-primary) !important;
-        }
-
     /* Force table width to 100% */
     table.dataTable {
         width: 100% !important;
@@ -284,4 +275,4 @@
     }
 </style>
 
-<script src ="~/js/plane.js"></script>
+<script src ="~/js/planes.js"></script>

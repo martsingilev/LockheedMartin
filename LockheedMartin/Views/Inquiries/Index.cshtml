@@ -1,88 +1,224 @@
 ﻿@model IEnumerable<LockheedMartin.Models.Inquiry>
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Управление на запитвания";
+    string accentColor = "var(--bs-primary)";
 }
 
-<h1>Index</h1>
-
-<p>
-    <a asp-action="Create">Create New Inquiry</a>
-</p>
-
-<!-- Toggle Button -->
-<button id="filterToggle">Филтър</button>
-
-<!-- Sidebar for Filters -->
-<div id="filterSidebar">
-    <h3>Филтри</h3>
-    <div>
-        <h5>Статус</h5>
-        <label><input type="checkbox" name="status" value="Непрочетено"> Непрочетено</label><br />
-        <label><input type="checkbox" name="status" value="Обработва се"> Обработва се</label><br />
-        <label><input type="checkbox" name="status" value="Обработено"> Обработено</label>
+<!-- Hero Banner -->
+<div class="admin-hero">
+    <div class="container py-4 text-center">
+        <h1 class="display-5 fw-bold text-white mb-2">Управление на запитвания</h1>
+        <p class="lead text-white-50 mb-0 mx-auto" style="max-width: 700px;">
+            Администрирайте запитванията в системата
+        </p>
     </div>
-    <div>
-        <h5>Държава</h5>
-        @foreach (var country in ViewBag.Countries)
-        {
-            <label>
-                <input type="checkbox" name="country" value="@country">
-                @country
-            </label><br />
-        }
-    </div>
-    <div>
-        <h5>Име на самолет</h5>
-        @foreach (var planeName in ViewBag.PlaneNames)
-        {
-            <label>
-                <input type="checkbox" name="planeName" value="@planeName">
-                @planeName
-            </label><br />
-        }
-    </div>
-    <button id="applyFilters">Приложи</button>
-    <button id="clearFilters">Изчисти</button>
 </div>
 
-<!-- Overlay -->
-<div id="overlay"></div>
+<!-- Main Content Container -->
+<div class="container-fluid py-4">
+    <div class="row g-4" id="contentRow">
+        <!-- Filter Sidebar (Hidden by default) -->
+        <div id="filterSidebar" class="col-lg-3 col-xl-2 d-none">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-funnel me-2"></i>Филтри
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" id="closeSidebar" aria-label="Close"></button>
+                </div>
+                <div class="card-body">
+                    <!-- Status Filter -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3 pb-2 border-bottom text-primary">
+                            <i class="bi bi-check-circle me-2"></i>Статус
+                        </h6>
+                        <div class="mb-3">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="status" value="Непрочетено" id="status-unread">
+                                <label class="form-check-label" for="status-unread">
+                                    Непрочетено
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="status" value="Обработва се" id="status-processing">
+                                <label class="form-check-label" for="status-processing">
+                                    Обработва се
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="status" value="Обработено" id="status-processed">
+                                <label class="form-check-label" for="status-processed">
+                                    Обработено
+                                </label>
+                            </div>
+                        </div>
+                    </div>
 
-<!-- DataTable -->
-<table id="inquiriesTable" class="table display">
-    <thead>
-        <tr>
-            <th>@Html.DisplayNameFor(model => model.Subject)</th>
-            <th>@Html.DisplayNameFor(model => model.Email)</th>
-            <th>@Html.DisplayNameFor(model => model.FirmName)</th>
-            <th>@Html.DisplayNameFor(model => model.Country)</th>
-            <th>@Html.DisplayNameFor(model => model.City)</th>
-            <th>@Html.DisplayNameFor(model => model.Status)</th>
-            <th>@Html.DisplayNameFor(model => model.Plane.Name)</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@Html.DisplayFor(modelItem => item.Subject)</td>
-                <td>@Html.DisplayFor(modelItem => item.Email)</td>
-                <td>@Html.DisplayFor(modelItem => item.FirmName)</td>
-                <td>@Html.DisplayFor(modelItem => item.Country)</td>
-                <td>@Html.DisplayFor(modelItem => item.City)</td>
-                <td>@Html.DisplayFor(modelItem => item.Status)</td>
-                <td>@Html.DisplayFor(modelItem => item.Plane.Name)</td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+                    <!-- Country Filter -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3 pb-2 border-bottom text-primary">
+                            <i class="bi bi-globe me-2"></i>Държава
+                        </h6>
+                        <div class="mb-3">
+                            @foreach (var country in ViewBag.Countries)
+                            {
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" name="country" value="@country" id="country-@country.Replace(" ", "-")">
+                                    <label class="form-check-label" for="country-@country.Replace(" ", "-")">
+                                        @country
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    </div>
 
-<!-- External CSS and JS -->
-<link rel="stylesheet" href="~/css/inquiries.css" />
+                    <!-- Plane Name Filter -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3 pb-2 border-bottom text-primary">
+                            <i class="bi bi-airplane me-2"></i>Име на самолет
+                        </h6>
+                        <div class="mb-3">
+                            @foreach (var planeName in ViewBag.PlaneNames)
+                            {
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" name="planeName" value="@planeName" id="plane-@planeName.Replace(" ", "-")">
+                                    <label class="form-check-label" for="plane-@planeName.Replace(" ", "-")">
+                                        @planeName
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Filter Buttons -->
+                    <div class="d-grid gap-2">
+                        <button id="applyFilters" class="btn btn-primary">
+                            <i class="bi bi-check2 me-2"></i>Приложи филтри
+                        </button>
+                        <button id="clearFilters" class="btn btn-outline-secondary">
+                            <i class="bi bi-x me-2"></i>Изчисти филтри
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div id="mainContent" class="col-12">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-envelope me-2"></i>Списък със запитвания
+                    </h5>
+                    <div>
+                        <button id="filterToggleBtn" class="btn btn-sm btn-light me-2">
+                            <i class="bi bi-funnel me-1"></i>Филтри
+                        </button>
+                        <a asp-action="Create" class="btn btn-sm btn-light">
+                            <i class="bi bi-plus-lg me-1"></i>Ново запитване
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="inquiriesTable" class="table table-striped table-hover mb-0 w-100">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.Subject)</th>
+                                    <th>@Html.DisplayNameFor(model => model.Email)</th>
+                                    <th>@Html.DisplayNameFor(model => model.FirmName)</th>
+                                    <th>@Html.DisplayNameFor(model => model.Country)</th>
+                                    <th>@Html.DisplayNameFor(model => model.City)</th>
+                                    <th>@Html.DisplayNameFor(model => model.Status)</th>
+                                    <th>@Html.DisplayNameFor(model => model.Plane.Name)</th>
+                                    <th>@Html.DisplayNameFor(model => model.CreatedAt)</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    string rowClass = "";
+                                    string statusBadgeClass = "bg-secondary";
+                                    string statusDisplay = "";
+
+                                    switch (item.Status)
+                                    {
+                                        case LockheedMartin.Enums.InquiryStatus.Pending:
+                                            rowClass = "table-danger";
+                                            statusBadgeClass = "bg-danger";
+                                            statusDisplay = "Непрочетено";
+                                            break;
+                                        case LockheedMartin.Enums.InquiryStatus.InProgress:
+                                            rowClass = "table-warning";
+                                            statusBadgeClass = "bg-warning text-dark";
+                                            statusDisplay = "Обработва се";
+                                            break;
+                                        case LockheedMartin.Enums.InquiryStatus.Completed:
+                                            rowClass = "table-success";
+                                            statusBadgeClass = "bg-success";
+                                            statusDisplay = "Обработено";
+                                            break;
+                                    }
+
+                                    <tr class="@rowClass">
+                                        <td class="align-middle">
+                                            <span class="fw-medium">@Html.DisplayFor(modelItem => item.Subject)</span>
+                                        </td>
+                                        <td class="align-middle">@Html.DisplayFor(modelItem => item.Email)</td>
+                                        <td class="align-middle">@Html.DisplayFor(modelItem => item.FirmName)</td>
+                                        <td class="align-middle">@Html.DisplayFor(modelItem => item.Country)</td>
+                                        <td class="align-middle">@Html.DisplayFor(modelItem => item.City)</td>
+                                        <td class="align-middle">
+                                            <span class="badge @statusBadgeClass">@statusDisplay</span>
+                                        </td>
+                                        <td class="align-middle">@Html.DisplayFor(modelItem => item.Plane.Name)</td>
+                                        <td class="align-middle" data-sort="@item.CreatedAt.ToString("yyyyMMddHHmmss")">
+                                            @item.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                                        </td>
+                                        <td class="align-middle">
+                                            <div class="btn-group">
+                                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">
+                                                    <i class="bi bi-info-circle"></i>
+                                                </a>
+                                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .admin-hero {
+        background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+
+    .bg-purple {
+        background-color: var(--bs-purple);
+    }
+
+    .bg-teal {
+        background-color: var(--bs-teal);
+    }
+
+    .btn.active {
+        background-color: var(--bs-primary);
+        color: white;
+    }
+</style>
+
 <script src="~/js/inquiries.js"></script>

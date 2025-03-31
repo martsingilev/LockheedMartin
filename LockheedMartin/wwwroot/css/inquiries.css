@@ -1,49 +1,59 @@
-﻿/* Sidebar */
-#filterSidebar {
-    position: fixed;
-    top: 0;
-    left: -300px;
-    width: 300px;
-    height: 100%;
-    background: #f4f4f4;
-    transition: left 0.3s ease;
-    padding: 20px;
-    z-index: 1000;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+﻿
+/* DataTables Custom Styling */
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+    padding: 0.5rem 0;
 }
 
-    #filterSidebar.open {
-        left: 0;
-    }
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate {
+    padding: 0.5rem 0;
+}
 
-/* Overlay */
-#overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
+/* Fix for DataTables Bootstrap 5 integration */
+.dataTables_wrapper .row {
+    margin-left: 0;
+    margin-right: 0;
     width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 999;
 }
 
-/* Buttons */
-#filterToggle {
-    margin-bottom: 20px;
-    padding: 10px 20px;
-    background: #007bff;
-    color: white;
-    border: none;
-    cursor: pointer;
+/* Ensure DataTables controls are properly spaced */
+div.dataTables_wrapper div.dataTables_length select {
+    width: auto;
+    display: inline-block;
 }
 
-    #filterToggle:hover {
-        background: #0056b3;
-    }
+div.dataTables_wrapper div.dataTables_filter input {
+    margin-left: 0.5em;
+    display: inline-block;
+    width: auto;
+}
 
-button {
-    margin: 5px;
-    padding: 5px 10px;
-    cursor: pointer;
+/* Pagination styling */
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    padding: 0.25rem 0.5rem;
+    margin: 0 0.2rem;
+    border-radius: 0.25rem;
+}
+
+/* Force table width to 100% */
+table.dataTable {
+    width: 100% !important;
+    margin-top: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+}
+
+/* Fix for DataTables DOM structure */
+.dt-top-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.dt-bottom-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
 }

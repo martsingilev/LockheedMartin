@@ -1,71 +1,94 @@
-﻿$(document).ready(function () {
+﻿document.addEventListener('DOMContentLoaded', function () {
     // Initialize DataTable
-    var table = $('#inquiriesTable').DataTable({
-        paging: true,       // Enable pagination
-        searching: true,    // Enable search bar
-        ordering: true,     // Enable column sorting
-        info: true,         // Show table info
-        pageLength: 20,
-        lengthMenu: [20, 50, 100], // Entries per page options
+    let table = $('#inquiriesTable').DataTable({
         language: {
-            search: "Search:", // Customize search placeholder
-            lengthMenu: "Show _MENU_ entries"
+            url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/bg.json'
         },
-        columnDefs: [
-            { targets: 0, visible: true, searchable: true }, // Subject
-            { targets: 1, visible: true, searchable: true }, // Email
-            { targets: 2, visible: true, searchable: true }, // Firm Name
-            { targets: 3, visible: true, searchable: true }, // Country
-            { targets: 4, visible: true, searchable: true }, // City
-            { targets: 5, visible: true, searchable: true }, // Status
-            { targets: 6, visible: true, searchable: true }, // Plane Name
-            { targets: 7, visible: true, searchable: false, orderable: false } // Actions
-        ]
+        responsive: true,
+        dom: '<"dt-top-container"<"dt-length"l><"dt-search"f>><"dt-table"rt><"dt-bottom-container"<"dt-pagination"p>>',
+        lengthMenu: [[20, 50, 100, -1], [20, 50, 100, "Всички"]],
+        // Sort by date column (index 7) in descending order by default
+        order: [[7, 'desc']],
+        // Apply row classes after each draw
+        drawCallback: function () {
+            // Reapply the row classes after DataTables operations
+            $('#inquiriesTable tbody tr').each(function () {
+                let $row = $(this);
+                if ($row.hasClass('table-danger')) {
+                    $row.find('td').addClass('table-danger');
+                } else if ($row.hasClass('table-warning')) {
+                    $row.find('td').addClass('table-warning');
+                } else if ($row.hasClass('table-success')) {
+                    $row.find('td').addClass('table-success');
+                }
+            });
+        }
     });
 
-    // Toggle Sidebar
-    $('#filterToggle').on('click', function () {
-        $('#filterSidebar').toggleClass('open');
-        $('#overlay').toggle();
+    // Filter sidebar toggle
+    $('#filterToggleBtn').on('click', function () {
+        $('#filterSidebar').toggleClass('d-none');
+        $('#mainContent').toggleClass('col-12 col-lg-9 col-xl-10');
+        $(this).toggleClass('active');
     });
 
-    // Close Sidebar when clicking outside
-    $('#overlay').on('click', function () {
-        $('#filterSidebar').removeClass('open');
-        $('#overlay').hide();
+    // Close sidebar
+    $('#closeSidebar').on('click', function () {
+        $('#filterSidebar').addClass('d-none');
+        $('#mainContent').removeClass('col-lg-9 col-xl-10').addClass('col-12');
+        $('#filterToggleBtn').removeClass('active');
     });
 
-    // Apply Filters
+    // Apply filters
     $('#applyFilters').on('click', function () {
-        let filters = {};
-
-        // Collect selected statuses
-        filters.status = [];
+        // Get selected statuses
+        let selectedStatuses = [];
         $('input[name="status"]:checked').each(function () {
-            filters.status.push($(this).val());
+            selectedStatuses.push($(this).val());
         });
 
-        // Collect selected countries
-        filters.country = [];
+        // Get selected countries
+        let selectedCountries = [];
         $('input[name="country"]:checked').each(function () {
-            filters.country.push($(this).val());
+            selectedCountries.push($(this).val());
         });
 
-        // Collect selected plane names
-        filters.planeName = [];
+        // Get selected plane names
+        let selectedPlaneNames = [];
         $('input[name="planeName"]:checked').each(function () {
-            filters.planeName.push($(this).val());
+            selectedPlaneNames.push($(this).val());
         });
 
-        // Apply filters to the table
-        table.columns(5).search(filters.status.join('|'), true, false).draw(); // Status column
-        table.columns(3).search(filters.country.join('|'), true, false).draw(); // Country column
-        table.columns(6).search(filters.planeName.join('|'), true, false).draw(); // Plane Name column
+        // Clear all filters first
+        table.columns().search('').draw();
+
+        // Apply status filter
+        if (selectedStatuses.length > 0) {
+            table.column(5).search(selectedStatuses.join('|'), true, false).draw();
+        }
+
+        // Apply country filter
+        if (selectedCountries.length > 0) {
+            table.column(3).search(selectedCountries.join('|'), true, false).draw();
+        }
+
+        // Apply plane name filter
+        if (selectedPlaneNames.length > 0) {
+            table.column(6).search(selectedPlaneNames.join('|'), true, false).draw();
+        }
+
+        // On mobile, close the sidebar after applying filters
+        if (window.innerWidth < 992) {
+            $('#closeSidebar').click();
+        }
     });
 
-    // Clear Filters
+    // Clear filters
     $('#clearFilters').on('click', function () {
-        $('input[type="checkbox"]').prop('checked', false); // Uncheck all checkboxes
-        table.search('').columns().search('').draw(); // Reset DataTables filters
+        // Uncheck all checkboxes
+        $('input[type="checkbox"]').prop('checked', false);
+
+        // Clear all column filters
+        table.columns().search('').draw();
     });
 });

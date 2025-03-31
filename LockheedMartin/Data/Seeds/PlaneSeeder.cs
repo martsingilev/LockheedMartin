@@ -28,7 +28,7 @@ public static class PlaneSeeder
                     new Plane
                     {
                         Name = "SR-71 Блекбард",
-                        Specification = "Максимална скорост: 3,530 км/ч, Височина на полет: 25,900 м, Дължина: 32.74 м, Размах на крилете: 16.94 м.",
+                        Specification = "Максимална скорост: 3530 км/ч, Височина на полет: 25900 м, Дължина: 32.74 м, Размах на крилете: 16.94 м.",
                         IsAvailable = true,
                         PlaneType = planeTypes.FirstOrDefault(pt => pt.Name == "Стелт изтребител"),
                         Images = new List<PlaneImage>
@@ -39,7 +39,7 @@ public static class PlaneSeeder
                     new Plane
                     {
                         Name = "F-35 Лайтинг II",
-                        Specification = "Максимална скорост: 1,930 км/ч, Височина на полет: 18,288 м, Дължина: 15.6 м, Размах на крилете: 10.7 м.",
+                        Specification = "Максимална скорост: 1930 км/ч, Височина на полет: 18288 м, Дължина: 15.6 м, Размах на крилете: 10.7 м.",
                         IsAvailable = true,
                         PlaneType = planeTypes.FirstOrDefault(pt => pt.Name == "Многоцелеви изтребител"),
                         Images = new List<PlaneImage>
@@ -61,7 +61,7 @@ public static class PlaneSeeder
                     new Plane
                     {
                         Name = "U-2 Шпионски самолет",
-                        Specification = "Максимална скорост: 805 км/ч, Височина на полет: 21,336 м, Дължина: 19.2 м, Размах на крилете: 31.4 м.",
+                        Specification = "Максимална скорост: 805 км/ч, Височина на полет: 21336 м, Дължина: 19.2 м, Размах на крилете: 31.4 м.",
                         IsAvailable = true,
                         PlaneType = planeTypes.FirstOrDefault(pt => pt.Name == "Летящ радар"),
                         Images = new List<PlaneImage>
