@@ -255,17 +255,20 @@
                 </div>
             </div>
 
-            <!-- Admin Controls - Fixed position with colors -->
-            <div class="p-4 text-center">
-                <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary shadow">
-                    <i class="bi bi-pencil"></i>
-                    Редактиране
-                </a>
-                <a asp-action="Delete" asp-route-id="@Model?.Id" class="btn btn-danger shadow">
-                    <i class="bi bi-trash"></i>
-                    Изтриване
-                </a>
-            </div>
+            @if(User.IsInRole("Admin"))
+            {
+                <!-- Admin Controls - Fixed position with colors -->
+                <div class="p-4 text-center">
+                    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary shadow">
+                        <i class="bi bi-pencil"></i>
+                        Редактиране
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model?.Id" class="btn btn-danger shadow">
+                        <i class="bi bi-trash"></i>
+                        Изтриване
+                    </a>
+                </div>
+            }
 
         </div>
     </div>

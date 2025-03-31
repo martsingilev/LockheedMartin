@@ -30,7 +30,7 @@
         searching: true,
         info: true,
         pageLength: 12,
-        dom: 'rt<"bottom"ip>',
+        dom: 'rt<"bottom"p>',
         language: {
             info: "Showing _START_ to _END_ of _TOTAL_ aircraft",
             infoEmpty: "No aircraft found",
@@ -43,8 +43,6 @@
             }
         }
     });
-
-    $('#hidden-table_wrapper').remove();
 
     // Connect search box to DataTables
     $('#search-box').on('keyup', function () {

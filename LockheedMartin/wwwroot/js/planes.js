@@ -1,63 +1,112 @@
 ﻿$(document).ready(function () {
-    // Initialize DataTable and store the instance in a variable
-    var table = $('#planesTable').DataTable({
-        // Optional: Customize DataTables behavior
-        paging: true,       // Enable pagination
-        searching: true,    // Enable search bar
-        ordering: true,     // Enable column sorting
-        info: true,         // Show table info (e.g., "Showing 1 to 10 of 50 entries")
-        pageLength: 10,
-        lengthMenu: [10, 20, 50], // Entries per page options
+    // Initialize DataTable with proper configuration
+    var dataTable = $('#planesTable').DataTable({
+        dom: '<"dt-top-container"<"dt-left"l><"dt-right"f>><"clear">t<"dt-bottom-container"<"dt-left"p><"dt-right"r>>',
         language: {
-            search: "Search:", // Customize search placeholder
-            lengthMenu: "Show _MENU_ entries"
+            search: "Търсене:",
+            lengthMenu: "Покажи _MENU_ записа",
+            info: "Показани от _START_ до _END_ от общо _TOTAL_ записа",
+            infoEmpty: "Показани от 0 до 0 от общо 0 записа",
+            infoFiltered: "(филтрирани от общо _MAX_ записа)",
+            paginate: {
+                first: "Първа",
+                previous: "Предишна",
+                next: "Следваща",
+                last: "Последна"
+            }
         },
         columnDefs: [
-            { targets: 0, visible: true, searchable: true }, // Name column (visible and searchable)
-            { targets: 1, visible: true, searchable: true }, // Specification column
-            { targets: 2, visible: true, searchable: true }, // Availability column
-            { targets: 3, visible: true, searchable: true }, // Plane Type column
-            { targets: 4, visible: true, searchable: false, orderable: false }, // Image column (not searchable)
-            { targets: 5, visible: true, searchable: false, orderable: false } // Actions column (not searchable or sortable)
-        ]
+            { targets: [4, 5], orderable: false, searchable: false }
+        ],
+        responsive: true,
+        autoWidth: false
     });
 
-    // Toggle Sidebar
-    $('#filterToggle').on('click', function () {
-        $('#filterSidebar').toggleClass('open');
-        $('#overlay').toggle();
+    // Function to toggle sidebar and adjust table
+    function toggleSidebar(show) {
+        var $sidebar = $('#filterSidebar');
+        var $mainContent = $('#mainContent');
+        var $filterBtn = $('#filterToggleBtn');
+
+        if (show) {
+            // Show sidebar
+            $sidebar.removeClass('d-none');
+            $mainContent.removeClass('col-12').addClass('col-lg-9 col-xl-10');
+            $filterBtn.addClass('active');
+        } else {
+            // Hide sidebar
+            $sidebar.addClass('d-none');
+            $mainContent.removeClass('col-lg-9 col-xl-10').addClass('col-12');
+            $filterBtn.removeClass('active');
+        }
+
+        // Force redraw of DataTable
+        $(window).trigger('resize');
+        dataTable.columns.adjust().draw(false);
+    }
+
+    // Toggle filter sidebar button
+    $('#filterToggleBtn').on('click', function () {
+        toggleSidebar($('#filterSidebar').hasClass('d-none'));
     });
 
-    // Close Sidebar when clicking outside
-    $('#overlay').on('click', function () {
-        $('#filterSidebar').removeClass('open');
-        $('#overlay').hide();
+    // Close sidebar button
+    $('#closeSidebar').on('click', function () {
+        toggleSidebar(false);
     });
 
-    // Apply Filters
+    // Apply filters
     $('#applyFilters').on('click', function () {
-        let filters = {};
+        var planeTypeValues = [];
+        var availabilityValues = [];
 
-        // Collect selected plane types
-        filters.planeType = [];
+        // Get selected plane types
         $('input[name="planeType"]:checked').each(function () {
-            filters.planeType.push($(this).val());
+            planeTypeValues.push($(this).val());
         });
 
-        // Collect selected availability
-        filters.isAvailable = [];
+        // Get selected availability options
         $('input[name="isAvailable"]:checked').each(function () {
-            filters.isAvailable.push($(this).val());
+            availabilityValues.push($(this).val());
         });
 
-        // Apply filters to the table
-        table.columns(3).search(filters.planeType.join('|'), true, false).draw(); // Plane Type column
-        table.columns(2).search(filters.isAvailable.join('|'), true, false).draw(); // Availability column
+        // Create regex patterns for filtering
+        var planeTypePattern = planeTypeValues.length ? planeTypeValues.join('|') : '';
+        var availabilityPattern = availabilityValues.length ? availabilityValues.join('|') : '';
+
+        // Apply filters to DataTable
+        dataTable.column(3).search(planeTypePattern, true, false);
+        dataTable.column(2).search(availabilityPattern, true, false);
+        dataTable.draw();
+
+        // Hide sidebar after applying filters
+        toggleSidebar(false);
+
+        // Keep filter button active if filters are applied
+        if (planeTypeValues.length > 0 || availabilityValues.length > 0) {
+            $('#filterToggleBtn').addClass('active');
+        }
     });
 
-    // Clear Filters
+    // Clear filters
     $('#clearFilters').on('click', function () {
-        $('input[type="checkbox"]').prop('checked', false); // Uncheck all checkboxes
-        table.search('').columns().search('').draw(); // Reset DataTables filters
+        // Uncheck all checkboxes
+        $('input[type="checkbox"]').prop('checked', false);
+
+        // Clear DataTable filters
+        dataTable.search('').columns().search('').draw();
+
+        // Remove active state from filter button
+        $('#filterToggleBtn').removeClass('active');
     });
+
+    // Handle window resize to ensure table adjusts properly
+    $(window).on('resize', function () {
+        dataTable.columns.adjust();
+    });
+
+    // Initial adjustment
+    setTimeout(function () {
+        dataTable.columns.adjust();
+    }, 100);
 });
