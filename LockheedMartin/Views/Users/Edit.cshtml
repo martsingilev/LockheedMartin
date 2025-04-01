@@ -1,68 +1,216 @@
 ﻿@model LockheedMartin.Models.ViewModels.User.UserViewModel
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Редактиране на потребител";
+    string accentColor = "var(--bs-primary)";
+
+    // Determine role color
+    string roleColor = "var(--bs-primary)";
+    string roleBgColor = "rgba(13, 110, 253, 0.05)";
 }
 
-<h2>@ViewData["Title"]</h2>
-
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-
-            <div class="form-group">
-                <label asp-for="UserName"></label>
-                <input asp-for="UserName" class="form-control" />
-                <span asp-validation-for="UserName" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="FirstName"></label>
-                <input asp-for="FirstName" class="form-control" />
-                <span asp-validation-for="FirstName" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="LastName"></label>
-                <input asp-for="LastName" class="form-control" />
-                <span asp-validation-for="LastName" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="City"></label>
-                <input asp-for="City" class="form-control" />
-                <span asp-validation-for="City" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Address"></label>
-                <input asp-for="Address" class="form-control" />
-                <span asp-validation-for="Address" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label>Role</label>
-                <select name="selectedRole" class="form-control">
-                    @foreach (var role in ViewBag.Roles)
-                    {
-                        <option value="@role.Name" selected="@(role.Name == ViewBag.CurrentRole)">@role.Name</option>
-                    }
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>New Password (Optional)</label>
-                <input type="password" name="NewPassword" class="form-control" />
-            </div>
-
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+<!-- Hero Banner -->
+<div class="admin-hero" style="background-color: @roleColor;">
+    <div class="container py-4 text-center">
+        <h1 class="display-5 fw-bold text-white mb-2">Редактиране на потребител</h1>
+        <p class="lead text-white-50 mb-0 mx-auto" style="max-width: 700px;">
+            Редактирайте информацията за потребителя
+        </p>
     </div>
 </div>
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Back Button -->
+            <div class="mb-3">
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-2"></i>Обратно към списъка
+                </a>
+            </div>
+
+            <!-- Form Card -->
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-0">
+                    <div class="row g-0">
+                        <!-- Left Column - User Info -->
+                        <div class="col-md-4 d-none d-md-block">
+                            <div class="user-form-image h-100" style="background-color: @roleColor;">
+                                <div class="user-form-image-content">
+                                    <div class="user-avatar mb-4">
+                                        <i class="bi bi-person-circle text-white" style="font-size: 5rem;"></i>
+                                    </div>
+                                    <h3 class="h4 text-white mb-3">@Model.FirstName @Model.LastName</h3>
+                                    <p class="text-white-50 mb-2">@Model.UserName</p>
+
+                                    <div class="role-badge mt-3 mb-4">
+                                        <span class="badge fs-6" style="background-color: white; color: @roleColor;">
+                                            @ViewBag.CurrentRole
+                                        </span>
+                                    </div>
+
+                                    <div class="user-info mt-4">
+                                        <div class="user-info-item d-flex align-items-center mb-3">
+                                            <i class="bi bi-geo-alt text-white-50 me-2"></i>
+                                            <span class="text-white-50">@Model.City</span>
+                                        </div>
+                                        <div class="user-info-item d-flex align-items-center">
+                                            <i class="bi bi-envelope text-white-50 me-2"></i>
+                                            <span class="text-white-50">@Model.UserName</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column - Form Fields -->
+                        <div class="col-md-8">
+                            <div class="p-4 p-lg-5">
+                                <form asp-action="Edit" method="post" class="user-form">
+                                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                                    <input type="hidden" asp-for="Id" />
+
+                                    <!-- Account Information -->
+                                    <div class="form-section mb-4">
+                                        <h3 class="h5 mb-3 pb-2 border-bottom" style="color: @roleColor;">
+                                            <i class="bi bi-person-badge me-2"></i>Информация за акаунта
+                                        </h3>
+
+                                        <div class="mb-3">
+                                            <label asp-for="UserName" class="form-label fw-bold">Потребителско име</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text" style="background-color: @roleColor; color: white;">
+                                                    <i class="bi bi-at"></i>
+                                                </span>
+                                                <input asp-for="UserName" class="form-control" placeholder="Въведете потребителско име" />
+                                            </div>
+                                            <span asp-validation-for="UserName" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">Нова парола (по желание)</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text" style="background-color: @roleColor; color: white;">
+                                                    <i class="bi bi-key"></i>
+                                                </span>
+                                                <input type="password" name="NewPassword" class="form-control" placeholder="Оставете празно, за да запазите текущата парола" />
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">Роля</label>
+                                            <select name="selectedRole" class="form-select">
+                                                @foreach (var role in ViewBag.Roles)
+                                                {
+                                                    <option value="@role.Name" selected="@(role.Name == ViewBag.CurrentRole)">@role.Name</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Personal Information -->
+                                    <div class="form-section mb-4">
+                                        <h3 class="h5 mb-3 pb-2 border-bottom" style="color: @roleColor;">
+                                            <i class="bi bi-person me-2"></i>Лична информация
+                                        </h3>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label asp-for="FirstName" class="form-label fw-bold">Име</label>
+                                                <input asp-for="FirstName" class="form-control" placeholder="Въведете име" />
+                                                <span asp-validation-for="FirstName" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="col-md-6 mb-3">
+                                                <label asp-for="LastName" class="form-label fw-bold">Фамилия</label>
+                                                <input asp-for="LastName" class="form-control" placeholder="Въведете фамилия" />
+                                                <span asp-validation-for="LastName" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Contact Information -->
+                                    <div class="form-section mb-4">
+                                        <h3 class="h5 mb-3 pb-2 border-bottom" style="color: @roleColor;">
+                                            <i class="bi bi-geo-alt me-2"></i>Адресна информация
+                                        </h3>
+
+                                        <div class="mb-3">
+                                            <label asp-for="City" class="form-label fw-bold">Град</label>
+                                            <input asp-for="City" class="form-control" placeholder="Въведете град" />
+                                            <span asp-validation-for="City" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="Address" class="form-label fw-bold">Адрес</label>
+                                            <textarea asp-for="Address" class="form-control" rows="2" placeholder="Въведете пълен адрес"></textarea>
+                                            <span asp-validation-for="Address" class="text-danger"></span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Form Actions -->
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <a asp-action="Index" class="btn btn-outline-secondary">
+                                            <i class="bi bi-x-circle me-2"></i>Отказ
+                                        </a>
+                                        <button type="submit" class="btn btn-lg px-4 py-2" style="background-color: @roleColor; color: white;">
+                                            <i class="bi bi-save me-2"></i>Запази промените
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Hero Banner */
+    .admin-hero {
+        background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+
+    /* User Form Image Side */
+    .user-form-image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        text-align: center;
+        height: 100%;
+        background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
+    }
+
+    .user-form-image-content {
+        max-width: 100%;
+    }
+
+    .user-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    /* Form Styling */
+    .form-section {
+        position: relative;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--bs-primary);
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+</style>
 
 @section Scripts {
     @{

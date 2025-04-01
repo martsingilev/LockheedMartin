@@ -46,7 +46,7 @@ namespace LockheedMartin.Models
         public string Address { get; set; }
 
         [Display(Name = "Дата")]
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         [Display(Name = "Статус")]
         public InquiryStatus Status { get; set; } = InquiryStatus.Pending;

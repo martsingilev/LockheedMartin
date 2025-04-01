@@ -14,7 +14,7 @@ namespace LockheedMartin.Models
         public ApplicationUser ChangedBy { get; set; }
 
         [Display(Name = "Време на промяна")]
-        public DateTime ChangedAt { get; set; } = DateTime.UtcNow;
+        public DateTime ChangedAt { get; set; } = DateTime.Now;
         
         // Foreign key to the Inquiry
         public int InquiryId { get; set; }
