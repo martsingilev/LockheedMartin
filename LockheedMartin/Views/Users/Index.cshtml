@@ -1,67 +1,396 @@
 ﻿@model IEnumerable<LockheedMartin.Models.ViewModels.User.UserViewModel>
-
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Управление на потребители";
+    string accentColor = "var(--bs-primary)";
 }
 
-<h1>Index</h1>
+<!-- Hero Banner -->
+<div class="admin-hero">
+    <div class="container py-4 text-center">
+        <h1 class="display-5 fw-bold text-white mb-2">Управление на потребители</h1>
+        <p class="lead text-white-50 mb-0 mx-auto" style="max-width: 700px;">
+            Администрирайте потребителите в системата
+        </p>
+    </div>
+</div>
 
-<p>
-    <a asp-action="Register">Нов Служител</a>
-</p>
+<!-- Main Content Container -->
+<div class="container-fluid py-4">
+    <div class="row g-4" id="contentRow">
+        <!-- Filter Sidebar (Hidden by default) -->
+        <div id="filterSidebar" class="col-lg-3 col-xl-2 d-none">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-funnel me-2"></i>Филтри
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" id="closeSidebar" aria-label="Close"></button>
+                </div>
+                <div class="card-body">
+                    <!-- Role Filter -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3 pb-2 border-bottom text-primary">
+                            <i class="bi bi-person-badge me-2"></i>Роли
+                        </h6>
+                        <div class="mb-3">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="role" value="Admin" id="role-admin">
+                                <label class="form-check-label" for="role-admin">
+                                    Администратор
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="role" value="Employee" id="role-employee">
+                                <label class="form-check-label" for="role-employee">
+                                    Служител
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="role" value="User" id="role-user">
+                                <label class="form-check-label" for="role-user">
+                                    Потребител
+                                </label>
+                            </div>
+                        </div>
+                    </div>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.UserName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.FirstName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.LastName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.City)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Address)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Role)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => item.UserName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.FirstName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.LastName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.City)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Address)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Role)
-                </td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-                </td>
-                <td></td>
-            </tr>
+                    <!-- City Filter -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3 pb-2 border-bottom text-primary">
+                            <i class="bi bi-geo-alt me-2"></i>Град
+                        </h6>
+                        <div class="mb-3">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="city" value="София" id="city-sofia">
+                                <label class="form-check-label" for="city-sofia">
+                                    София
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="city" value="Пловдив" id="city-plovdiv">
+                                <label class="form-check-label" for="city-plovdiv">
+                                    Пловдив
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="city" value="Варна" id="city-varna">
+                                <label class="form-check-label" for="city-varna">
+                                    Варна
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Buttons -->
+                    <div class="d-grid gap-2">
+                        <button id="applyFilters" class="btn btn-primary">
+                            <i class="bi bi-check2 me-2"></i>Приложи филтри
+                        </button>
+                        <button id="clearFilters" class="btn btn-outline-secondary">
+                            <i class="bi bi-x me-2"></i>Изчисти филтри
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div id="mainContent" class="col-12">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-people me-2"></i>Списък с потребители
+                    </h5>
+                    <div>
+                        <button id="filterToggleBtn" class="btn btn-sm btn-light me-2">
+                            <i class="bi bi-funnel me-1"></i>Филтри
+                        </button>
+                        <a asp-action="Register" class="btn btn-sm btn-light">
+                            <i class="bi bi-person-plus me-1"></i>Нов потребител
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="usersTable" class="table table-striped table-hover mb-0 w-100">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.UserName)</th>
+                                    <th>@Html.DisplayNameFor(model => model.FirstName)</th>
+                                    <th>@Html.DisplayNameFor(model => model.LastName)</th>
+                                    <th>@Html.DisplayNameFor(model => model.City)</th>
+                                    <th>@Html.DisplayNameFor(model => model.Address)</th>
+                                    <th>@Html.DisplayNameFor(model => model.Role)</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="align-middle">
+                                            <span class="fw-medium">@Html.DisplayFor(modelItem => item.UserName)</span>
+                                        </td>
+                                        <td class="align-middle">
+                                            @Html.DisplayFor(modelItem => item.FirstName)
+                                        </td>
+                                        <td class="align-middle">
+                                            @Html.DisplayFor(modelItem => item.LastName)
+                                        </td>
+                                        <td class="align-middle">
+                                            @Html.DisplayFor(modelItem => item.City)
+                                        </td>
+                                        <td class="align-middle">
+                                            <span class="text-truncate d-inline-block" style="max-width: 200px;">
+                                                @Html.DisplayFor(modelItem => item.Address)
+                                            </span>
+                                        </td>
+                                        <td class="align-middle">
+                                            @{
+                                                string badgeColor = "var(--bs-primary)";
+                                                switch (item.Role)
+                                                {
+                                                    case "Admin":
+                                                        badgeColor = "var(--bs-danger)";
+                                                        break;
+                                                    case "Employee":
+                                                        badgeColor = "var(--bs-primary)";
+                                                        break;
+                                                    case "User":
+                                                        badgeColor = "var(--bs-success)";
+                                                        break;
+                                                    default:
+                                                        badgeColor = "var(--bs-secondary)";
+                                                        break;
+                                                }
+                                            }
+                                            <span class="badge" style="background-color:@badgeColor">@Html.DisplayFor(modelItem => item.Role)</span>
+                                        </td>
+                                        <td class="align-middle">
+                                            <div class="btn-group">
+                                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Admin Hero Section */
+    .admin-hero {
+        background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+
+    /* Button Active State */
+    .btn.active {
+        background-color: var(--bs-primary);
+        color: white;
+    }
+
+    /* DataTables Custom Styling */
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter {
+        padding: 0.5rem 0;
+    }
+
+    .dataTables_wrapper .dataTables_info,
+    .dataTables_wrapper .dataTables_paginate {
+        padding: 0.5rem 0;
+    }
+
+    /* Fix for DataTables Bootstrap 5 integration */
+    .dataTables_wrapper .row {
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+    }
+
+    /* Ensure DataTables controls are properly spaced */
+    div.dataTables_wrapper div.dataTables_length select {
+        width: auto;
+        display: inline-block;
+    }
+
+    div.dataTables_wrapper div.dataTables_filter input {
+        margin-left: 0.5em;
+        display: inline-block;
+        width: auto;
+    }
+
+    /* Pagination styling */
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25rem 0.5rem;
+        margin: 0 0.2rem;
+        border-radius: 0.25rem;
+    }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+            background: var(--bs-primary) !important;
+            border-color: var(--bs-primary) !important;
+            color: white !important;
         }
-    </tbody>
-</table>
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.current) {
+            background: var(--bs-light) !important;
+            border-color: var(--bs-light) !important;
+            color: var(--bs-primary) !important;
+        }
+
+    /* Force table width to 100% */
+    table.dataTable {
+        width: 100% !important;
+        margin-top: 0.75rem !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    /* Fix for DataTables DOM structure */
+    .dt-top-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .dt-bottom-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 0.5rem;
+    }
+</style>
+
+@section Scripts {
+    <!-- DataTables CSS and JS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Initialize DataTable with proper configuration
+            var dataTable = $('#usersTable').DataTable({
+                dom: '<"dt-top-container"<"dt-left"l><"dt-right"f>><"clear">t<"dt-bottom-container"<"dt-left"p><"dt-right">>',
+                language: {
+                    search: "Търсене:",
+                    lengthMenu: "Покажи _MENU_ записа",
+                    info: "Показани от _START_ до _END_ от общо _TOTAL_ записа",
+                    infoEmpty: "Показани от 0 до 0 от общо 0 записа",
+                    infoFiltered: "(филтрирани от общо _MAX_ записа)",
+                    paginate: {
+                        first: "Първа",
+                        previous: "Предишна",
+                        next: "Следваща",
+                        last: "Последна"
+                    }
+                },
+                columnDefs: [
+                    { targets: 6, orderable: false, searchable: false }
+                ],
+                responsive: true,
+                autoWidth: false
+            });
+
+            // Function to toggle sidebar and adjust table
+            function toggleSidebar(show) {
+                var $sidebar = $('#filterSidebar');
+                var $mainContent = $('#mainContent');
+                var $filterBtn = $('#filterToggleBtn');
+
+                if (show) {
+                    // Show sidebar
+                    $sidebar.removeClass('d-none');
+                    $mainContent.removeClass('col-12').addClass('col-lg-9 col-xl-10');
+                    $filterBtn.addClass('active');
+                } else {
+                    // Hide sidebar
+                    $sidebar.addClass('d-none');
+                    $mainContent.removeClass('col-lg-9 col-xl-10').addClass('col-12');
+                    $filterBtn.removeClass('active');
+                }
+
+                // Force redraw of DataTable
+                $(window).trigger('resize');
+                dataTable.columns.adjust().draw(false);
+            }
+
+            // Toggle filter sidebar button
+            $('#filterToggleBtn').on('click', function() {
+                toggleSidebar($('#filterSidebar').hasClass('d-none'));
+            });
+
+            // Close sidebar button
+            $('#closeSidebar').on('click', function() {
+                toggleSidebar(false);
+            });
+
+            // Apply filters
+            $('#applyFilters').on('click', function() {
+                var roleValues = [];
+                var cityValues = [];
+
+                // Get selected roles
+                $('input[name="role"]:checked').each(function() {
+                    roleValues.push($(this).val());
+                });
+
+                // Get selected cities
+                $('input[name="city"]:checked').each(function() {
+                    cityValues.push($(this).val());
+                });
+
+                // Create regex patterns for filtering
+                var rolePattern = roleValues.length ? roleValues.join('|') : '';
+                var cityPattern = cityValues.length ? cityValues.join('|') : '';
+
+                // Apply filters to DataTable
+                dataTable.column(5).search(rolePattern, true, false);
+                dataTable.column(3).search(cityPattern, true, false);
+                dataTable.draw();
+
+                // Hide sidebar after applying filters
+                toggleSidebar(false);
+
+                // Keep filter button active if filters are applied
+                if (roleValues.length > 0 || cityValues.length > 0) {
+                    $('#filterToggleBtn').addClass('active');
+                }
+            });
+
+            // Clear filters
+            $('#clearFilters').on('click', function() {
+                // Uncheck all checkboxes
+                $('input[type="checkbox"]').prop('checked', false);
+
+                // Clear DataTable filters
+                dataTable.search('').columns().search('').draw();
+
+                // Remove active state from filter button
+                $('#filterToggleBtn').removeClass('active');
+            });
+
+            // Handle window resize to ensure table adjusts properly
+            $(window).on('resize', function() {
+                dataTable.columns.adjust();
+            });
+
+            // Initial adjustment
+            setTimeout(function() {
+                dataTable.columns.adjust();
+            }, 100);
+        });
+    </script>
+}
