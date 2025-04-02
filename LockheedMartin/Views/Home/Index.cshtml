@@ -95,7 +95,7 @@
                     <p class="card-text">Най-напредният тактически транспортен самолет в света, предлагайки превъзходна производителност и подобрени възможности.</p>
                 </div>
                 <div class="card-footer bg-transparent border-0">
-                    <a asp-controller="Planes" asp-action="Details" asp-route-id="9" class=" btn btn-sm btn-outline-info">Научете повече</a>
+                    <a asp-controller="Planes" asp-action="Details" asp-route-id="6" class=" btn btn-sm btn-outline-info">Научете повече</a>
                 </div>
             </div>
         </div>
@@ -107,19 +107,19 @@
                     <p class="card-text">Най-напредният многофункционален истребител в света, комбиниращ стелт технологии, сензорна интеграция и безпрецедентна осведоменост за ситуацията.</p>
                 </div>
                 <div class="card-footer bg-transparent border-0">
-                    <a asp-controller="Planes" asp-action="Details" asp-route-id="6" class="btn btn-sm btn-outline-primary">Научете повече</a>
+                    <a asp-controller="Planes" asp-action="Details" asp-route-id="2" class="btn btn-sm btn-outline-primary">Научете повече</a>
                 </div>
             </div>
         </div>
         <div class="col-md-4">
             <div class="card h-100 border-0 shadow-sm">
-                <img src="/images/planes/blackhawk.jpg" class="card-img-top" alt="Black Hawk Achievement">
+                <img src="/images/planes/sr71-blackbird.jpg" class="card-img-top" alt="SR-71 Blackbird">
                 <div class="card-body">
-                    <h5 class="card-title fw-bold" style="color: var(--bs-gray-700);">Black Hawk Helicopter</h5>
-                    <p class="card-text">Най-изпитаният на поле на боя вертолет в света, известен с универсалността и надеждността си в най-изискващи условия.</p>
+                    <h5 class="card-title fw-bold" style="color: var(--bs-gray-700);">SR-71 Blackbird</h5>
+                    <p class="card-text">Легендарен изследователски самолет, известен с невероятната си скорост (над 3 Маха) и способността да лети на огромна височина, извън обсега на противниковите системи.</p>
                 </div>
                 <div class="card-footer bg-transparent border-0">
-                    <a href="#" class="btn btn-sm" style="border: 1px solid var(--bs-gray-700); color: var(--bs-gray-700);">Научете повече</a>
+                    <a asp-controller="Planes" asp-action="Details" asp-route-id="1" class="btn btn-sm" style="background-color: var(--bs-gray-700); color: white;">Научете повече</a>
                 </div>
             </div>
         </div>
@@ -130,31 +130,16 @@
 <section id="products" class="container-fluid py-5" style="background-color: var(--bs-light);">
     <div class="container">
         <h2 class="fw-bold mb-4 text-center" style="color: var(--bs-heading-color);">Нашите самолети</h2>
-
-        <!-- Military Aircraft -->
-        <h3 class="fw-bold mb-4" style="color: var(--bs-primary);">Военни самолети</h3>
         <div class="row g-4 mb-5">
             <div class="col-md-6 col-lg-4">
                 <div class="card h-100 border-0 shadow-sm">
-                    <img src="/images/planes/f35-lightning.jpg" class="card-img-top" alt="F-35 Lightning II">
+                    <img src="/images/planes/u2-spy-plane.jpg" class="card-img-top" alt="U-2 Dragon Lady">
                     <div class="card-body">
-                        <h5 class="card-title fw-bold" style="color: var(--bs-primary);">F-35 Lightning II</h5>
-                        <p class="card-text">Най-напредният многофункционален истребител в света със стелт технологии.</p>
+                        <h5 class="card-title fw-bold" style="color: var(--bs-info);">U-2 Dragon Lady</h5>
+                        <p class="card-text">Летящ радар, способен да оперира на екстремни височини за разузнавателни мисии.</p>
                     </div>
                     <div class="card-footer bg-transparent border-0">
-                        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="6" class="btn btn-sm btn-outline-primary">Запитване сега</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 border-0 shadow-sm">
-                    <img src="/images/planes/c130-hercules.jpg" class="card-img-top" alt="C-130 Hercules">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold" style="color: var(--bs-primary);">C-130 Hercules</h5>
-                        <p class="card-text">Най-напредният тактически транспортен самолет с превъзходна производителност.</p>
-                    </div>
-                    <div class="card-footer bg-transparent border-0">
-                        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="9" class="btn btn-sm btn-outline-primary">Запитване сега</a>
+                        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="5" class="btn btn-sm btn-outline-info">Запитване сега</a>
                     </div>
                 </div>
             </div>
@@ -166,48 +151,19 @@
                         <p class="card-text">Най-големият транспортен самолет в американските военновъздушни сили.</p>
                     </div>
                     <div class="card-footer bg-transparent border-0">
-                        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="7" class="btn btn-sm btn-outline-primary">Запитване сега</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Commercial Aircraft -->
-        <h3 class="fw-bold mb-4" style="color: var(--bs-info);">Граждански самолети</h3>
-        <div class="row g-4">
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 border-0 shadow-sm">
-                    <img src="/images/planes/lm-100j.jpg" class="card-img-top" alt="LM-100J Commercial Freighter">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold" style="color: var(--bs-info);">LM-100J Commercial Freighter</h5>
-                        <p class="card-text">Гражданска товарна версия на проверения C-130J Super Hercules.</p>
-                    </div>
-                    <div class="card-footer bg-transparent border-0">
-                        <a href="#inquiry" class="btn btn-sm btn-outline-info">Запитване сега</a>
+                        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="4" class="btn btn-sm btn-outline-primary">Запитване сега</a>
                     </div>
                 </div>
             </div>
             <div class="col-md-6 col-lg-4">
                 <div class="card h-100 border-0 shadow-sm">
-                    <img src="/images/planes/m-28.png" class="card-img-top" alt="Sikorsky M-28">
+                    <img src="/images/planes/f22-raptor.jpg" class="card-img-top" alt="F-22 Raptor">
                     <div class="card-body">
-                        <h5 class="card-title fw-bold" style="color: var(--bs-info);">Sikorsky M-28</h5>
-                        <p class="card-text">Многоцелев самолет с възможности за късо излитане и кацане, подходящ за транспорт и специални задачи.</p>
+                        <h5 class="card-title fw-bold" style="color: var(--bs-gray-700);">F-22 Raptor</h5>
+                        <p class="card-text">Най-напредналият изтребител в света с невидимост за радар и доминиращи въздушни способности.</p>
                     </div>
                     <div class="card-footer bg-transparent border-0">
-                        <a href="#inquiry" class="btn btn-sm btn-outline-info">Запитване сега</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 border-0 shadow-sm">
-                    <img src="/images/planes/sikorsky-firehawk.jpg" class="card-img-top" alt="Sikorsky FIREHAWK">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold" style="color: var(--bs-info);">Sikorsky FIREHAWK</h5>
-                        <p class="card-text">Самолет, адаптиран за гасене на пожари и спешни операции, с висока надеждност.</p>
-                    </div>
-                    <div class="card-footer bg-transparent border-0">
-                        <a href="#inquiry" class="btn btn-sm btn-outline-info">Запитване сега</a>
+                        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="3" class="btn btn-sm" style="background-color: var(--bs-gray-700); color: white;">Запитване сега</a>
                     </div>
                 </div>
             </div>
@@ -257,7 +213,7 @@
                     <p class="card-text">Lockheed Martin представи концепция за самолет от следващо поколение с революционна технология за задвижване.</p>
                 </div>
                 <div class="card-footer bg-transparent border-0">
-                    <a href="https://www.novinite.bg/articles/99621/Amerikanska-kompaniya-razrabotva-novo-pokolenie-shpionski-samoleti" class="btn btn-sm" style="border: 1px solid var(--bs-gray-700); color: var(--bs-gray-700);">Прочетете още</a>
+                    <a href="https://www.novinite.bg/articles/99621/Amerikanska-kompaniya-razrabotva-novo-pokolenie-shpionski-samoleti" class="btn btn-sm" style="background-color: var(--bs-gray-700); color: white;">Прочетете още</a>
                 </div>
             </div>
         </div>

@@ -15,41 +15,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="chill\bootstrap-grid.css" />
-    <Content Include="chill\bootstrap-grid.css.map" />
-    <Content Include="chill\bootstrap-grid.min.css" />
-    <Content Include="chill\bootstrap-grid.min.css.map" />
-    <Content Include="chill\bootstrap-grid.rtl.css" />
-    <Content Include="chill\bootstrap-grid.rtl.css.map" />
-    <Content Include="chill\bootstrap-grid.rtl.min.css" />
-    <Content Include="chill\bootstrap-grid.rtl.min.css.map" />
-    <Content Include="chill\bootstrap-reboot.css" />
-    <Content Include="chill\bootstrap-reboot.css.map" />
-    <Content Include="chill\bootstrap-reboot.min.css" />
-    <Content Include="chill\bootstrap-reboot.min.css.map" />
-    <Content Include="chill\bootstrap-reboot.rtl.css" />
-    <Content Include="chill\bootstrap-reboot.rtl.css.map" />
-    <Content Include="chill\bootstrap-reboot.rtl.min.css" />
-    <Content Include="chill\bootstrap-reboot.rtl.min.css.map" />
-    <Content Include="chill\bootstrap-utilities.css" />
-    <Content Include="chill\bootstrap-utilities.css.map" />
-    <Content Include="chill\bootstrap-utilities.min.css" />
-    <Content Include="chill\bootstrap-utilities.min.css.map" />
-    <Content Include="chill\bootstrap-utilities.rtl.css" />
-    <Content Include="chill\bootstrap-utilities.rtl.css.map" />
-    <Content Include="chill\bootstrap-utilities.rtl.min.css" />
-    <Content Include="chill\bootstrap-utilities.rtl.min.css.map" />
-    <Content Include="chill\bootstrap.css" />
-    <Content Include="chill\bootstrap.css.map" />
-    <Content Include="chill\bootstrap.min.css" />
-    <Content Include="chill\bootstrap.min.css.map" />
-    <Content Include="chill\bootstrap.rtl.css" />
-    <Content Include="chill\bootstrap.rtl.css.map" />
-    <Content Include="chill\bootstrap.rtl.min.css" />
-    <Content Include="chill\bootstrap.rtl.min.css.map" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.13" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.11" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.2" />
@@ -69,10 +34,6 @@
     <None Include="wwwroot\css\planes.css" />
     <None Include="wwwroot\css\site.css" />
     <None Include="wwwroot\js\site.js" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="chill\css\" />
   </ItemGroup>
 
 </Project>
