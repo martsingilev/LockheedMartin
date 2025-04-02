@@ -2,383 +2,102 @@
 @model LockheedMartin.Models.Inquiry
 
 @{
-    ViewData["Title"] = "Детайли на запитване";
-
-    // Set a consistent primary color for the page
-    string primaryColor = "var(--bs-primary)";
-    string primaryBgColor = "rgba(13, 110, 253, 0.05)";
-
-    // Status-specific colors (only used for status indicators)
-    string statusColor = "var(--bs-primary)";
-    string statusBadgeClass = "bg-primary";
-    string statusText = "Непрочетено";
-
-    switch (Model.Status)
-    {
-        case InquiryStatus.Pending:
-            statusColor = "var(--bs-danger)";
-            statusBadgeClass = "bg-danger";
-            statusText = "Непрочетено";
-            break;
-        case InquiryStatus.InProgress:
-            statusColor = "var(--bs-warning)";
-            statusBadgeClass = "bg-warning text-dark";
-            statusText = "Обработва се";
-            break;
-        case InquiryStatus.Completed:
-            statusColor = "var(--bs-success)";
-            statusBadgeClass = "bg-success";
-            statusText = "Обработено";
-            break;
-    }
+    ViewData["Title"] = "Details";
 }
 
-<!-- Hero Banner with consistent color -->
-<div class="admin-hero">
-    <div class="container py-4 text-center">
-        <h1 class="display-5 fw-bold text-white mb-2">Детайли на запитване</h1>
-        <p class="lead text-white-50 mb-0 mx-auto" style="max-width: 700px;">
-            Преглед на запитване от @Model.FirmName
-        </p>
-        <div class="mt-3">
-            <span class="badge @statusBadgeClass p-2 fs-6">
-                <i class="bi bi-circle-fill me-2"></i>@statusText
-            </span>
-        </div>
-    </div>
-</div>
+<h1>Details</h1>
 
-<div class="container py-4">
-    <div class="row">
-        <!-- Action Buttons -->
-        <div class="col-12 mb-4">
-            <div class="d-flex justify-content-between align-items-center">
-                <a asp-action="Index" class="btn btn-outline-secondary">
-                    <i class="bi bi-arrow-left me-2"></i>Обратно към списъка
-                </a>
-                @if (User.IsInRole("Admin"))
-                {
-                    <div>
-                        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-outline-primary me-2">
-                            <i class="bi bi-pencil me-2"></i>Редактирай
-                        </a>
-                        <a asp-action="Delete" asp-route-id="@Model?.Id" class="btn btn-outline-danger">
-                            <i class="bi bi-trash me-2"></i>Изтрий
-                        </a>
-                    </div>
-                }
-            </div>
-        </div>
-        
-        <!-- Main Content -->
-        <div class="col-lg-8">
-            <!-- Inquiry Content Card -->
-            <div class="card border-0 shadow-sm mb-4">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0">
-                        <i class="bi bi-chat-left-text me-2"></i>Съдържание на запитването
-                    </h5>
-                    <span class="badge @statusBadgeClass">@statusText</span>
-                </div>
-                <div class="card-body p-4">
-                    <h3 class="mb-3">@Model.Subject</h3>
-                    <div class="inquiry-content p-3 rounded mb-4" style="background-color: @primaryBgColor;">
-                        <p class="mb-0">@Model.Content</p>
-                    </div>
-                    
-                    <div class="d-flex align-items-center mb-3">
-                        <div class="me-3">
-                            <span class="badge bg-secondary p-2">
-                                <i class="bi bi-clock me-1"></i>@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")
-                            </span>
-                        </div>
-                        <div>
-                            <span class="badge bg-info p-2">
-                                <i class="bi bi-airplane me-1"></i>@Model.Plane.Name
-                            </span>
-                        </div>
-                    </div>
-                    
-                    <!-- Status Change Form -->
-                    <div class="status-change-section mt-4 p-3 rounded border">
-                        <h5 class="mb-3">Промяна на статус</h5>
-                        <div class="d-flex align-items-center">
-                            <div class="current-status me-3">
-                                <span class="fw-bold">Текущ статус:</span>
-                                <span class="badge @statusBadgeClass ms-2">@statusText</span>
-                            </div>
-                            
-                            <form asp-action="ChangeStatus" method="post" class="ms-auto">
-                                <input type="hidden" name="inquiryId" value="@Model.Id" />
-                                
-                                @if (Model.Status == InquiryStatus.Pending)
-                                {
-                                    <button type="submit" name="newStatus" value="@InquiryStatus.InProgress" class="btn btn-warning">
-                                        <i class="bi bi-arrow-right-circle me-2"></i>Маркирай като "Обработва се"
-                                    </button>
-                                }
-                                else if (Model.Status == InquiryStatus.InProgress)
-                                {
-                                    <button type="submit" name="newStatus" value="@InquiryStatus.Completed" class="btn btn-success">
-                                        <i class="bi bi-check-circle me-2"></i>Маркирай като "Обработено"
-                                    </button>
-                                }
-                                else if (Model.Status == InquiryStatus.Completed)
-                                {
-                                    <div class="completed-status">
-                                        <span class="btn btn-success disabled">
-                                            <i class="bi bi-check-circle-fill me-2"></i>Обработено
-                                        </span>
-                                    </div>
-                                }
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Status History Card -->
-            <div class="card border-0 shadow-sm">
-                <div class="card-header">
-                    <h5 class="mb-0">
-                        <i class="bi bi-clock-history me-2"></i>История на статусите
-                    </h5>
-                </div>
-                <div class="card-body p-4">
-                    @if (Model.StatusHistories != null && Model.StatusHistories.Any())
-                    {
-                        <div class="status-timeline">
-                            @foreach (var history in Model.StatusHistories.OrderByDescending(h => h.ChangedAt))
-                            {
-                                string historyStatusClass = "bg-primary";
-                                string historyStatusText = "Непрочетено";
-                                
-                                switch (history.NewStatus)
-                                {
-                                    case InquiryStatus.Pending:
-                                        historyStatusClass = "bg-danger";
-                                        historyStatusText = "Непрочетено";
-                                        break;
-                                    case InquiryStatus.InProgress:
-                                        historyStatusClass = "bg-warning text-dark";
-                                        historyStatusText = "Обработва се";
-                                        break;
-                                    case InquiryStatus.Completed:
-                                        historyStatusClass = "bg-success";
-                                        historyStatusText = "Обработено";
-                                        break;
-                                }
-                                
-                                <div class="status-item d-flex mb-3">
-                                    <div class="status-icon me-3">
-                                        <div class="status-badge @historyStatusClass">
-                                            <i class="bi bi-clock-history"></i>
-                                        </div>
-                                    </div>
-                                    <div class="status-details flex-grow-1">
-                                        <div class="d-flex justify-content-between align-items-center mb-1">
-                                            <span class="badge @historyStatusClass">@historyStatusText</span>
-                                            <small class="text-muted">@history.ChangedAt.ToString("dd.MM.yyyy HH:mm")</small>
-                                        </div>
-                                        <p class="mb-0">
-                                            <span class="fw-bold">Променено от:</span> @history.ChangedBy.UserName
-                                        </p>
-                                    </div>
-                                </div>
-                            }
-                        </div>
-                    }
-                    else
-                    {
-                        <div class="alert alert-info mb-0">
-                            <i class="bi bi-info-circle me-2"></i>Няма история на промените в статуса.
-                        </div>
-                    }
-                </div>
-            </div>
-        </div>
-        
-        <!-- Sidebar -->
-        <div class="col-lg-4">
-            <!-- Status Card -->
-            <div class="card border-0 shadow-sm mb-4">
-                <div class="card-body p-4">
-                    <div class="text-center">
-                        <div class="status-indicator mb-3" style="border-color: @statusColor;">
-                            <i class="bi bi-circle-fill" style="color: @statusColor;"></i>
-                        </div>
-                        <h4 class="mb-2">Статус на запитването</h4>
-                        <span class="badge @statusBadgeClass p-2 fs-6">@statusText</span>
-                        <p class="text-muted mt-3 mb-0">
-                            @switch (Model.Status)
-                            {
-                                case InquiryStatus.Pending:
-                                    <text>Запитването все още не е обработено.</text>
-                                    break;
-                                case InquiryStatus.InProgress:
-                                    <text>Запитването се обработва в момента.</text>
-                                    break;
-                                case InquiryStatus.Completed:
-                                    <text>Запитването е успешно обработено.</text>
-                                    break;
-                            }
-                        </p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Company Info Card -->
-            <div class="card border-0 shadow-sm mb-4">
-                <div class="card-header">
-                    <h5 class="mb-0">
-                        <i class="bi bi-building me-2"></i>Информация за фирмата
-                    </h5>
-                </div>
-                <div class="card-body p-4">
-                    <div class="mb-3">
-                        <h6 class="text-muted mb-2">Име на фирмата</h6>
-                        <p class="fw-bold mb-0">@Model.FirmName</p>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <h6 class="text-muted mb-2">ЕИК/Булстат</h6>
-                        <p class="fw-bold mb-0">@Model.UIC</p>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <h6 class="text-muted mb-2">Представляващ</h6>
-                        <p class="fw-bold mb-0">@Model.Custodian</p>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <h6 class="text-muted mb-2">Имейл за контакт</h6>
-                        <p class="fw-bold mb-0">
-                            <a href="mailto:@Model.Email" class="text-decoration-none">
-                                <i class="bi bi-envelope me-1"></i>@Model.Email
-                            </a>
-                        </p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Address Card -->
-            <div class="card border-0 shadow-sm mb-4">
-                <div class="card-header">
-                    <h5 class="mb-0">
-                        <i class="bi bi-geo-alt me-2"></i>Адрес
-                    </h5>
-                </div>
-                <div class="card-body p-4">
-                    <div class="mb-3">
-                        <h6 class="text-muted mb-2">Държава</h6>
-                        <p class="fw-bold mb-0">@Model.Country</p>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <h6 class="text-muted mb-2">Град</h6>
-                        <p class="fw-bold mb-0">@Model.City</p>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <h6 class="text-muted mb-2">Адрес</h6>
-                        <p class="fw-bold mb-0">@Model.Address</p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Plane Info Card -->
-            <div class="card border-0 shadow-sm">
-                <div class="card-header">
-                    <h5 class="mb-0">
-                        <i class="bi bi-airplane me-2"></i>Информация за самолета
-                    </h5>
-                </div>
-                <div class="card-body p-4">
-                    <div class="mb-3">
-                        <h6 class="text-muted mb-2">Име на самолета</h6>
-                        <p class="fw-bold mb-0">@Model.Plane.Name</p>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <h6 class="text-muted mb-2">Тип самолет</h6>
-                        <p class="fw-bold mb-0">@Model.Plane.PlaneType?.Name</p>
-                    </div>
-                    
-                    <div class="text-center mt-4">
-                        <a asp-controller="Planes" asp-action="Details" asp-route-id="@Model.PlaneId" class="btn btn-outline-primary">
-                            <i class="bi bi-info-circle me-2"></i>Виж детайли за самолета
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<div>
+    <h4>Inquiry</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Email)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.FirmName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.FirmName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.UIC)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.UIC)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Custodian)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Custodian)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Country)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Country)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.City)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.City)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Address)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Address)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Status)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Status)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Plane)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Plane.Name)
+        </dd>
+    </dl>
 </div>
+<div>
+    <p></p>
+    <h2>@Model.Subject</h2>
+    <p>@Model.Content</p>
 
-<style>
-    /* Admin Hero Section */
-    .admin-hero {
-        background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
-        margin-bottom: 1.5rem;
-        position: relative;
-    }
+    <p>Current Status: @Model.Status</p>
+
+    <form asp-action="ChangeStatus" method="post">
+        <input type="hidden" name="inquiryId" value="@Model.Id" />
     
-    /* Card Header */
-    .card-header {
-        background-color: var(--bs-primary);
-        color: white;
-    }
-    
-    /* Status Indicator */
-    .status-indicator {
-        width: 80px;
-        height: 80px;
-        border-radius: 50%;
-        border: 3px solid;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto;
-        font-size: 2rem;
-    }
-    
-    /* Status Badge in Timeline */
-    .status-badge {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-size: 1.2rem;
-    }
-    
-    /* Status Timeline */
-    .status-timeline {
-        position: relative;
-    }
-    
-    .status-timeline::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 20px;
-        width: 2px;
-        background-color: #e9ecef;
-        z-index: 0;
-    }
-    
-    .status-item {
-        position: relative;
-        z-index: 1;
-    }
-    
-    .status-details {
-        background-color: #f8f9fa;
-        border-radius: 0.375rem;
-        padding: 0.75rem;
-        border-left: 3px solid var(--bs-primary);
-    }
-</style>
+        @if (Model.Status == InquiryStatus.Pending)
+        {
+            <button type="submit" name="newStatus" value="@InquiryStatus.InProgress" class="btn btn-primary">Mark as In Progress</button>
+        }
+        else if (Model.Status == InquiryStatus.InProgress)
+        {
+            <button type="submit" name="newStatus" value="@InquiryStatus.Completed" class="btn btn-success">Mark as Completed</button>
+        }
+    </form>
+
+    <h3>Status History</h3>
+    <ul>
+        @foreach (var history in Model.StatusHistories)
+        {
+            <li>
+                Status: @history.NewStatus | Changed By: @history.ChangedBy.UserName | On: @history.ChangedAt
+            </li>
+        }
+    </ul>
+    </div>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+        <a asp-action="Index">Back to List</a>
+    </div>

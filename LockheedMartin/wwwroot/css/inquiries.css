@@ -1,4 +1,5 @@
-﻿/* DataTables Custom Styling */
+﻿
+/* DataTables Custom Styling */
 .dataTables_wrapper .dataTables_length,
 .dataTables_wrapper .dataTables_filter {
     padding: 0.5rem 0;
@@ -55,18 +56,4 @@ table.dataTable {
     justify-content: space-between;
     align-items: center;
     margin-top: 0.5rem;
-}
-.dt-top-container {
-    display: flex; /* Enables flexbox layout */
-    justify-content: space-between; /* Adds space between the two child elements */
-    align-items: center; /* Vertically centers the child elements */
-}
-
-.dt-left,
-.dt-right {
-    flex: 0 0 auto; /* Prevents flex items from growing or shrinking */
-}
-
-.dt-left {
-    margin-right: 10px; /* Optional: Adds spacing between the two elements */
 }

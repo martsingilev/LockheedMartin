@@ -15,7 +15,6 @@
                 last: "Последна"
             }
         },
-        lengthMenu: [[10, 20, 50, -1], [10, 20, 50, "Всички"]],
         columnDefs: [
             { targets: [4, 5], orderable: false, searchable: false }
         ],

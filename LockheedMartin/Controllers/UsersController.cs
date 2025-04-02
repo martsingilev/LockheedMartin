@@ -74,7 +74,7 @@ namespace LockheedMartin.Controllers
                     if (passwordCheck)
                     {
                         await _signInManager.SignInAsync(user, isPersistent: false);
-                        return RedirectToAction("Index", "Planes");
+                        return RedirectToAction("Index", "Home");
                     }
                 }
             }

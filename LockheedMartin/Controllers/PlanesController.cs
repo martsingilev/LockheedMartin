@@ -22,6 +22,7 @@ namespace LockheedMartin.Controllers
             _webHostEnvironment = webHostEnvironment;
         }
 
+        [AllowAnonymous]
         public IActionResult Catalog()
         {
             var applicationDbContext = _context.Planes
@@ -49,6 +50,7 @@ namespace LockheedMartin.Controllers
         }
 
         // GET: Planes/Details
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)

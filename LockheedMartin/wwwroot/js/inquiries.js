@@ -1,100 +1,85 @@
-﻿$(document).ready(function () {
-    // Initialize DataTable with proper configuration
-    var dataTable = $('#inquiriesTable').DataTable({
-        dom: '<"dt-top-container"<"dt-left"l><"dt-right"f>><"clear">t<"dt-bottom-container"<"dt-left"p><"dt-right"r>>',
+﻿document.addEventListener('DOMContentLoaded', function () {
+    // Initialize DataTable
+    let table = $('#inquiriesTable').DataTable({
         language: {
-            search: "Търсене:",
-            lengthMenu: "Покажи _MENU_ записа",
-            info: "Показани от _START_ до _END_ от общо _TOTAL_ записа",
-            infoEmpty: "Показани от 0 до 0 от общо 0 записа",
-            infoFiltered: "(филтрирани от общо _MAX_ записа)",
-            paginate: {
-                first: "Първа",
-                previous: "Предишна",
-                next: "Следваща",
-                last: "Последна"
-            }
+            url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/bg.json'
         },
-        lengthMenu: [[20, 50, 100, -1], [20, 50, 100, "Всички"]],
-        columnDefs: [
-            { targets: [4, 5], orderable: false, searchable: false } // Non-searchable columns
-        ],
         responsive: true,
-        autoWidth: false,
-        order: [[7, 'desc']] // Sort by date column (index 7) in descending order by default
-    });
-
-    // Function to toggle sidebar and adjust table
-    function toggleSidebar(show) {
-        var $sidebar = $('#filterSidebar');
-        var $mainContent = $('#mainContent');
-        var $filterBtn = $('#filterToggleBtn');
-
-        if (show) {
-            // Show sidebar
-            $sidebar.removeClass('d-none');
-            $mainContent.removeClass('col-12').addClass('col-lg-9 col-xl-10');
-            $filterBtn.addClass('active');
-        } else {
-            // Hide sidebar
-            $sidebar.addClass('d-none');
-            $mainContent.removeClass('col-lg-9 col-xl-10').addClass('col-12');
-            $filterBtn.removeClass('active');
+        dom: '<"dt-top-container"<"dt-length"l><"dt-search"f>><"dt-table"rt><"dt-bottom-container"<"dt-pagination"p>>',
+        lengthMenu: [[20, 50, 100, -1], [20, 50, 100, "Всички"]],
+        // Sort by date column (index 7) in descending order by default
+        order: [[7, 'desc']],
+        // Apply row classes after each draw
+        drawCallback: function () {
+            // Reapply the row classes after DataTables operations
+            $('#inquiriesTable tbody tr').each(function () {
+                let $row = $(this);
+                if ($row.hasClass('table-danger')) {
+                    $row.find('td').addClass('table-danger');
+                } else if ($row.hasClass('table-warning')) {
+                    $row.find('td').addClass('table-warning');
+                } else if ($row.hasClass('table-success')) {
+                    $row.find('td').addClass('table-success');
+                }
+            });
         }
-
-        // Force redraw of DataTable
-        $(window).trigger('resize');
-        dataTable.columns.adjust().draw(false);
-    }
-
-    // Toggle filter sidebar button
-    $('#filterToggleBtn').on('click', function () {
-        toggleSidebar($('#filterSidebar').hasClass('d-none'));
     });
 
-    // Close sidebar button
+    // Filter sidebar toggle
+    $('#filterToggleBtn').on('click', function () {
+        $('#filterSidebar').toggleClass('d-none');
+        $('#mainContent').toggleClass('col-12 col-lg-9 col-xl-10');
+        $(this).toggleClass('active');
+    });
+
+    // Close sidebar
     $('#closeSidebar').on('click', function () {
-        toggleSidebar(false);
+        $('#filterSidebar').addClass('d-none');
+        $('#mainContent').removeClass('col-lg-9 col-xl-10').addClass('col-12');
+        $('#filterToggleBtn').removeClass('active');
     });
 
     // Apply filters
     $('#applyFilters').on('click', function () {
-        var statusValues = [];
-        var countryValues = [];
-        var planeNameValues = [];
-
         // Get selected statuses
+        let selectedStatuses = [];
         $('input[name="status"]:checked').each(function () {
-            statusValues.push($(this).val());
+            selectedStatuses.push($(this).val());
         });
 
         // Get selected countries
+        let selectedCountries = [];
         $('input[name="country"]:checked').each(function () {
-            countryValues.push($(this).val());
+            selectedCountries.push($(this).val());
         });
 
         // Get selected plane names
+        let selectedPlaneNames = [];
         $('input[name="planeName"]:checked').each(function () {
-            planeNameValues.push($(this).val());
+            selectedPlaneNames.push($(this).val());
         });
 
-        // Create regex patterns for filtering
-        var statusPattern = statusValues.length ? statusValues.join('|') : '';
-        var countryPattern = countryValues.length ? countryValues.join('|') : '';
-        var planeNamePattern = planeNameValues.length ? planeNameValues.join('|') : '';
+        // Clear all filters first
+        table.columns().search('').draw();
 
-        // Apply filters to DataTable
-        dataTable.column(5).search(statusPattern, true, false); // Status column
-        dataTable.column(3).search(countryPattern, true, false); // Country column
-        dataTable.column(6).search(planeNamePattern, true, false); // Plane name column
-        dataTable.draw();
+        // Apply status filter
+        if (selectedStatuses.length > 0) {
+            table.column(5).search(selectedStatuses.join('|'), true, false).draw();
+        }
 
-        // Hide sidebar after applying filters
-        toggleSidebar(false);
+        // Apply country filter
+        if (selectedCountries.length > 0) {
+            table.column(3).search(selectedCountries.join('|'), true, false).draw();
+        }
 
-        // Keep filter button active if filters are applied
-        if (statusValues.length > 0 || countryValues.length > 0 || planeNameValues.length > 0) {
-            $('#filterToggleBtn').addClass('active');
+        // Apply plane name filter
+        if (selectedPlaneNames.length > 0) {
+            table.column(6).search(selectedPlaneNames.join('|'), true, false).draw();
+        }
+
+        // On mobile, close the sidebar after applying filters
+        if (window.innerWidth < 992) {
+            $('#closeSidebar').click();
         }
     });
 
@@ -103,20 +88,7 @@
         // Uncheck all checkboxes
         $('input[type="checkbox"]').prop('checked', false);
 
-        // Clear DataTable filters
-        dataTable.search('').columns().search('').draw();
-
-        // Remove active state from filter button
-        $('#filterToggleBtn').removeClass('active');
+        // Clear all column filters
+        table.columns().search('').draw();
     });
-
-    // Handle window resize to ensure table adjusts properly
-    $(window).on('resize', function () {
-        dataTable.columns.adjust();
-    });
-
-    // Initial adjustment
-    setTimeout(function () {
-        dataTable.columns.adjust();
-    }, 100);
 });

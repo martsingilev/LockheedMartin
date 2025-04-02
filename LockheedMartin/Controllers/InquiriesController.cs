@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace LockheedMartin.Controllers
 {
+    [Authorize(Roles = "Admin,Employee")]
     public class InquiriesController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -26,7 +27,6 @@ namespace LockheedMartin.Controllers
         }
 
         // GET: Inquiries
-        [Authorize(Roles = "Admin,Employee")]
         public async Task<IActionResult> Index()
         {
             var applicationDbContext = _context.Inquiries.Include(i => i.Plane);
@@ -54,7 +54,6 @@ namespace LockheedMartin.Controllers
         }
 
         // GET: Inquiries/Details/5
-        [Authorize(Roles = "Admin,Employee")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -76,6 +75,7 @@ namespace LockheedMartin.Controllers
         }
 
         // GET: Inquiries/Create
+        [AllowAnonymous]
         public IActionResult Create(int? planeId)
         {
             if (planeId.HasValue)
@@ -99,6 +99,7 @@ namespace LockheedMartin.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [AllowAnonymous]
         public async Task<IActionResult> Create(Inquiry inquiry)
         {
             if (ModelState.IsValid)
@@ -112,7 +113,6 @@ namespace LockheedMartin.Controllers
         }
 
         // GET: Inquiries/Edit/5
-        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -134,7 +134,6 @@ namespace LockheedMartin.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Subject,Content,Email,FirmName,UIC,Custodian,Country,City,Address,Status,PlaneId")] Inquiry inquiry)
         {
             if (id != inquiry.Id)
@@ -167,7 +166,6 @@ namespace LockheedMartin.Controllers
         }
 
         // GET: Inquiries/Delete/5
-        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -189,7 +187,6 @@ namespace LockheedMartin.Controllers
         // POST: Inquiries/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var inquiry = await _context.Inquiries.FindAsync(id);
