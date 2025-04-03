@@ -4,7 +4,7 @@
         dom: '<"dt-top-container"<"dt-left"l><"dt-right"f>><"clear">t<"dt-bottom-container"<"dt-left"p><"dt-right"r>>',
         language: {
             search: "Търсене:",
-            lengthMenu: "Покажи _MENU_ записа",
+            lengthMenu: "Покажи _MENU_ записа", // Placeholder for length menu
             info: "Показани от _START_ до _END_ от общо _TOTAL_ записа",
             infoEmpty: "Показани от 0 до 0 от общо 0 записа",
             infoFiltered: "(филтрирани от общо _MAX_ записа)",
@@ -15,8 +15,9 @@
                 last: "Последна"
             }
         },
+        lengthMenu: [[10, 20, 50, -1], [10, 20, 50, "Всички"]], // Updated length menu options
         columnDefs: [
-            { targets: [4, 5], orderable: false, searchable: false }
+            { targets: [4, 5], orderable: false, searchable: false } // Non-searchable columns
         ],
         responsive: true,
         autoWidth: false
