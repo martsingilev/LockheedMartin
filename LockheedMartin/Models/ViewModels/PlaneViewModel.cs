@@ -9,6 +9,6 @@ namespace LockheedMartin.Models.ViewModels
         public List<IFormFile>? ImageFiles { get; set; }
 
         [Display(Name = "Изтриване на изображения")]
-        public List<int>? ImagesToDelete { get; set; } // IDs of images to delete
+        public List<int>? ImagesToDelete { get; set; }
     }
 }

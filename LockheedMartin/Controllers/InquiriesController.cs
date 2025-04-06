@@ -26,34 +26,29 @@ namespace LockheedMartin.Controllers
             _userManager = userManager;
         }
 
-        // GET: Inquiries
         public async Task<IActionResult> Index()
         {
             var applicationDbContext = _context.Inquiries.Include(i => i.Plane);
 
-            // Get unique countries for filters
             var countries = _context.Inquiries
                 .Select(i => i.Country)
                 .Distinct()
                 .OrderBy(c => c)
                 .ToList();
 
-            // Get unique plane names for filters
             var planeNames = _context.Inquiries
-                .Where(i => i.Plane != null) // Ensure Plane is not null
+                .Where(i => i.Plane != null)
                 .Select(i => i.Plane.Name)
                 .Distinct()
                 .OrderBy(name => name)
                 .ToList();
 
-            // Pass data to the view
             ViewBag.Countries = countries;
             ViewBag.PlaneNames = planeNames;
 
             return View(await applicationDbContext.ToListAsync());
         }
 
-        // GET: Inquiries/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -95,8 +90,6 @@ namespace LockheedMartin.Controllers
         }
 
         // POST: Inquiries/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         [AllowAnonymous]
@@ -106,13 +99,18 @@ namespace LockheedMartin.Controllers
             {
                 _context.Add(inquiry);
                 await _context.SaveChangesAsync();
+                if(User.IsInRole("Admin") || User.IsInRole("Employee"))
+                {
+                    return RedirectToAction("Index", "Inquiries");
+                }
+
                 return RedirectToAction("Index", "Home");
             }
             ViewData["PlaneId"] = new SelectList(_context.Planes, "Id", "Name", inquiry.PlaneId);
             return View();
         }
 
-        // GET: Inquiries/Edit/5
+        // GET: Inquiries/Edit
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -129,9 +127,7 @@ namespace LockheedMartin.Controllers
             return View(inquiry);
         }
 
-        // POST: Inquiries/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // POST: Inquiries/Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Subject,Content,Email,FirmName,UIC,Custodian,Country,City,Address,Status,PlaneId")] Inquiry inquiry)
@@ -165,7 +161,7 @@ namespace LockheedMartin.Controllers
             return View(inquiry);
         }
 
-        // GET: Inquiries/Delete/5
+        // GET: Inquiries/Delete
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -184,7 +180,7 @@ namespace LockheedMartin.Controllers
             return View(inquiry);
         }
 
-        // POST: Inquiries/Delete/5
+        // POST: Inquiries/Delete
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -210,23 +206,20 @@ namespace LockheedMartin.Controllers
                 return NotFound();
             }
 
-            // Validate the status transition
             if (!IsValidStatusTransition(inquiry.Status, newStatus))
             {
                 ModelState.AddModelError(string.Empty, "Invalid status transition.");
                 return RedirectToAction("Details", new { id = inquiryId });
             }
 
-            // Update the current status
             inquiry.Status = newStatus;
             var currentUser = await _userManager.GetUserAsync(User);
 
-            // Log the status change
             var statusHistory = new InquiryStatusHistory
             {
                 NewStatus = newStatus,
                 ChangedAt = DateTime.UtcNow,
-                ChangedBy = currentUser, // Get the current user's ID
+                ChangedBy = currentUser,
                 Inquiry = inquiry,
                 InquiryId = inquiryId
             };
@@ -239,7 +232,6 @@ namespace LockheedMartin.Controllers
 
         private bool IsValidStatusTransition(InquiryStatus currentStatus, InquiryStatus newStatus)
         {
-            // Define valid transitions
             switch (currentStatus)
             {
                 case InquiryStatus.Pending:
@@ -247,7 +239,7 @@ namespace LockheedMartin.Controllers
                 case InquiryStatus.InProgress:
                     return newStatus == InquiryStatus.Completed;
                 case InquiryStatus.Completed:
-                    return false; // Cannot change status after completion
+                    return false;
                 default:
                     return false;
             }

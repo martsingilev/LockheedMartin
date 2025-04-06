@@ -1,39 +1,132 @@
 ﻿@model LockheedMartin.Models.PlaneType
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Редактиране на тип самолет";
+
+    // Use primary color as default
+    string accentColor = "rgba(0, 62, 105, 1)";
 }
 
-<h1>Edit</h1>
-
-<h4>PlaneType</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-            <div class="form-group">
-                <label asp-for="Name" class="control-label"></label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Description" class="control-label"></label>
-                <input asp-for="Description" class="form-control" />
-                <span asp-validation-for="Description" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+<!-- Hero Banner -->
+<div class="admin-hero" style="background-color: @accentColor;">
+    <div class="container py-4 text-center">
+        <h1 class="display-5 fw-bold text-white mb-2">Редактиране на тип самолет</h1>
+        <p class="lead text-white-50 mb-0 mx-auto" style="max-width: 700px;">
+            Променете информацията за типа самолет "@Model.Name"
+        </p>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+<div class="container py-4">
+    <!-- Action Buttons -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-2"></i>Обратно към списъка
+            </a>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Edit Form Card -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header" style="background-color: @accentColor; color: white;">
+                    <h5 class="mb-0">
+                        <i class="bi bi-pencil-square me-2"></i>Редактиране на информацията
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit" id="editPlaneTypeForm">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-4">
+                            <label asp-for="Name" class="form-label fw-bold">Име на типа</label>
+                            <div class="input-group">
+                                <span class="input-group-text" style="background-color: @accentColor; color: white;">
+                                    <i class="bi bi-tag"></i>
+                                </span>
+                                <input asp-for="Name" class="form-control form-control-lg" placeholder="Въведете име на типа" required />
+                            </div>
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Description" class="form-label fw-bold">Описание</label>
+                            <div class="input-group">
+                                <span class="input-group-text" style="background-color: @accentColor; color: white;">
+                                    <i class="bi bi-card-text"></i>
+                                </span>
+                                <textarea asp-for="Description" class="form-control" rows="4" placeholder="Въведете описание на типа самолет"></textarea>
+                            </div>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle me-2"></i>Отказ
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save me-2"></i>Запази промените
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Additional Information Card -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="rounded-circle p-2 me-3" style="background-color: rgba(13, 110, 253, 0.1);">
+                            <i class="bi bi-info-circle" style="color: @accentColor; font-size: 1.5rem;"></i>
+                        </div>
+                        <h3 class="h5 mb-0">Информация</h3>
+                    </div>
+                    <p class="mb-0">
+                        Промяната на името на типа самолет ще се отрази на всички самолети от този тип.
+                        Уверете се, че новото име е подходящо и описателно.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
+<style>
+    /* Admin Hero Section */
+    .admin-hero {
+        background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+</style>
+
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            // Form validation and submission
+            $('#editPlaneTypeForm').on('submit', function(e) {
+                if (!this.checkValidity()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                } else {
+                    // Show loading state
+                    const submitBtn = $(this).find('button[type="submit"]');
+                    const originalHtml = submitBtn.html();
+                    submitBtn.html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Запазване...');
+                    submitBtn.prop('disabled', true);
+
+                    // Form will submit normally
+                }
+
+                $(this).addClass('was-validated');
+            });
+        });
+    </script>
 }

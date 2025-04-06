@@ -1,4 +1,23 @@
-﻿/* DataTables Custom Styling */
+﻿.admin-hero {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.bg-purple {
+    background-color: var(--bs-purple);
+}
+
+.bg-teal {
+    background-color: var(--bs-teal);
+}
+
+.btn.active {
+    background-color: var(--bs-primary);
+    color: white;
+}
+
+/* DataTables Custom Styling */
 .dataTables_wrapper .dataTables_length,
 .dataTables_wrapper .dataTables_filter {
     padding: 0.5rem 0;

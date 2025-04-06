@@ -21,13 +21,11 @@ namespace LockheedMartin.Controllers
             _context = context;
         }
 
-        // GET: PlaneTypes
         public async Task<IActionResult> Index()
         {
             return View(await _context.PlaneTypes.ToListAsync());
         }
 
-        // GET: PlaneTypes/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -52,8 +50,6 @@ namespace LockheedMartin.Controllers
         }
 
         // POST: PlaneTypes/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Name,Description")] PlaneType planeType)
@@ -67,7 +63,7 @@ namespace LockheedMartin.Controllers
             return View(planeType);
         }
 
-        // GET: PlaneTypes/Edit/5
+        // GET: PlaneTypes/Edit
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -83,9 +79,7 @@ namespace LockheedMartin.Controllers
             return View(planeType);
         }
 
-        // POST: PlaneTypes/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // POST: PlaneTypes/Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Description")] PlaneType planeType)

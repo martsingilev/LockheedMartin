@@ -26,16 +26,12 @@ namespace LockheedMartin.Controllers
         public async Task<IActionResult> Index()
         {
             var users = _userManager.Users.ToList();
-
-            // Create a list of UserViewModel to pass to the view
             var userViewModels = new List<UserViewModel>();
 
             foreach (var user in users)
             {
-                // Get the roles for the user
                 var role = await _userManager.GetRolesAsync(user);
 
-                // Create a UserViewModel for each user
                 var userViewModel = new UserViewModel
                 {
                     Id = user.Id,
@@ -50,7 +46,6 @@ namespace LockheedMartin.Controllers
                 userViewModels.Add(userViewModel);
             }
 
-            // Pass the list of UserViewModel to the view
             return View(userViewModels);
         }
 
@@ -109,7 +104,7 @@ namespace LockheedMartin.Controllers
             return View(userRegister);
         }
 
-        // GET: /User/Edit/{id}
+        // GET: /User/Edit
         public async Task<IActionResult> Edit(string id)
         {
             if (id == null)
@@ -142,7 +137,7 @@ namespace LockheedMartin.Controllers
             return View(userViewModel);
         }
 
-        // POST: /User/Edit/{id}
+        // POST: /User/Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(string id, string? newPassword, string? selectedRole, UserViewModel viewModel)
@@ -160,21 +155,18 @@ namespace LockheedMartin.Controllers
 
             if (ModelState.IsValid)
             {
-                // Update user properties
                 user.UserName = viewModel.UserName;
                 user.FirstName = viewModel.FirstName;
                 user.LastName = viewModel.LastName;
                 user.City = viewModel.City;
                 user.Address = viewModel.Address;
 
-                // Update the user in the database
                 var result = await _userManager.UpdateAsync(user);
 
                 if (result.Succeeded)
                 {
                     if (newPassword != null)
                     {
-                        // Add the new password
                         var removePasswordResult = await _userManager.RemovePasswordAsync(user);
                         var addPasswordResult = await _userManager.AddPasswordAsync(user, newPassword);
                     }
@@ -189,14 +181,13 @@ namespace LockheedMartin.Controllers
                         await _userManager.AddToRoleAsync(user, selectedRole);
                     }
 
-                    return RedirectToAction("Index", "Users"); // Redirect to a success page
+                    return RedirectToAction("Index", "Users");
                 }
             }
-
-            // If we got this far, something failed; redisplay the form
             return View(viewModel);
         }
 
+        // Get: /User/Delete
         [HttpGet]
         public async Task<IActionResult> Delete(string id)
         {
@@ -227,6 +218,7 @@ namespace LockheedMartin.Controllers
             return View(userViewModel);
         }
 
+        // POST: /User/Delete
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(string id)
@@ -242,14 +234,12 @@ namespace LockheedMartin.Controllers
                 return NotFound();
             }
 
-            // Remove the user from all roles
             var roles = await _userManager.GetRolesAsync(user);
             if (roles.Any())
             {
                 await _userManager.RemoveFromRolesAsync(user, roles);
             }
 
-            // Delete the user
             var result = await _userManager.DeleteAsync(user);
             if (!result.Succeeded)
             {
@@ -257,10 +247,10 @@ namespace LockheedMartin.Controllers
                 {
                     ModelState.AddModelError(string.Empty, error.Description);
                 }
-                return View(user); // Return to the confirmation page with errors
+                return View(user);
             }
 
-            return RedirectToAction("Index"); // Redirect to the user list
+            return RedirectToAction("Index");
         }
 
         [AllowAnonymous]

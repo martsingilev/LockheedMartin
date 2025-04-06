@@ -1,43 +1,249 @@
 ﻿@model IEnumerable<LockheedMartin.Models.PlaneType>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Типове самолети";
+
+    // Use primary color as default
+    string accentColor = "rgba(0, 62, 105, 1)";
 }
 
-<h1>Index</h1>
-
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Description)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Description)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
-<div>
-    <a asp-controller="Planes" asp-action="Index">Back to Planes</a>
+<!-- Hero Banner -->
+<div class="admin-hero" style="background-color: @accentColor;">
+    <div class="container py-4 text-center">
+        <h1 class="display-5 fw-bold text-white mb-2">Типове самолети</h1>
+        <p class="lead text-white-50 mb-0 mx-auto" style="max-width: 700px;">
+            Управление на категориите самолети в системата
+        </p>
+    </div>
 </div>
+
+<div class="container py-4">
+    <!-- Action Buttons -->
+    <div class="row mb-4">
+        <div class="col-12 d-flex justify-content-between align-items-center">
+            <a asp-controller="Planes" asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-2"></i>Обратно към самолети
+            </a>
+            <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#createPlaneTypeModal">
+                <i class="bi bi-plus-circle me-2"></i>Добави нов тип
+            </button>
+        </div>
+    </div>
+
+    <!-- Table Card -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header" style="background-color: @accentColor; color: white;">
+            <h5 class="mb-0">
+                <i class="bi bi-list-ul me-2"></i>Списък с типове самолети
+            </h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">
+                                @Html.DisplayNameFor(model => model.Name)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Description)
+                            </th>
+                            <th class="text-center">Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-bold">
+                                        @Html.DisplayFor(modelItem => item.Name)
+                                    </td>
+                                    <td>
+                                        @if (item.Description != null && item.Description.Length > 100)
+                                        {
+                                            @(item.Description.Substring(0, 100) + "...")
+                                        }
+                                        else
+                                        {
+                                            @Html.DisplayFor(modelItem => item.Description)
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group">
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary" title="Редактирай">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="3" class="text-center py-4">
+                                    <div class="d-flex flex-column align-items-center">
+                                        <i class="bi bi-exclamation-circle text-secondary mb-2" style="font-size: 2rem;"></i>
+                                        <p class="mb-0">Няма намерени типове самолети</p>
+                                        <button type="button" class="btn btn-sm btn-outline-success mt-3" data-bs-toggle="modal" data-bs-target="#createPlaneTypeModal">
+                                            <i class="bi bi-plus-circle me-2"></i>Добави нов тип
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Card -->
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="rounded-circle p-2 me-3" style="background-color: rgba(13, 110, 253, 0.1);">
+                            <i class="bi bi-airplane" style="color: @accentColor; font-size: 1.5rem;"></i>
+                        </div>
+                        <h3 class="h5 mb-0">Общ брой типове</h3>
+                    </div>
+                    <p class="display-6 fw-bold mb-0">@Model.Count()</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="rounded-circle p-2 me-3" style="background-color: rgba(13, 110, 253, 0.1);">
+                            <i class="bi bi-info-circle" style="color: @accentColor; font-size: 1.5rem;"></i>
+                        </div>
+                        <h3 class="h5 mb-0">Информация</h3>
+                    </div>
+                    <p class="mb-0">
+                        Типовете самолети се използват за категоризиране на самолетите в системата.
+                        Всеки тип може да има различни характеристики и предназначение.
+                        Добавянето на подходящи типове помага за по-добрата организация на каталога.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Plane Type Modal -->
+<div class="modal fade" id="createPlaneTypeModal" tabindex="-1" aria-labelledby="createPlaneTypeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header" style="background-color: @accentColor; color: white;">
+                <h5 class="modal-title" id="createPlaneTypeModalLabel">
+                    <i class="bi bi-plus-circle me-2"></i>Добавяне на нов тип самолет
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form asp-action="Create" id="createPlaneTypeForm">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="mb-4">
+                        <label for="Name" class="form-label fw-bold">Име на типа</label>
+                        <div class="input-group">
+                            <span class="input-group-text" style="background-color: @accentColor; color: white;">
+                                <i class="bi bi-tag"></i>
+                            </span>
+                            <input type="text" id="Name" name="Name" class="form-control form-control-lg" placeholder="Въведете име на типа" required />
+                        </div>
+                        <span class="text-danger field-validation-valid" data-valmsg-for="Name" data-valmsg-replace="true"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="Description" class="form-label fw-bold">Описание</label>
+                        <div class="input-group">
+                            <span class="input-group-text" style="background-color: @accentColor; color: white;">
+                                <i class="bi bi-card-text"></i>
+                            </span>
+                            <textarea id="Description" name="Description" class="form-control" rows="4" placeholder="Въведете описание на типа самолет"></textarea>
+                        </div>
+                        <span class="text-danger field-validation-valid" data-valmsg-for="Description" data-valmsg-replace="true"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                            <i class="bi bi-x-circle me-2"></i>Отказ
+                        </button>
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle me-2"></i>Създай
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Admin Hero Section */
+    .admin-hero {
+        background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+
+    /* Table styles */
+    .table th {
+        font-weight: 600;
+    }
+
+    .btn-group .btn {
+        padding: 0.25rem 0.5rem;
+    }
+
+    /* Modal Animation */
+    .modal.fade .modal-dialog {
+        transition: transform 0.3s ease-out;
+    }
+
+    .modal.show .modal-dialog {
+        transform: none;
+    }
+</style>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            // Form validation and submission
+            $('#createPlaneTypeForm').on('submit', function(e) {
+                if (!this.checkValidity()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                } else {
+                    // Show loading state
+                    const submitBtn = $(this).find('button[type="submit"]');
+                    const originalHtml = submitBtn.html();
+                    submitBtn.html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Създаване...');
+                    submitBtn.prop('disabled', true);
+
+                    // Form will submit normally
+                }
+
+                $(this).addClass('was-validated');
+            });
+
+            // Reset form when modal is closed
+            $('#createPlaneTypeModal').on('hidden.bs.modal', function() {
+                $('#createPlaneTypeForm').removeClass('was-validated');
+                $('#createPlaneTypeForm')[0].reset();
+                $('.text-danger').html('');
+            });
+        });
+    </script>
+}

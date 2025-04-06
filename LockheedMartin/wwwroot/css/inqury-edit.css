@@ -1,0 +1,43 @@
+﻿/* Hero Banner */
+.inquiry-hero {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+/* Form Image Side */
+.inquiry-form-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    height: 100%;
+    background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
+}
+
+.inquiry-form-image-content {
+    max-width: 100%;
+}
+
+/* Info Icons */
+.info-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 1.75rem;
+}
+
+/* Form Styling */
+.form-section {
+    position: relative;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}

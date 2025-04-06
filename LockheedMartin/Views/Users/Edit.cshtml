@@ -9,6 +9,8 @@
     string roleBgColor = "rgba(13, 110, 253, 0.05)";
 }
 
+<link rel="stylesheet" href="~/css/user-edit.css"/>
+
 <!-- Hero Banner -->
 <div class="admin-hero" style="background-color: @roleColor;">
     <div class="container py-4 text-center">
@@ -166,51 +168,6 @@
         </div>
     </div>
 </div>
-
-<style>
-    /* Hero Banner */
-    .admin-hero {
-        background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
-        margin-bottom: 1.5rem;
-        position: relative;
-    }
-
-    /* User Form Image Side */
-    .user-form-image {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 2rem;
-        text-align: center;
-        height: 100%;
-        background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
-    }
-
-    .user-form-image-content {
-        max-width: 100%;
-    }
-
-    .user-avatar {
-        width: 100px;
-        height: 100px;
-        border-radius: 50%;
-        background-color: rgba(255, 255, 255, 0.1);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto;
-    }
-
-    /* Form Styling */
-    .form-section {
-        position: relative;
-    }
-
-    .form-control:focus, .form-select:focus {
-        border-color: var(--bs-primary);
-        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
-    }
-</style>
 
 @section Scripts {
     @{

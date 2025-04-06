@@ -5,8 +5,9 @@
     ViewBag.Title = "Lockheed Martin";
 }
 
-<!-- Hero Section with Background Image -->
-<!-- Hero Section with Better Text Visibility -->
+<link rel="stylesheet" href="~/css/home.css" />
+
+<!-- Hero Section -->
 <section class="hero-section py-5 mb-4 text-white text-center d-flex align-items-center justify-content-center">
     <div class="container py-5">
         <div class="hero-content p-4">
@@ -89,37 +90,37 @@
     <div class="row g-4">
         <div class="col-md-4">
             <div class="card h-100 border-0 shadow-sm">
-                <img src="/images/planes/c130-hercules.jpg" class="card-img-top" alt="C-130 Hercules">
+                <img src="/images/planes/featured/c-130.jpeg" class="card-img-top" alt="C-130 Hercules">
                 <div class="card-body">
                     <h5 class="card-title fw-bold" style="color: var(--bs-info);">C-130 Hercules</h5>
                     <p class="card-text">Най-напредният тактически транспортен самолет в света, предлагайки превъзходна производителност и подобрени възможности.</p>
                 </div>
                 <div class="card-footer bg-transparent border-0">
-                    <a asp-controller="Planes" asp-action="Details" asp-route-id="9" class="btn btn-sm btn-outline-info">Научете повече</a>
+                    <a asp-controller="Planes" asp-action="Details" asp-route-id="5" class="btn btn-sm btn-outline-info">Научете повече</a>
                 </div>
             </div>
         </div>
         <div class="col-md-4">
             <div class="card h-100 border-0 shadow-sm">
-                <img src="/images/planes/f35-lightning.jpg" class="card-img-top" alt="F-35 Lightning II">
+                <img src="/images/planes/featured/f-35.jpeg" class="card-img-top" alt="F-35 Lightning II">
                 <div class="card-body">
                     <h5 class="card-title fw-bold" style="color: var(--bs-primary);">F-35 Lightning II</h5>
-                    <p class="card-text">Най-напредният многофункционален истребител в света, комбиниращ стелт технологии, сензорна интеграция и безпрецедентна осведоменост за ситуацията.</p>
+                    <p class="card-text">Най-напредният многофункционален истребител в света, комбиниращ стелт технологии, сензорна интеграция и безпрецедентно въздушно превъзходство.</p>
                 </div>
                 <div class="card-footer bg-transparent border-0">
-                    <a asp-controller="Planes" asp-action="Details" asp-route-id="6" class="btn btn-sm btn-outline-primary">Научете повече</a>
+                    <a asp-controller="Planes" asp-action="Details" asp-route-id="2" class="btn btn-sm btn-outline-primary">Научете повече</a>
                 </div>
             </div>
         </div>
         <div class="col-md-4">
             <div class="card h-100 border-0 shadow-sm">
-                <img src="/images/planes/sr71-blackbird.jpg" class="card-img-top" alt="SR-71 Blackbird">
+                <img src="/images/planes/featured/s-71.jpeg" class="card-img-top" alt="SR-71 Blackbird">
                 <div class="card-body">
                     <h5 class="card-title fw-bold" style="color: var(--bs-gray-700);">SR-71 Blackbird</h5>
-                    <p class="card-text">Легендарен изследователски самолет, известен с невероятната си скорост (над 3 Маха) и способността да лети на огромна височина, извън обсега на противниковите системи.</p>
+                    <p class="card-text">Легендарен изследователски самолет, известен с невероятната си скорост и способността да лети на огромна височина, извън обсега на противниковите системи.</p>
                 </div>
                 <div class="card-footer bg-transparent border-0">
-                    <a href="#" class="btn btn-sm" style="background-color: var(--bs-gray-700); color: white;">Научете повече</a>
+                    <a asp-controller="Planes" asp-action="Details" asp-route-id="1" class="btn btn-sm btn-outline-primary" style="background-color: var(--bs-gray-700); color: white;">Научете повече</a>
                 </div>
             </div>
         </div>
@@ -133,37 +134,37 @@
         <div class="row g-4 mb-5">
             <div class="col-md-6 col-lg-4">
                 <div class="card h-100 border-0 shadow-sm">
-                    <img src="/images/planes/c5-galaxy.jpg" class="card-img-top" alt="C-5M Super Galaxy">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold" style="color: var(--bs-primary);">C-5 Galaxy</h5>
-                        <p class="card-text">Най-големият транспортен самолет в американските военновъздушни сили.</p>
-                    </div>
-                    <div class="card-footer bg-transparent border-0">
-                        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="7" class="btn btn-sm btn-outline-primary">Запитване сега</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 border-0 shadow-sm">
-                    <img src="/images/planes/u2-spy-plane.jpg" class="card-img-top" alt="U-2 Dragon Lady">
+                    <img src="/images/planes/featured/u-2.jpeg" class="card-img-top" alt="U-2 Dragon Lady">
                     <div class="card-body">
                         <h5 class="card-title fw-bold" style="color: var(--bs-info);">U-2 Dragon Lady</h5>
                         <p class="card-text">Летящ радар, способен да оперира на екстремни височини за разузнавателни мисии.</p>
                     </div>
                     <div class="card-footer bg-transparent border-0">
-                        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="7" class="btn btn-sm btn-outline-info">Запитване сега</a>
+                        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="4" class="btn btn-sm btn-outline-info">Запитване сега</a>
                     </div>
                 </div>
             </div>
             <div class="col-md-6 col-lg-4">
                 <div class="card h-100 border-0 shadow-sm">
-                    <img src="/images/planes/f22-raptor.jpg" class="card-img-top" alt="F-22 Raptor">
+                    <img src="/images/planes/featured/c-5.jpeg" class="card-img-top" alt="C-5M Super Galaxy">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold" style="color: var(--bs-primary);">C-5 Galaxy</h5>
+                        <p class="card-text">Най-големият транспортен самолет в американските военновъздушни сили.</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="3" class="btn btn-sm btn-outline-primary">Запитване сега</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="/images/planes/featured/f-22.jpeg" class="card-img-top" alt="F-22 Raptor">
                     <div class="card-body">
                         <h5 class="card-title fw-bold" style="color: var(--bs-gray-700);">F-22 Raptor</h5>
                         <p class="card-text">Най-напредналият изтребител в света с невидимост за радар и доминиращи въздушни способности.</p>
                     </div>
                     <div class="card-footer bg-transparent border-0">
-                        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="8" class="btn btn-sm btn-outline-danger" style="background-color: var(--bs-gray-700); color: white;">Запитване сега</a>
+                        <a asp-controller="Inquiries" asp-action="Create" asp-route-planeId="6" class="btn btn-sm btn-outline-danger" style="background-color: var(--bs-gray-700); color: white;">Запитване сега</a>
                     </div>
                 </div>
             </div>
@@ -221,7 +222,7 @@
     </div>
 </section>
 
-<!-- Inquiry Section with Updated Form -->
+<!-- Inquiry Section -->
 <section id="inquiry" class="container-fluid py-5" style="background-color: var(--bs-primary-bg-subtle);">
     <div class="container">
         <div class="row justify-content-center">

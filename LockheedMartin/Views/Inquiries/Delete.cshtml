@@ -1,87 +1,124 @@
 ﻿@model LockheedMartin.Models.Inquiry
-
 @{
     ViewData["Title"] = "Delete";
 }
 
-<h1>Delete</h1>
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Потвърждение за изтриване
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <div class="warning-icon mb-3">
+                            <i class="bi bi-trash text-danger"></i>
+                        </div>
+                        <h4 class="mb-3">Сигурни ли сте, че искате да изтриете това запитване?</h4>
+                        <p class="text-muted">Това действие не може да бъде отменено. Всички свързани данни ще бъдат изтрити.</p>
+                    </div>
 
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>Inquiry</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Subject)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Subject)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Content)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Content)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Email)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Email)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.FirmName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.FirmName)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.UIC)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.UIC)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Custodian)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Custodian)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Country)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Country)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.City)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.City)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Address)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Address)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Status)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Status)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Plane)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Plane.Name)
-        </dd>
-    </dl>
-    
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+                    <div class="inquiry-details p-3 mb-3 rounded" style="background-color: rgba(0,0,0,0.03);">
+                        <h5 class="border-bottom pb-2 mb-3">@Model.Subject</h5>
+
+                        <div class="row mb-2">
+                            <div class="col-4 fw-bold">Статус:</div>
+                            <div class="col-8">
+                                @{
+                                    string statusBadgeClass = "bg-primary";
+
+                                    switch (Model.Status)
+                                    {
+                                        case LockheedMartin.Enums.InquiryStatus.Pending:
+                                            statusBadgeClass = "bg-danger";
+                                            break;
+                                        case LockheedMartin.Enums.InquiryStatus.InProgress:
+                                            statusBadgeClass = "bg-warning text-dark";
+                                            break;
+                                        case LockheedMartin.Enums.InquiryStatus.Completed:
+                                            statusBadgeClass = "bg-success";
+                                            break;
+                                    }
+                                }
+                                <span class="badge @statusBadgeClass">@Model.Status</span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-4 fw-bold">Фирма:</div>
+                            <div class="col-8">@Model.FirmName</div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-4 fw-bold">ЕИК/Булстат:</div>
+                            <div class="col-8">@Model.UIC</div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-4 fw-bold">Имейл:</div>
+                            <div class="col-8">@Model.Email</div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-4 fw-bold">Самолет:</div>
+                            <div class="col-8">@Model.Plane?.Name</div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-4 fw-bold">Съдържание:</div>
+                            <div class="col-8">
+                                @if (Model.Content != null && Model.Content.Length > 100)
+                                {
+                                    @(Model.Content.Substring(0, 100) + "...")
+                                }
+                                else
+                                {
+                                    @Model.Content
+                                }
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-4 fw-bold">Дата на създаване:</div>
+                            <div class="col-8">@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</div>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                                <i class="bi bi-x-circle me-2"></i>Отказ
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash me-2"></i>Изтрий
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<style>
+    .warning-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background-color: rgba(220, 53, 69, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        font-size: 2rem;
+    }
+
+    .inquiry-details {
+        border-left: 3px solid var(--bs-danger);
+    }
+</style>

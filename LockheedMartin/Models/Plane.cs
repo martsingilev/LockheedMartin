@@ -20,7 +20,7 @@ namespace LockheedMartin.Models
         public bool IsAvailable { get; set; }
 
         // Navigation property for multiple images
-        public ICollection<PlaneImage> Images { get; set; } = new List<PlaneImage>();
+        public ICollection<PlaneImage>? Images { get; set; } = new List<PlaneImage>();
 
         // Foreign key to PlaneType
         [Display(Name = "Тип")]
@@ -35,8 +35,8 @@ namespace LockheedMartin.Models
     public class PlaneImage
     {
         public int Id { get; set; }
-        public string ImagePath { get; set; } // Path to the image in wwwroot
-        public int PlaneId { get; set; } // Foreign key to Plane
+        public string ImagePath { get; set; }
+        public int PlaneId { get; set; }
 
         [ForeignKey("PlaneId")]
         public virtual Plane Plane { get; set; }

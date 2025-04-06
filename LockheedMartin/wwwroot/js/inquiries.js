@@ -17,11 +17,11 @@
         },
         lengthMenu: [[20, 50, 100, -1], [20, 50, 100, "Всички"]],
         columnDefs: [
-            { targets: [4, 5], orderable: false, searchable: false } // Non-searchable columns
+            { targets: [8], orderable: false, searchable: false }
         ],
         responsive: true,
         autoWidth: false,
-        order: [[7, 'desc']] // Sort by date column (index 7) in descending order by default
+        order: [[7, 'desc']]
     });
 
     // Function to toggle sidebar and adjust table
@@ -119,4 +119,12 @@
     setTimeout(function () {
         dataTable.columns.adjust();
     }, 100);
+
+    // Form validation enhancement
+    $(document).ready(function () {
+        // Add floating labels effect
+        $('.form-control, .form-select').on('focus blur', function (e) {
+            $(this).parents('.form-group').toggleClass('focused', (e.type === 'focus' || this.value.length > 0));
+        }).trigger('blur');
+    });
 });

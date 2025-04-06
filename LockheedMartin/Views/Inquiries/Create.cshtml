@@ -4,7 +4,6 @@
 @{
     ViewData["Title"] = "Направете запитване";
 
-    // Determine badge color based on selected plane type (if any)
     string badgeColor = "var(--bs-primary)";
     string badgeBgColor = "rgba(13, 110, 253, 0.05)";
 
@@ -37,6 +36,8 @@
         }
     }
 }
+
+<link rel="stylesheet" href="~/css/inquiry-create.css" />
 
 <!-- Hero Banner for Inquiry Form -->
 <div class="inquiry-hero" style="background-color: @badgeColor;">
@@ -252,20 +253,8 @@
     </div>
 </div>
 
-<link rel="stylesheet" href="~/css/inquiry-create.css" />
-
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
-
-    <script>
-        // Form validation enhancement
-        $(document).ready(function() {
-            // Add floating labels effect
-            $('.form-control, .form-select').on('focus blur', function (e) {
-                $(this).parents('.form-group').toggleClass('focused', (e.type === 'focus' || this.value.length > 0));
-            }).trigger('blur');
-        });
-    </script>
 }

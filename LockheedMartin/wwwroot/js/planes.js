@@ -1,4 +1,5 @@
 ﻿$(document).ready(function () {
+
     // Initialize DataTable with proper configuration
     var dataTable = $('#planesTable').DataTable({
         dom: '<"dt-top-container"<"dt-left"l><"dt-right"f>><"clear">t<"dt-bottom-container"<"dt-left"p><"dt-right"r>>',

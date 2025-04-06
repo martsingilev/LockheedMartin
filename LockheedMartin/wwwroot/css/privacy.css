@@ -1,0 +1,9 @@
+﻿.privacy-hero {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
+    margin-bottom: 1.5rem;
+}
+
+.list-group-item {
+    padding-left: 0;
+    padding-right: 0;
+}

@@ -1,14 +1,17 @@
 ﻿@model IEnumerable<LockheedMartin.Models.Plane>
 @{
-    ViewData["Title"] = "Aircraft Catalog";
+    ViewData["Title"] = "Каталог на самолети";
 }
+
+<link rel="stylesheet" href="~/css/catalog.css" />
+<script src="~/js/catalog.js"></script>
 
 <!-- Hero Section -->
 <section class="hero-section py-4 mb-4 text-white text-center d-flex align-items-center justify-content-center">
     <div class="container py-4">
         <div class="hero-content p-4">
-            <h1 class="display-4 fw-bold mb-3">Aircraft Catalog</h1>
-            <p class="lead mb-0">Explore our comprehensive range of military and commercial aircraft</p>
+            <h1 class="display-4 fw-bold mb-3">Каталог на самолети</h1>
+            <p class="lead mb-0">Разгледайте нашата изчерпателна гама от военни и търговски самолети</p>
         </div>
     </div>
 </section>
@@ -17,13 +20,13 @@
     <!-- Search and Filter Section -->
     <div class="card border-0 shadow-sm mb-4" style="background-color: var(--bs-gray-100);">
         <div class="card-body p-4">
-            <h2 class="h4 fw-bold mb-4" style="color: var(--bs-heading-color);">Find Your Aircraft</h2>
+            <h2 class="h4 fw-bold mb-4" style="color: var(--bs-heading-color);">Намерете вашия самолет</h2>
 
             <div class="row g-3">
                 <div class="col-md-4">
-                    <label for="type-filter" class="form-label">Filter by Type:</label>
+                    <label for="type-filter" class="form-label">Филтриране по тип:</label>
                     <select id="type-filter" class="form-select">
-                        <option value="">All Types</option>
+                        <option value="">Всички типове</option>
                         @foreach (var planeType in ViewBag.PlaneTypes)
                         {
                             <option value="@planeType.Name">@planeType.Name</option>
@@ -32,9 +35,9 @@
                 </div>
 
                 <div class="col-md-8">
-                    <label for="search-box" class="form-label">Search:</label>
+                    <label for="search-box" class="form-label">Търсене:</label>
                     <div class="input-group">
-                        <input type="text" id="search-box" placeholder="Search by name, model, or features..." class="form-control">
+                        <input type="text" id="search-box" placeholder="Търсете по име, модел или характеристики..." class="form-control">
                     </div>
                 </div>
             </div>
@@ -43,7 +46,7 @@
 
     <!-- Results Count -->
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <p class="mb-0"><span id="results-count">@Model.Count()</span> aircraft found</p>
+        <p class="mb-0"><span id="results-count">@Model.Count()</span> самолета намерени</p>
     </div>
 
     <!-- Catalog Grid with Server-rendered Cards -->
@@ -54,19 +57,19 @@
             switch (plane.PlaneType?.Name)
             {
                 case "Товарен самолет":
-                    badgeColor = "var(--bs-gray-700)"; // Blue for cargo aircraft
+                    badgeColor = "var(--bs-gray-700)";
                     break;
                 case "Многоцелеви изтребител":
-                    badgeColor = "var(--bs-primary)"; // Primary blue for multipurpose fighters
+                    badgeColor = "var(--bs-primary)";
                     break;
                 case "Стелт изтребител":
-                    badgeColor = "var(--bs-purple)"; // Purple for stealth fighters
+                    badgeColor = "var(--bs-purple)";
                     break;
                 case "Летящ радар":
-                    badgeColor = "var(--bs-teal)"; // Teal for flying radar
+                    badgeColor = "var(--bs-teal)";
                     break;
                 default:
-                    badgeColor = "var(--bs-gray-700)"; 
+                    badgeColor = "var(--bs-gray-800)";
                     break;
             }
 
@@ -111,9 +114,9 @@
     <div id="empty-state" class="text-center py-5 d-none">
         <div class="py-5">
             <i class="bi bi-search text-secondary" style="font-size: 3rem;"></i>
-            <h3 class="mt-3" style="color: var(--bs-heading-color);">No Aircraft Found</h3>
-            <p class="text-muted">Try adjusting your search or filter criteria</p>
-            <button id="reset-filters" class="btn btn-outline-primary mt-2">Reset Filters</button>
+            <h3 class="mt-3" style="color: var(--bs-heading-color);">Не са намерени самолети</h3>
+            <p class="text-muted">Опитайте да коригирате критериите за търсене или филтриране</p>
+            <button id="reset-filters" class="btn btn-outline-primary mt-2">Нулиране на филтрите</button>
         </div>
     </div>
 
@@ -126,6 +129,3 @@
         </nav>
     </div>
 </div>
-
-<link rel="stylesheet" href="~/css/catalog.css" />
-<script src="~/js/catalog.js"></script>

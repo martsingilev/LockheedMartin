@@ -36,6 +36,9 @@
     var specificationsList = Model.Specification?.Split(',').Select(s => s.Trim()).Where(s => !string.IsNullOrEmpty(s)).ToList() ?? new List<string>();
 }
 
+<link rel="stylesheet" href="~/css/plane-details.css" />
+<script src="~/js/plane-details.js"></script>
+
 <!-- Hero Section - Similar to the provided image -->
 <section class="hero-section py-5 mb-4 text-white text-center d-flex align-items-center justify-content-center");">
     <div class="container py-5">

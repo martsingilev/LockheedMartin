@@ -1,0 +1,72 @@
+﻿/* Admin Hero Section */
+.admin-hero {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, #0056b3 100%);
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+/* Card Header */
+.card-header {
+    background-color: var(--bs-primary);
+    color: white;
+}
+
+/* Status Indicator */
+.status-indicator {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 2rem;
+}
+
+/* Status Badge in Timeline */
+.status-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+}
+
+/* Status Timeline */
+.status-timeline {
+    position: relative;
+}
+
+    .status-timeline::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 20px;
+        width: 2px;
+        background-color: #e9ecef;
+        z-index: 0;
+    }
+
+.status-item {
+    position: relative;
+    z-index: 1;
+}
+
+.status-details {
+    background-color: #f8f9fa;
+    border-radius: 0.375rem;
+    padding: 0.75rem;
+    border-left: 3px solid var(--bs-primary);
+}
+
+/* Completed Status */
+.completed-status .btn-success.disabled {
+    opacity: 1;
+    cursor: default;
+    pointer-events: none;
+}

@@ -35,7 +35,6 @@ namespace LockheedMartin.Controllers
             return View(applicationDbContext.ToList());
         }
 
-        // GET: Planes
         [Authorize(Roles = "Admin,Employee")]
         public async Task<IActionResult> Index()
         {
@@ -49,7 +48,6 @@ namespace LockheedMartin.Controllers
             return View(await applicationDbContext.ToListAsync());
         }
 
-        // GET: Planes/Details
         [AllowAnonymous]
         public async Task<IActionResult> Details(int? id)
         {
@@ -88,13 +86,11 @@ namespace LockheedMartin.Controllers
             {
                 bool isValid = true;
 
-                // Validate file size (max 15 KB)
-                if (file.Length > 15 * 1024) // 15 KB = 15 * 1024 bytes
+                if (file.Length > 15 * 1024)
                 {
                     isValid = false;
                 }
 
-                // Validate file format (only JPG or JPEG)
                 var allowedExtensions = new[] { ".jpg", ".jpeg" };
                 var fileExtension = Path.GetExtension(file.FileName)?.ToLowerInvariant();
                 if (!allowedExtensions.Contains(fileExtension))
@@ -102,7 +98,6 @@ namespace LockheedMartin.Controllers
                     isValid = false;
                 }
 
-                // Add a consistent error message
                 if (!isValid)
                 {
                     ModelState.AddModelError("NewImages", "Файлът трябва да бъде под 15 KB и в JPG или JPEG формат.");
@@ -120,7 +115,6 @@ namespace LockheedMartin.Controllers
                     Images = new List<PlaneImage>()
                 };
 
-                // Handle multiple image uploads
                 if (viewModel.ImageFiles != null && viewModel.ImageFiles.Count > 0)
                 {
                     foreach (var file in viewModel.ImageFiles)
@@ -134,7 +128,6 @@ namespace LockheedMartin.Controllers
                             await file.CopyToAsync(fileStream);
                         }
 
-                        // Add the image to the plane's images collection
                         plane.Images.Add(new PlaneImage
                         {
                             ImagePath = "/Images/Planes/" + uniqueFileName
@@ -160,7 +153,7 @@ namespace LockheedMartin.Controllers
             }
 
             var plane = await _context.Planes
-                .Include(p => p.Images) // Include related images
+                .Include(p => p.Images)
                 .Include(p => p.PlaneType)
                 .FirstOrDefaultAsync(p => p.Id == id);
 
@@ -169,7 +162,6 @@ namespace LockheedMartin.Controllers
                 return NotFound();
             }
 
-            // Map the Plane entity to the PlaneViewModel
             var viewModel = new PlaneViewModel
             {
                 Id = plane.Id,
@@ -179,7 +171,7 @@ namespace LockheedMartin.Controllers
                 PlaneTypeId = plane.PlaneTypeId,
                 PlaneType = plane.PlaneType,
                 Images = plane.Images,
-                ImagesToDelete = new List<int>() // Initialize the list for deletion
+                ImagesToDelete = new List<int>()
             };
 
             ViewData["PlaneTypeId"] = new SelectList(_context.PlaneTypes, "Id", "Name", plane.PlaneTypeId);
@@ -202,9 +194,8 @@ namespace LockheedMartin.Controllers
             {
                 try
                 {
-                    // Retrieve the existing Plane entity from the database
                     var plane = await _context.Planes
-                        .Include(p => p.Images) // Include related images
+                        .Include(p => p.Images)
                         .FirstOrDefaultAsync(p => p.Id == id);
 
                     if (plane == null)
@@ -212,13 +203,11 @@ namespace LockheedMartin.Controllers
                         return NotFound();
                     }
 
-                    // Update the Plane entity with data from the ViewModel
                     plane.Name = viewModel.Name;
                     plane.Specification = viewModel.Specification;
                     plane.IsAvailable = viewModel.IsAvailable;
                     plane.PlaneTypeId = viewModel.PlaneTypeId;
 
-                    // Handle image deletions
                     if (viewModel.ImagesToDelete != null && viewModel.ImagesToDelete.Any())
                     {
                         foreach (var imageId in viewModel.ImagesToDelete)
@@ -226,20 +215,17 @@ namespace LockheedMartin.Controllers
                             var imageToDelete = plane.Images.FirstOrDefault(i => i.Id == imageId);
                             if (imageToDelete != null)
                             {
-                                // Delete the image file from wwwroot
                                 string imagePath = Path.Combine(_webHostEnvironment.WebRootPath, imageToDelete.ImagePath.TrimStart('/'));
                                 if (System.IO.File.Exists(imagePath))
                                 {
                                     System.IO.File.Delete(imagePath);
                                 }
 
-                                // Remove the image from the database
                                 plane.Images.Remove(imageToDelete);
                             }
                         }
                     }
 
-                    // Handle new image uploads
                     if (viewModel.ImageFiles != null && viewModel.ImageFiles.Count > 0)
                     {
                         foreach (var file in viewModel.ImageFiles)
@@ -253,7 +239,6 @@ namespace LockheedMartin.Controllers
                                 await file.CopyToAsync(fileStream);
                             }
 
-                            // Add the new image to the plane's images collection
                             plane.Images.Add(new PlaneImage
                             {
                                 ImagePath = "/Images/Planes/" + uniqueFileName
@@ -261,7 +246,6 @@ namespace LockheedMartin.Controllers
                         }
                     }
 
-                    // Save changes to the database
                     _context.Update(plane);
                     await _context.SaveChangesAsync();
 
@@ -280,7 +264,6 @@ namespace LockheedMartin.Controllers
                 }
             }
 
-            // Repopulate the dropdown if validation fails
             ViewData["PlaneTypeId"] = new SelectList(_context.PlaneTypes, "Id", "Name", viewModel.PlaneTypeId);
 
             return View(viewModel);
@@ -296,7 +279,7 @@ namespace LockheedMartin.Controllers
             }
 
             var plane = await _context.Planes
-                .Include(p => p.Images) // Include related images
+                .Include(p => p.Images)
                 .Include(p => p.PlaneType)
                 .FirstOrDefaultAsync(p => p.Id == id);
 
@@ -315,7 +298,7 @@ namespace LockheedMartin.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var plane = await _context.Planes
-                .Include(p => p.Images) // Include related images
+                .Include(p => p.Images)
                 .FirstOrDefaultAsync(p => p.Id == id);
 
             foreach (var image in plane.Images)

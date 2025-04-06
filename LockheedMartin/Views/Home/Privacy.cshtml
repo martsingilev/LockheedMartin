@@ -1,6 +1,246 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
-}
-<h1>@ViewData["Title"]</h1>
+    ViewData["Title"] = "Политика за поверителност";
 
-<p>Use this page to detail your site's privacy policy.</p>
+    string accentColor = "rgba(0, 62, 105, 1)";
+    string accentBgColor = "rgba(13, 110, 253, 0.05)";
+}
+
+<link rel="stylesheet" href="~/css/privacy.css" />
+
+<!-- Hero Banner -->
+<div class="privacy-hero" style="background-color: @accentColor;">
+    <div class="container py-4 text-center">
+        <h1 class="display-5 fw-bold text-white mb-2">Политика за поверителност</h1>
+        <p class="lead text-white-50 mb-0 mx-auto" style="max-width: 700px;">
+            Информация за това как събираме, използваме и защитаваме вашите данни
+        </p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 p-lg-5">
+                    <!-- Introduction -->
+                    <section class="mb-5">
+                        <h2 class="h3 mb-4" style="color: @accentColor;">Въведение</h2>
+                        <p>
+                            Добре дошли в политиката за поверителност на Lockheed Martin Inquiry System. Тази политика обяснява как събираме,
+                            използваме и защитаваме вашата лична информация, когато използвате нашата система за запитвания.
+                        </p>
+                        <p>
+                            Ние се ангажираме да защитаваме вашата поверителност и да спазваме всички приложими закони и разпоредби за защита на данните.
+                        </p>
+                        <p class="mb-0">
+                            Последна актуализация: @DateTime.Now.ToString("dd.MM.yyyy")
+                        </p>
+                    </section>
+
+                    <!-- Information We Collect -->
+                    <section class="mb-5">
+                        <h2 class="h3 mb-4" style="color: @accentColor;">Информация, която събираме</h2>
+                        <p>
+                            Ние събираме следните видове информация:
+                        </p>
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item bg-transparent">
+                                <i class="bi bi-check-circle-fill me-2" style="color: @accentColor;"></i>
+                                <strong>Информация за акаунта:</strong> Потребителско име, парола (криптирана) и имейл адрес.
+                            </li>
+                            <li class="list-group-item bg-transparent">
+                                <i class="bi bi-check-circle-fill me-2" style="color: @accentColor;"></i>
+                                <strong>Лична информация:</strong> Име, фамилия, адрес и град.
+                            </li>
+                            <li class="list-group-item bg-transparent">
+                                <i class="bi bi-check-circle-fill me-2" style="color: @accentColor;"></i>
+                                <strong>Информация за фирмата:</strong> Име на фирмата, ЕИК/Булстат и представляващ.
+                            </li>
+                            <li class="list-group-item bg-transparent">
+                                <i class="bi bi-check-circle-fill me-2" style="color: @accentColor;"></i>
+                                <strong>Данни за запитванията:</strong> Съдържание на запитванията, статус и история на промените.
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- How We Use Your Information -->
+                    <section class="mb-5">
+                        <h2 class="h3 mb-4" style="color: @accentColor;">Как използваме вашата информация</h2>
+                        <p>
+                            Използваме събраната информация за следните цели:
+                        </p>
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="rounded-circle p-2 me-3" style="background-color: @accentBgColor;">
+                                                <i class="bi bi-person-check" style="color: @accentColor; font-size: 1.5rem;"></i>
+                                            </div>
+                                            <h3 class="h5 mb-0">Управление на акаунти</h3>
+                                        </div>
+                                        <p class="mb-0">
+                                            За създаване и управление на потребителски акаунти и осигуряване на достъп до системата.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="rounded-circle p-2 me-3" style="background-color: @accentBgColor;">
+                                                <i class="bi bi-chat-left-text" style="color: @accentColor; font-size: 1.5rem;"></i>
+                                            </div>
+                                            <h3 class="h5 mb-0">Обработка на запитвания</h3>
+                                        </div>
+                                        <p class="mb-0">
+                                            За обработка и отговор на вашите запитвания относно самолети и услуги.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="rounded-circle p-2 me-3" style="background-color: @accentBgColor;">
+                                                <i class="bi bi-shield-check" style="color: @accentColor; font-size: 1.5rem;"></i>
+                                            </div>
+                                            <h3 class="h5 mb-0">Сигурност</h3>
+                                        </div>
+                                        <p class="mb-0">
+                                            За защита на нашата система и предотвратяване на измами или злоупотреби.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="rounded-circle p-2 me-3" style="background-color: @accentBgColor;">
+                                                <i class="bi bi-graph-up" style="color: @accentColor; font-size: 1.5rem;"></i>
+                                            </div>
+                                            <h3 class="h5 mb-0">Подобряване на услугите</h3>
+                                        </div>
+                                        <p class="mb-0">
+                                            За анализ и подобряване на нашите услуги и потребителско изживяване.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Data Security -->
+                    <section class="mb-5">
+                        <h2 class="h3 mb-4" style="color: @accentColor;">Сигурност на данните</h2>
+                        <p>
+                            Ние прилагаме подходящи технически и организационни мерки за защита на вашите лични данни срещу случайна загуба,
+                            неоторизиран достъп, промяна или разкриване. Тези мерки включват:
+                        </p>
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item bg-transparent">
+                                <i class="bi bi-lock-fill me-2" style="color: @accentColor;"></i>
+                                Криптиране на чувствителни данни като пароли
+                            </li>
+                            <li class="list-group-item bg-transparent">
+                                <i class="bi bi-shield-lock-fill me-2" style="color: @accentColor;"></i>
+                                Защитен достъп до системата чрез автентикация
+                            </li>
+                            <li class="list-group-item bg-transparent">
+                                <i class="bi bi-journal-check me-2" style="color: @accentColor;"></i>
+                                Редовни прегледи на сигурността и одити
+                            </li>
+                            <li class="list-group-item bg-transparent">
+                                <i class="bi bi-people-fill me-2" style="color: @accentColor;"></i>
+                                Обучение на персонала относно защитата на данните
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Your Rights -->
+                    <section class="mb-5">
+                        <h2 class="h3 mb-4" style="color: @accentColor;">Вашите права</h2>
+                        <p>
+                            Съгласно приложимите закони за защита на данните, вие имате следните права:
+                        </p>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Право</th>
+                                        <th>Описание</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Достъп</strong></td>
+                                        <td>Право да получите информация за личните данни, които съхраняваме за вас.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Коригиране</strong></td>
+                                        <td>Право да поискате коригиране на неточни или непълни лични данни.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Изтриване</strong></td>
+                                        <td>Право да поискате изтриване на вашите лични данни при определени обстоятелства.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Ограничаване</strong></td>
+                                        <td>Право да поискате ограничаване на обработката на вашите лични данни.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Възражение</strong></td>
+                                        <td>Право да възразите срещу обработката на вашите лични данни.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Contact Information -->
+                    <section>
+                        <h2 class="h3 mb-4" style="color: @accentColor;">Контакти</h2>
+                        <p>
+                            Ако имате въпроси относно тази политика за поверителност или искате да упражните някое от вашите права,
+                            моля, свържете се с нас:
+                        </p>
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="rounded-circle p-2 me-3" style="background-color: @accentBgColor;">
+                                        <i class="bi bi-envelope" style="color: @accentColor; font-size: 1.5rem;"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="h5 mb-1">Имейл</h3>
+                                        <p class="mb-0">privacy@lockheedmartin-inquiry.com</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="rounded-circle p-2 me-3" style="background-color: @accentBgColor;">
+                                        <i class="bi bi-telephone" style="color: @accentColor; font-size: 1.5rem;"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="h5 mb-1">Телефон</h3>
+                                        <p class="mb-0">+359 2 123 4567</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle p-2 me-3" style="background-color: @accentBgColor;">
+                                        <i class="bi bi-geo-alt" style="color: @accentColor; font-size: 1.5rem;"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="h5 mb-1">Адрес</h3>
+                                        <p class="mb-0">ул. "Примерна" 123, 1000 София, България</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
