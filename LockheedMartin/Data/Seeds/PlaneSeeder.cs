@@ -27,7 +27,7 @@ public static class PlaneSeeder
                 {
                     new Plane
                     {
-                        Name = "SR-71 Blackbird",
+                        Name = "SR-71 Блекбард",
                         Specification = "Максимална скорост: 3530 км/ч, Височина на полет: 25900 м, Дължина: 32.74 м, Размах на крилете: 16.94 м",
                         IsAvailable = true,
                         PlaneType = planeTypes.FirstOrDefault(pt => pt.Name == "Стелт изтребител"),
@@ -66,7 +66,7 @@ public static class PlaneSeeder
                     },
                     new Plane
                     {
-                        Name = "U-2 Dragon Lady",
+                        Name = "U-2 Шпионски самолет",
                         Specification = "Максимална скорост: 805 км/ч, Височина на полет: 21336 м, Дължина: 19.2 м, Размах на крилете: 31.4 м",
                         IsAvailable = true,
                         PlaneType = planeTypes.FirstOrDefault(pt => pt.Name == "Летящ радар"),
