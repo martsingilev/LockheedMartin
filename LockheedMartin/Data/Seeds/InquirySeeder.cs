@@ -16,7 +16,7 @@ public static class InquirySeeder
             var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
             // Ensure the database is created
-            await context.Database.EnsureCreatedAsync();
+            await context.Database.MigrateAsync();
 
             // Check if inquiries already exist
             if (!context.Inquiries.Any())

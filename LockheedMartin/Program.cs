@@ -58,6 +58,9 @@ app.MapRazorPages();
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
+    var context = services.GetRequiredService<ApplicationDbContext>();
+    await context.Database.MigrateAsync();
+
     await SeedRoles.Initialize(services);
     await PlaneTypeSeeder.Initialize(services);
     await PlaneSeeder.Initialize(services);

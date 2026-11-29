@@ -15,7 +15,7 @@ public static class PlaneSeeder
             var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
             // Ensure the database is created
-            await context.Database.EnsureCreatedAsync();
+            await context.Database.MigrateAsync();
 
             // Check if planes already exist
             if (!context.Planes.Any())

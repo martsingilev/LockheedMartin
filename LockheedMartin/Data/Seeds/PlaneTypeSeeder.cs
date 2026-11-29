@@ -15,7 +15,7 @@ public static class PlaneTypeSeeder
             var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
             // Ensure the database is created
-            await context.Database.EnsureCreatedAsync();
+            await context.Database.MigrateAsync();
 
             // Check if PlaneTypes already exist
             if (!context.PlaneTypes.Any())
